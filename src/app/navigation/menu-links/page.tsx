@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { ChevronRight, ChevronDown, Compass, Loader2, ExternalLink } from "lucide-react";
+import {
+  ChevronRight,
+  ChevronDown,
+  Compass,
+  Loader2,
+  ExternalLink,
+} from "lucide-react";
 import toast from "react-hot-toast";
 import Link from "next/link";
 
@@ -19,19 +25,59 @@ interface NavLinkItem {
   isStatic?: boolean;
 }
 
+type FranchiseCityRow = {
+  slug: string;
+  city: string;
+  menuDescription?: string;
+  isPublished?: boolean;
+  showInMenu?: boolean;
+  order?: number;
+};
+
+// The website lists published cities marked "Show in menu" under Start a School; show the
+// same items here so this view matches the live menu (they are edited in Franchise Cities)
+function withFranchiseCities(
+  links: NavLinkItem[],
+  cities: FranchiseCityRow[],
+): NavLinkItem[] {
+  const parent = links.find(
+    (l) => l.url === "/school-franchise" && l.type === "Dropdown",
+  );
+  if (!parent) return links;
+  const items: NavLinkItem[] = cities
+    .filter((c) => c.isPublished !== false && c.showInMenu !== false)
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    .map((c, i) => ({
+      id: `nav-franchise-${c.slug}`,
+      label: `School Franchise in ${c.city}`,
+      url: `/school-franchise/${c.slug}`,
+      type: "Dropdown Item",
+      parent: parent.id,
+      order: i + 1,
+      description: c.menuDescription || "",
+    }));
+  return [...links.filter((l) => l.parent !== parent.id), ...items];
+}
+
 export default function MenuLinksPage() {
   const [links, setLinks] = useState<NavLinkItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [expandedParents, setExpandedParents] = useState<Record<string, boolean>>({});
+  const [expandedParents, setExpandedParents] = useState<
+    Record<string, boolean>
+  >({});
 
   useEffect(() => {
     async function loadNavLinks() {
       try {
         setLoading(true);
-        const res = await fetch("/api/nav-links");
+        const [res, citiesRes] = await Promise.all([
+          fetch("/api/nav-links"),
+          fetch("/api/franchise-cities"),
+        ]);
         const json = await res.json();
+        const citiesJson = await citiesRes.json().catch(() => null);
         if (json.success && Array.isArray(json.data)) {
-          setLinks(json.data);
+          setLinks(withFranchiseCities(json.data, citiesJson?.data ?? []));
           setExpandedParents({});
         } else {
           toast.error(json.error || "Failed to load navigation links");
@@ -102,8 +148,8 @@ export default function MenuLinksPage() {
           </div>
         </div>
         <p className="text-xs sm:text-sm text-gray-500 font-medium pl-13">
-          Manage and view the hierarchical link structure that appears in the main website
-          navigation bar.
+          Manage and view the hierarchical link structure that appears in the
+          main website navigation bar.
         </p>
       </div>
 
@@ -112,7 +158,9 @@ export default function MenuLinksPage() {
         {loading ? (
           <div className="py-16 text-center flex flex-col items-center justify-center gap-3">
             <Loader2 className="w-7 h-7 text-[#842b46] animate-spin" />
-            <p className="text-xs font-semibold text-gray-400">Loading navigation structure...</p>
+            <p className="text-xs font-semibold text-gray-400">
+              Loading navigation structure...
+            </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -171,7 +219,9 @@ export default function MenuLinksPage() {
                             <div className="min-w-0 flex-1">
                               <span
                                 className="text-sm sm:text-[15px] font-bold text-gray-900 tracking-tight line-clamp-1 block cursor-pointer select-none"
-                                onClick={() => hasChildren && toggleParent(root.id)}
+                                onClick={() =>
+                                  hasChildren && toggleParent(root.id)
+                                }
                                 title={root.label}
                               >
                                 {root.label}
@@ -181,14 +231,16 @@ export default function MenuLinksPage() {
                                   {root.description}
                                 </span>
                               )}
-                              {root.url === "/school-franchise" && root.type === "Dropdown" && (
-                                <Link
-                                  href="/franchise-cities"
-                                  className="text-[11px] font-semibold text-[#842b46] hover:underline block mt-0.5"
-                                >
-                                  Dropdown items come from Franchise Cities → Manage city pages
-                                </Link>
-                              )}
+                              {root.url === "/school-franchise" &&
+                                root.type === "Dropdown" && (
+                                  <Link
+                                    href="/franchise-cities"
+                                    className="text-[11px] font-semibold text-[#842b46] hover:underline block mt-0.5"
+                                  >
+                                    Dropdown items come from Franchise Cities →
+                                    Manage city pages
+                                  </Link>
+                                )}
                             </div>
                           </div>
                         </td>
@@ -243,7 +295,9 @@ export default function MenuLinksPage() {
                                         )}
                                       </button>
                                     ) : (
-                                      <span className="text-gray-300 text-sm shrink-0">↳</span>
+                                      <span className="text-gray-300 text-sm shrink-0">
+                                        ↳
+                                      </span>
                                     )}
                                     {child.image && (
                                       <img
@@ -275,7 +329,9 @@ export default function MenuLinksPage() {
                                   title={child.url}
                                 >
                                   <span className="flex items-center gap-1.5 truncate">
-                                    <span className="truncate">{child.url}</span>
+                                    <span className="truncate">
+                                      {child.url}
+                                    </span>
                                     {child.url.startsWith("http") && (
                                       <ExternalLink className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                                     )}
@@ -291,11 +347,14 @@ export default function MenuLinksPage() {
                                     className="bg-[#f8faff]/80 hover:bg-[#eff4fe] transition-colors"
                                   >
                                     <td className="py-3 px-6 text-xs font-medium text-gray-300 pl-16 whitespace-nowrap">
-                                      {rootIndex + 1}.{childIndex + 1}.{subIndex + 1}
+                                      {rootIndex + 1}.{childIndex + 1}.
+                                      {subIndex + 1}
                                     </td>
                                     <td className="py-3 px-6">
                                       <div className="flex items-center gap-2 pl-12 border-l-2 border-rose-100/50 min-w-0">
-                                        <span className="text-gray-300 text-xs shrink-0">↳</span>
+                                        <span className="text-gray-300 text-xs shrink-0">
+                                          ↳
+                                        </span>
                                         <div className="min-w-0 flex-1">
                                           <span
                                             className="font-medium text-xs text-gray-600 line-clamp-2 leading-snug block"

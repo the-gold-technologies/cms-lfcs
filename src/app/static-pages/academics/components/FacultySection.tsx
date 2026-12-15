@@ -68,10 +68,16 @@ export function FacultySection({ initialData }: { initialData?: any }) {
 
   const handleRemovePrincipal = (index: number) => {
     setPrincipals((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdatePrincipal = (index: number, field: keyof PrincipalItem, value: string) => {
+  const handleUpdatePrincipal = (
+    index: number,
+    field: keyof PrincipalItem,
+    value: string,
+  ) => {
     setPrincipals((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -138,8 +144,8 @@ export function FacultySection({ initialData }: { initialData?: any }) {
                   Branch Principals & Campuses Directory
                 </p>
                 <p className="text-[11px] text-gray-500">
-                  Principal profiles, branch designations, and leadership details can also be
-                  inspected in the Campuses module.
+                  Principal profiles, branch designations, and leadership
+                  details can also be inspected in the Campuses module.
                 </p>
               </div>
             </div>
@@ -188,7 +194,8 @@ export function FacultySection({ initialData }: { initialData?: any }) {
                   School Principals ({principals.length})
                 </h4>
                 <p className="text-[11px] text-gray-400 mt-0.5">
-                  Manage principal names, campus affiliations, cities, and portraits.
+                  Manage principal names, campus affiliations, cities, and
+                  portraits.
                 </p>
               </div>
               <button
@@ -207,7 +214,9 @@ export function FacultySection({ initialData }: { initialData?: any }) {
                 className="p-8 border-2 border-dashed border-gray-200 rounded-2xl text-center text-gray-400 hover:border-[#842b46] hover:text-[#842b46] transition-colors cursor-pointer text-xs font-medium flex flex-col items-center gap-2"
               >
                 <Plus className="w-6 h-6 text-gray-300" />
-                <span>No principals added yet. Click to add the first principal.</span>
+                <span>
+                  No principals added yet. Click to add the first principal.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -220,7 +229,9 @@ export function FacultySection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemovePrincipal(idx)}
@@ -230,19 +241,25 @@ export function FacultySection({ initialData }: { initialData?: any }) {
                       <InputField
                         label="Principal Name"
                         value={principal.name}
-                        onChange={(e) => handleUpdatePrincipal(idx, "name", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdatePrincipal(idx, "name", e.target.value)
+                        }
                         placeholder="e.g. Sarita Kedia"
                       />
                       <InputField
                         label="School / Campus Name"
                         value={principal.school}
-                        onChange={(e) => handleUpdatePrincipal(idx, "school", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdatePrincipal(idx, "school", e.target.value)
+                        }
                         placeholder="e.g. LFCS, Nizamuddinpura"
                       />
                       <InputField
                         label="City / Location"
                         value={principal.city}
-                        onChange={(e) => handleUpdatePrincipal(idx, "city", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdatePrincipal(idx, "city", e.target.value)
+                        }
                         placeholder="e.g. Mau"
                       />
                     </div>
@@ -250,7 +267,9 @@ export function FacultySection({ initialData }: { initialData?: any }) {
                     <ImagePickerField
                       label="Principal Photo"
                       value={principal.image}
-                      onChange={(url) => handleUpdatePrincipal(idx, "image", url)}
+                      onChange={(url) =>
+                        handleUpdatePrincipal(idx, "image", url)
+                      }
                       placeholder="e.g. Cloudinary image URL"
                       folder="lfcs-school/academics"
                     />
@@ -262,7 +281,11 @@ export function FacultySection({ initialData }: { initialData?: any }) {
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

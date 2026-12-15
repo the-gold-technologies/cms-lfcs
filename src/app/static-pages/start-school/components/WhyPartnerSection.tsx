@@ -74,10 +74,16 @@ export function WhyPartnerSection({ initialData }: { initialData?: any }) {
 
   const handleRemoveReason = (index: number) => {
     setReasons((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateReason = (index: number, field: keyof ReasonCard, value: string) => {
+  const handleUpdateReason = (
+    index: number,
+    field: keyof ReasonCard,
+    value: string,
+  ) => {
     setReasons((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -180,7 +186,9 @@ export function WhyPartnerSection({ initialData }: { initialData?: any }) {
                 className="p-8 border-2 border-dashed border-gray-200 rounded-2xl text-center text-gray-400 hover:border-[#842b46] hover:text-[#842b46] transition-colors cursor-pointer text-xs font-medium flex flex-col items-center gap-2"
               >
                 <Plus className="w-6 h-6 text-gray-300" />
-                <span>No reasons added yet. Click to add your first reason card.</span>
+                <span>
+                  No reasons added yet. Click to add your first reason card.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -193,7 +201,9 @@ export function WhyPartnerSection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveReason(idx)}
@@ -202,14 +212,18 @@ export function WhyPartnerSection({ initialData }: { initialData?: any }) {
                     <InputField
                       label="Reason Title"
                       value={item.title}
-                      onChange={(e) => handleUpdateReason(idx, "title", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateReason(idx, "title", e.target.value)
+                      }
                       placeholder="e.g. An Established Educational Identity"
                     />
 
                     <TextAreaField
                       label="Description"
                       value={item.desc}
-                      onChange={(e) => handleUpdateReason(idx, "desc", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateReason(idx, "desc", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. Built around the Little Flower identity and values-led philosophy."
                     />
@@ -218,13 +232,17 @@ export function WhyPartnerSection({ initialData }: { initialData?: any }) {
                       <InputField
                         label="Accent Color Hex (Optional)"
                         value={item.color ?? ""}
-                        onChange={(e) => handleUpdateReason(idx, "color", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateReason(idx, "color", e.target.value)
+                        }
                         placeholder="e.g. #dfae19"
                       />
                       <InputField
                         label="Card Background Tint Hex (Optional)"
                         value={item.bg ?? ""}
-                        onChange={(e) => handleUpdateReason(idx, "bg", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateReason(idx, "bg", e.target.value)
+                        }
                         placeholder="e.g. #fcf5de"
                       />
                     </div>
@@ -244,7 +262,11 @@ export function WhyPartnerSection({ initialData }: { initialData?: any }) {
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

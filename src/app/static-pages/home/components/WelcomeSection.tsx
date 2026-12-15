@@ -76,10 +76,16 @@ export function WelcomeSection({ initialData }: { initialData?: any }) {
 
   const handleRemoveCard = (index: number) => {
     setCards((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateCard = (index: number, field: keyof PillarCard, value: string) => {
+  const handleUpdateCard = (
+    index: number,
+    field: keyof PillarCard,
+    value: string,
+  ) => {
     setCards((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -189,8 +195,8 @@ export function WelcomeSection({ initialData }: { initialData?: any }) {
                   Signature Pillar Cards ({cards.length})
                 </h4>
                 <p className="text-[11px] text-gray-400 mt-0.5">
-                  Add, edit, or remove signature cards showcasing LFCS educational focus. Can add
-                  more than 3 cards.
+                  Add, edit, or remove signature cards showcasing LFCS
+                  educational focus. Can add more than 3 cards.
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -205,7 +211,9 @@ export function WelcomeSection({ initialData }: { initialData?: any }) {
                   }}
                   className="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
                 >
-                  {openIndices.length === cards.length ? "Collapse All" : "Expand All"}
+                  {openIndices.length === cards.length
+                    ? "Collapse All"
+                    : "Expand All"}
                 </button>
                 <button
                   type="button"
@@ -224,7 +232,9 @@ export function WelcomeSection({ initialData }: { initialData?: any }) {
                 className="p-8 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200 text-center text-xs text-gray-400 cursor-pointer hover:bg-gray-100/70 hover:border-gray-300 transition-all flex flex-col items-center justify-center gap-2"
               >
                 <Plus className="w-5 h-5 text-gray-400" />
-                <span>No cards added yet. Click to add your first pillar card.</span>
+                <span>
+                  No cards added yet. Click to add your first pillar card.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -237,7 +247,9 @@ export function WelcomeSection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveCard(idx)}
@@ -246,14 +258,18 @@ export function WelcomeSection({ initialData }: { initialData?: any }) {
                     <InputField
                       label="Card Title"
                       value={card.title}
-                      onChange={(e) => handleUpdateCard(idx, "title", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateCard(idx, "title", e.target.value)
+                      }
                       placeholder="e.g. Strong Academics"
                     />
 
                     <TextAreaField
                       label="Card Description"
                       value={card.desc}
-                      onChange={(e) => handleUpdateCard(idx, "desc", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateCard(idx, "desc", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. CBSE curriculum with future ready learning..."
                     />

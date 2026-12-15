@@ -36,7 +36,9 @@ export default function CampusesPage() {
     if (!deleteId) return;
     setDeleting(true);
     try {
-      const res = await fetch(`/api/campuses/${deleteId}`, { method: "DELETE" });
+      const res = await fetch(`/api/campuses/${deleteId}`, {
+        method: "DELETE",
+      });
       const json = await res.json();
       if (json.success) {
         toast.success("Campus deleted successfully");
@@ -69,7 +71,9 @@ export default function CampusesPage() {
       />
 
       {loading ? (
-        <div className="py-20 text-center text-gray-400 text-sm">Loading campuses...</div>
+        <div className="py-20 text-center text-gray-400 text-sm">
+          Loading campuses...
+        </div>
       ) : campuses.length === 0 ? (
         <div className="py-20 text-center bg-white rounded-3xl border border-gray-100 p-8">
           <p className="text-gray-500 text-sm">No school campuses found.</p>
@@ -104,7 +108,9 @@ export default function CampusesPage() {
                 </div>
 
                 <div className="p-6">
-                  <h3 className="text-base font-bold text-gray-900 leading-snug">{campus.name}</h3>
+                  <h3 className="text-base font-bold text-gray-900 leading-snug">
+                    {campus.name}
+                  </h3>
                   <p className="text-xs text-gray-500 mt-2 flex items-start gap-1.5 line-clamp-2">
                     <MapPin className="w-3.5 h-3.5 text-gray-400 flex-shrink-0 mt-0.5" />
                     <span>{campus.address}</span>

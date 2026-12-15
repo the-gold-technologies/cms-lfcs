@@ -30,7 +30,10 @@ export default async function EditFranchiseCityPage({
         badge={city.isPublished ? "Live" : "Draft"}
       />
 
-      <FranchiseCityForm initialData={JSON.parse(JSON.stringify(city))} isEdit />
+      <FranchiseCityForm
+        initialData={JSON.parse(JSON.stringify(city))}
+        isEdit
+      />
     </div>
   );
 }

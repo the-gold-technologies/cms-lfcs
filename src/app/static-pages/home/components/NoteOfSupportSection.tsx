@@ -69,10 +69,16 @@ export function NoteOfSupportSection({ initialData }: { initialData?: any }) {
 
   const handleRemoveEndorsement = (index: number) => {
     setEndorsements((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateEndorsement = (index: number, field: keyof EndorsementItem, val: string) => {
+  const handleUpdateEndorsement = (
+    index: number,
+    field: keyof EndorsementItem,
+    val: string,
+  ) => {
     setEndorsements((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: val };
@@ -148,7 +154,8 @@ export function NoteOfSupportSection({ initialData }: { initialData?: any }) {
                   Endorsement Profiles ({endorsements.length})
                 </h4>
                 <p className="text-[11px] text-gray-400 mt-0.5">
-                  Public figures, educators, and supporters. Can add more endorsements.
+                  Public figures, educators, and supporters. Can add more
+                  endorsements.
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -163,7 +170,9 @@ export function NoteOfSupportSection({ initialData }: { initialData?: any }) {
                   }}
                   className="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
                 >
-                  {openIndices.length === endorsements.length ? "Collapse All" : "Expand All"}
+                  {openIndices.length === endorsements.length
+                    ? "Collapse All"
+                    : "Expand All"}
                 </button>
                 <button
                   type="button"
@@ -182,7 +191,10 @@ export function NoteOfSupportSection({ initialData }: { initialData?: any }) {
                 className="p-8 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200 text-center text-xs text-gray-400 cursor-pointer hover:bg-gray-100/70 hover:border-gray-300 transition-all flex flex-col items-center justify-center gap-2"
               >
                 <Plus className="w-5 h-5 text-gray-400" />
-                <span>No endorsements added yet. Click to add your first note of support.</span>
+                <span>
+                  No endorsements added yet. Click to add your first note of
+                  support.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -196,7 +208,9 @@ export function NoteOfSupportSection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveEndorsement(idx)}
@@ -207,13 +221,17 @@ export function NoteOfSupportSection({ initialData }: { initialData?: any }) {
                       <InputField
                         label="Supporter Name"
                         value={item.name}
-                        onChange={(e) => handleUpdateEndorsement(idx, "name", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateEndorsement(idx, "name", e.target.value)
+                        }
                         placeholder="e.g. Sharman Joshi"
                       />
                       <InputField
                         label="Title / Designation"
                         value={item.role}
-                        onChange={(e) => handleUpdateEndorsement(idx, "role", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateEndorsement(idx, "role", e.target.value)
+                        }
                         placeholder="e.g. Actor & LFCS Supporter"
                       />
                     </div>
@@ -222,7 +240,9 @@ export function NoteOfSupportSection({ initialData }: { initialData?: any }) {
                     <InputField
                       label="Highlighted Headline Quote"
                       value={item.headline}
-                      onChange={(e) => handleUpdateEndorsement(idx, "headline", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateEndorsement(idx, "headline", e.target.value)
+                      }
                       placeholder="e.g. Some journeys are worth supporting..."
                     />
 
@@ -230,7 +250,9 @@ export function NoteOfSupportSection({ initialData }: { initialData?: any }) {
                     <TextAreaField
                       label="Full Testimonial Quote"
                       value={item.quote}
-                      onChange={(e) => handleUpdateEndorsement(idx, "quote", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateEndorsement(idx, "quote", e.target.value)
+                      }
                       rows={3}
                       placeholder="e.g. I am happy to extend my support to Little Flower..."
                     />
@@ -239,7 +261,9 @@ export function NoteOfSupportSection({ initialData }: { initialData?: any }) {
                     <InputField
                       label="Read Note Link"
                       value={item.link}
-                      onChange={(e) => handleUpdateEndorsement(idx, "link", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateEndorsement(idx, "link", e.target.value)
+                      }
                       placeholder="e.g. /about#supporter-note"
                     />
 
@@ -247,7 +271,9 @@ export function NoteOfSupportSection({ initialData }: { initialData?: any }) {
                     <ImagePickerField
                       label="Supporter Portrait Photo"
                       value={item.image}
-                      onChange={(url) => handleUpdateEndorsement(idx, "image", url)}
+                      onChange={(url) =>
+                        handleUpdateEndorsement(idx, "image", url)
+                      }
                       placeholder="e.g. Cloudinary portrait photo URL"
                     />
                   </CollapsibleCard>

@@ -70,14 +70,18 @@ export function ImagePickerField({
         } else {
           onChange?.(json.url);
         }
-        const sizeMsg = json.sizeKb ? ` (${json.originalSizeKb} KB → ${json.sizeKb} KB WebP)` : "";
+        const sizeMsg = json.sizeKb
+          ? ` (${json.originalSizeKb} KB → ${json.sizeKb} KB WebP)`
+          : "";
         toast.success(`Image uploaded as WebP!${sizeMsg}`, { id: toastId });
       } else {
         toast.error(json.error || "Failed to upload image", { id: toastId });
       }
     } catch (err: any) {
       console.error("Upload error:", err);
-      toast.error(err?.message || "Network error uploading image", { id: toastId });
+      toast.error(err?.message || "Network error uploading image", {
+        id: toastId,
+      });
     } finally {
       setUploading(false);
       if (fileInputRef.current) {
@@ -337,7 +341,10 @@ export function ImagePickerField({
                         <Check className="w-3 h-3 stroke-[2.5]" />
                         <span>Uploaded</span>
                       </div>
-                      <p className="text-[11px] text-slate-500 font-mono truncate" title={imgUrl}>
+                      <p
+                        className="text-[11px] text-slate-500 font-mono truncate"
+                        title={imgUrl}
+                      >
                         {imgUrl}
                       </p>
                     </div>
@@ -360,7 +367,9 @@ export function ImagePickerField({
         </div>
       )}
 
-      {helperText && <span className="text-[11px] text-slate-500">{helperText}</span>}
+      {helperText && (
+        <span className="text-[11px] text-slate-500">{helperText}</span>
+      )}
     </div>
   );
 }

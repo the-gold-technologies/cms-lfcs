@@ -63,10 +63,16 @@ export function SetupProcessSection({ initialData }: { initialData?: any }) {
 
   const handleRemoveStep = (index: number) => {
     setSteps((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateStep = (index: number, field: keyof SetupStep, value: string) => {
+  const handleUpdateStep = (
+    index: number,
+    field: keyof SetupStep,
+    value: string,
+  ) => {
     setSteps((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -178,7 +184,10 @@ export function SetupProcessSection({ initialData }: { initialData?: any }) {
                 className="p-8 border-2 border-dashed border-gray-200 rounded-2xl text-center text-gray-400 hover:border-[#842b46] hover:text-[#842b46] transition-colors cursor-pointer text-xs font-medium flex flex-col items-center gap-2"
               >
                 <Plus className="w-6 h-6 text-gray-300" />
-                <span>No setup steps added yet. Click to add your first roadmap step.</span>
+                <span>
+                  No setup steps added yet. Click to add your first roadmap
+                  step.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -190,7 +199,9 @@ export function SetupProcessSection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveStep(idx)}
@@ -200,14 +211,18 @@ export function SetupProcessSection({ initialData }: { initialData?: any }) {
                       <InputField
                         label="Step Number"
                         value={step.n ?? ""}
-                        onChange={(e) => handleUpdateStep(idx, "n", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateStep(idx, "n", e.target.value)
+                        }
                         placeholder="e.g. 01"
                       />
                       <div className="sm:col-span-3">
                         <InputField
                           label="Step Title"
                           value={step.title}
-                          onChange={(e) => handleUpdateStep(idx, "title", e.target.value)}
+                          onChange={(e) =>
+                            handleUpdateStep(idx, "title", e.target.value)
+                          }
                           placeholder="e.g. Initial Enquiry"
                         />
                       </div>
@@ -216,7 +231,9 @@ export function SetupProcessSection({ initialData }: { initialData?: any }) {
                     <TextAreaField
                       label="Step Description"
                       value={step.desc}
-                      onChange={(e) => handleUpdateStep(idx, "desc", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateStep(idx, "desc", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. Share your interest in establishing an LFCS school..."
                     />
@@ -228,7 +245,11 @@ export function SetupProcessSection({ initialData }: { initialData?: any }) {
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

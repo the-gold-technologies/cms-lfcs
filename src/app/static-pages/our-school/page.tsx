@@ -3,7 +3,11 @@
 import React, { useState, useEffect } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { FormIntroSection } from "@/components/FormIntroSection";
-import { OurSchoolHeroSection, AllSchoolsListSection, OurSchoolCTASection } from "./components";
+import {
+  OurSchoolHeroSection,
+  AllSchoolsListSection,
+  OurSchoolCTASection,
+} from "./components";
 
 export default function OurSchoolPageEditor() {
   const [pageData, setPageData] = useState<any>(null);

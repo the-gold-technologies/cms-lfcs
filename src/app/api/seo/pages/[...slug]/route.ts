@@ -34,7 +34,10 @@ export async function GET(
     });
 
     if (!page) {
-      return NextResponse.json({ success: false, error: "Page not found" }, { status: 404 });
+      return NextResponse.json(
+        { success: false, error: "Page not found" },
+        { status: 404 },
+      );
     }
 
     return NextResponse.json({ success: true, data: page });
@@ -63,7 +66,10 @@ export async function PUT(
     const { seo } = body;
 
     if (!seo) {
-      return NextResponse.json({ success: false, error: "SEO data is required" }, { status: 400 });
+      return NextResponse.json(
+        { success: false, error: "SEO data is required" },
+        { status: 400 },
+      );
     }
 
     const updatedPage = await prisma.page.upsert({

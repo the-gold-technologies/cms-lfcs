@@ -145,7 +145,9 @@ export default function PageSpecificSEODetail() {
       <div className="flex h-[60vh] items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <Loader2 className="w-8 h-8 text-[#842b46] animate-spin" />
-          <span className="text-xs font-semibold text-gray-400">Loading page SEO settings...</span>
+          <span className="text-xs font-semibold text-gray-400">
+            Loading page SEO settings...
+          </span>
         </div>
       </div>
     );
@@ -168,7 +170,11 @@ export default function PageSpecificSEODetail() {
             description={`Manage the search engine visibility and metadata for the /${formData.slug === "home" ? "" : formData.slug} route.`}
           />
           <div className="mb-2 shrink-0">
-            <SaveButton onClick={handleSave} loading={isSaving} className="w-auto px-10 shrink-0" />
+            <SaveButton
+              onClick={handleSave}
+              loading={isSaving}
+              className="w-auto px-10 shrink-0"
+            />
           </div>
         </div>
       </div>
@@ -180,13 +186,17 @@ export default function PageSpecificSEODetail() {
             <div className="p-2.5 bg-rose-50 text-[#842b46] rounded-2xl">
               <Search className="w-5 h-5" />
             </div>
-            <h2 className="text-xl font-bold text-gray-900">Search Engine Meta</h2>
+            <h2 className="text-xl font-bold text-gray-900">
+              Search Engine Meta
+            </h2>
           </div>
 
           <InputField
             label="Meta Title (Browser Tab)"
             value={formData.metaTitle}
-            onChange={(e) => setFormData({ ...formData, metaTitle: e.target.value })}
+            onChange={(e) =>
+              setFormData({ ...formData, metaTitle: e.target.value })
+            }
             placeholder="e.g. Academics | Little Flower Group of Schools"
             helperText="Page-specific title. Overrides default site title to improve search relevance for this page."
           />
@@ -194,7 +204,9 @@ export default function PageSpecificSEODetail() {
           <TextAreaField
             label="Meta Description"
             value={formData.metaDescription}
-            onChange={(e) => setFormData({ ...formData, metaDescription: e.target.value })}
+            onChange={(e) =>
+              setFormData({ ...formData, metaDescription: e.target.value })
+            }
             placeholder="A compelling summary for search result snippets (keep under 160 chars)."
             rows={4}
             helperText="A brief summary of this specific page's content. Search engines use this for result snippets."
@@ -204,14 +216,18 @@ export default function PageSpecificSEODetail() {
             <InputField
               label="Target Keywords"
               value={formData.targetKeywords}
-              onChange={(e) => setFormData({ ...formData, targetKeywords: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, targetKeywords: e.target.value })
+              }
               placeholder="e.g. CBSE schools Mau, admission, academics"
               helperText="Comma-separated keywords or phrases you want this specific page to rank for."
             />
             <InputField
               label="Canonical URL"
               value={formData.canonicalUrl}
-              onChange={(e) => setFormData({ ...formData, canonicalUrl: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, canonicalUrl: e.target.value })
+              }
               placeholder="https://lfgos.com/academics"
               helperText="The preferred canonical URL for this page. Helps search engines prevent duplicate content."
             />
@@ -225,8 +241,9 @@ export default function PageSpecificSEODetail() {
                 <div className="group relative flex items-center">
                   <HelpCircle className="w-3.5 h-3.5 cursor-help text-gray-300 hover:text-[#842b46] transition-colors" />
                   <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-max max-w-[280px] px-4 py-3 bg-white text-gray-900 text-[11px] font-medium rounded-2xl shadow-xl border border-gray-100 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none z-50 normal-case tracking-normal text-center leading-relaxed">
-                    JSON-LD structured data schema markup for this specific page. Do not include
-                    &lt;script&gt; tags, just the raw JSON object.
+                    JSON-LD structured data schema markup for this specific
+                    page. Do not include &lt;script&gt; tags, just the raw JSON
+                    object.
                     <div className="absolute top-full left-1/2 -translate-x-1/2 border-[6px] border-transparent border-t-white"></div>
                   </div>
                 </div>
@@ -251,7 +268,9 @@ export default function PageSpecificSEODetail() {
             </div>
             <textarea
               value={formData.schema}
-              onChange={(e) => setFormData({ ...formData, schema: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, schema: e.target.value })
+              }
               placeholder='e.g. { "@context": "https://schema.org", "@type": "WebPage", ... }'
               rows={8}
               className="w-full font-mono text-xs px-6 py-4 bg-white border border-gray-200 rounded-2xl focus:ring-2 focus:ring-[#842b46] focus:border-[#842b46] outline-hidden transition-all text-gray-800"
@@ -298,7 +317,9 @@ export default function PageSpecificSEODetail() {
                 type="checkbox"
                 className="sr-only peer"
                 checked={!formData.noIndex}
-                onChange={(e) => setFormData({ ...formData, noIndex: !e.target.checked })}
+                onChange={(e) =>
+                  setFormData({ ...formData, noIndex: !e.target.checked })
+                }
               />
               <div className="w-11 h-6 bg-gray-200 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
               <span className="ml-3 text-xs sm:text-sm font-bold text-gray-700">
@@ -314,7 +335,11 @@ export default function PageSpecificSEODetail() {
         <p className="text-xs text-gray-500 font-medium pl-2 hidden sm:block">
           Page-level SEO metadata will be published on save.
         </p>
-        <SaveButton onClick={handleSave} loading={isSaving} className="w-full sm:w-auto px-10" />
+        <SaveButton
+          onClick={handleSave}
+          loading={isSaving}
+          className="w-full sm:w-auto px-10"
+        />
       </div>
     </div>
   );

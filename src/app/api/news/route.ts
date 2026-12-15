@@ -11,7 +11,10 @@ export async function GET() {
     return NextResponse.json({ success: true, data: news });
   } catch (error) {
     console.error("News fetch error:", error);
-    return NextResponse.json({ success: false, error: "Failed to fetch news" }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: "Failed to fetch news" },
+      { status: 500 },
+    );
   }
 }
 
@@ -21,11 +24,15 @@ export async function POST(req: Request) {
     if (!authCheck.authorized) return authCheck.response;
 
     const body = await req.json();
-    const { title, excerpt, date, img, source, url, content, isFeaturedHome } = body;
+    const { title, excerpt, date, img, source, url, content, isFeaturedHome } =
+      body;
 
     if (!title || !excerpt || !date || !source || !url) {
       return NextResponse.json(
-        { success: false, error: "Title, excerpt, date, source, and URL are required" },
+        {
+          success: false,
+          error: "Title, excerpt, date, source, and URL are required",
+        },
         { status: 400 },
       );
     }

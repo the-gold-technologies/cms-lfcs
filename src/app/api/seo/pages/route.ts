@@ -55,7 +55,8 @@ const LFCS_CORE_PAGES = [
     metaTitle: "Student Life at LFCS | Little Flower Group of Schools",
     metaDescription:
       "Life at LFCS is beyond textbooks and classrooms. Explore sports, creative activities, trips, and more opportunities for students.",
-    targetKeywords: "life at LFCS, school sports, extracurricular activities, creative arts, clubs",
+    targetKeywords:
+      "life at LFCS, school sports, extracurricular activities, creative arts, clubs",
     canonicalUrl: "https://lfgos.com/experience",
   },
   {
@@ -87,7 +88,8 @@ const LFCS_CORE_PAGES = [
     metaTitle: "News & Events | Little Flower Group of Schools",
     metaDescription:
       "Latest news, announcements, events and press coverage from Little Flower Group of Schools, including the LFCS School Associate Program launch.",
-    targetKeywords: "school news, annual day, LFCS announcements, school events, press release",
+    targetKeywords:
+      "school news, annual day, LFCS announcements, school events, press release",
     canonicalUrl: "https://lfgos.com/news-&-events",
   },
   {

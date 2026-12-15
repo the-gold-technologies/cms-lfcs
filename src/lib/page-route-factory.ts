@@ -85,7 +85,9 @@ export function createPageRouteHandlers(slug: string, defaultTitle: string) {
             where: { id: existing.id },
             data: { content },
           });
-          cleanupObsoleteCloudinaryAssets(existing.content, content).catch(console.error);
+          cleanupObsoleteCloudinaryAssets(existing.content, content).catch(
+            console.error,
+          );
         } else {
           const highest = await prisma.section.aggregate({
             where: { pageId: page.id },

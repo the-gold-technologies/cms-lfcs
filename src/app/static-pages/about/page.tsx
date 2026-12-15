@@ -42,7 +42,9 @@ export default function AboutPageEditor() {
 
       <AboutHeroSection initialData={pageData?.AboutHeroSection} />
       <OurStorySection initialData={pageData?.OurStorySection} />
-      <EducationalApproachSection initialData={pageData?.EducationalApproachSection} />
+      <EducationalApproachSection
+        initialData={pageData?.EducationalApproachSection}
+      />
       <VisionMissionSection initialData={pageData?.VisionMissionSection} />
       <OurValuesSection initialData={pageData?.OurValuesSection} />
       <LeadershipSection initialData={pageData?.LeadershipSection} />

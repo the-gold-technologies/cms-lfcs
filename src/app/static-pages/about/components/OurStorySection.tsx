@@ -58,7 +58,11 @@ export function OurStorySection({ initialData }: { initialData?: any }) {
     setStats((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const handleUpdateStat = (index: number, field: keyof StoryStat, value: string) => {
+  const handleUpdateStat = (
+    index: number,
+    field: keyof StoryStat,
+    value: string,
+  ) => {
     setStats((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -190,7 +194,9 @@ export function OurStorySection({ initialData }: { initialData?: any }) {
                 className="p-8 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200 text-center text-xs text-gray-400 cursor-pointer hover:bg-gray-100/70 hover:border-gray-300 transition-all flex flex-col items-center justify-center gap-2"
               >
                 <Plus className="w-5 h-5 text-gray-400" />
-                <span>No metrics added yet. Click to add your first metric.</span>
+                <span>
+                  No metrics added yet. Click to add your first metric.
+                </span>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -216,14 +222,18 @@ export function OurStorySection({ initialData }: { initialData?: any }) {
                     <InputField
                       label="Value"
                       value={st.value}
-                      onChange={(e) => handleUpdateStat(idx, "value", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateStat(idx, "value", e.target.value)
+                      }
                       placeholder="e.g. 1993"
                     />
 
                     <InputField
                       label="Label"
                       value={st.label}
-                      onChange={(e) => handleUpdateStat(idx, "label", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateStat(idx, "label", e.target.value)
+                      }
                       placeholder="e.g. Year Founded"
                     />
                   </div>

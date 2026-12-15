@@ -71,7 +71,11 @@ export function HeroSection({ initialData }: { initialData?: any }) {
     setStats((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const handleUpdateStat = (index: number, field: keyof MetricItem, value: string) => {
+  const handleUpdateStat = (
+    index: number,
+    field: keyof MetricItem,
+    value: string,
+  ) => {
     setStats((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -214,8 +218,8 @@ export function HeroSection({ initialData }: { initialData?: any }) {
                   Key Metrics Bar ({stats.length})
                 </h4>
                 <p className="text-[11px] text-gray-400 mt-0.5">
-                  Floating statistics bar displayed prominently under the hero section. Can add more
-                  than 4 metrics.
+                  Floating statistics bar displayed prominently under the hero
+                  section. Can add more than 4 metrics.
                 </p>
               </div>
               <button
@@ -234,7 +238,9 @@ export function HeroSection({ initialData }: { initialData?: any }) {
                 className="p-8 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200 text-center text-xs text-gray-400 cursor-pointer hover:bg-gray-100/70 hover:border-gray-300 transition-all flex flex-col items-center justify-center gap-2"
               >
                 <Plus className="w-5 h-5 text-gray-400" />
-                <span>No metrics added yet. Click to add your first metric.</span>
+                <span>
+                  No metrics added yet. Click to add your first metric.
+                </span>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
@@ -260,14 +266,18 @@ export function HeroSection({ initialData }: { initialData?: any }) {
                     <InputField
                       label="Value / Metric"
                       value={stat.value}
-                      onChange={(e) => handleUpdateStat(idx, "value", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateStat(idx, "value", e.target.value)
+                      }
                       placeholder="e.g. 40000+"
                     />
 
                     <InputField
                       label="Label"
                       value={stat.label}
-                      onChange={(e) => handleUpdateStat(idx, "label", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateStat(idx, "label", e.target.value)
+                      }
                       placeholder="e.g. Students Enrolled"
                     />
                   </div>

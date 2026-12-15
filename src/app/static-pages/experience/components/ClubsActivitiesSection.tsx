@@ -59,10 +59,16 @@ export function ClubsActivitiesSection({ initialData }: { initialData?: any }) {
 
   const handleRemoveClub = (index: number) => {
     setClubs((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateClub = (index: number, field: keyof ClubCard, value: string) => {
+  const handleUpdateClub = (
+    index: number,
+    field: keyof ClubCard,
+    value: string,
+  ) => {
     setClubs((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -182,7 +188,9 @@ export function ClubsActivitiesSection({ initialData }: { initialData?: any }) {
                 className="p-8 border-2 border-dashed border-gray-200 rounded-2xl text-center text-gray-400 hover:border-[#842b46] hover:text-[#842b46] transition-colors cursor-pointer text-xs font-medium flex flex-col items-center gap-2"
               >
                 <Plus className="w-6 h-6 text-gray-300" />
-                <span>No clubs added yet. Click to add the first club card.</span>
+                <span>
+                  No clubs added yet. Click to add the first club card.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -195,7 +203,9 @@ export function ClubsActivitiesSection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveClub(idx)}
@@ -205,13 +215,17 @@ export function ClubsActivitiesSection({ initialData }: { initialData?: any }) {
                       <InputField
                         label="Club Name"
                         value={club.name}
-                        onChange={(e) => handleUpdateClub(idx, "name", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateClub(idx, "name", e.target.value)
+                        }
                         placeholder="e.g. Academic competitions"
                       />
                       <InputField
                         label="Badge Color Hex (Optional)"
                         value={club.bg ?? ""}
-                        onChange={(e) => handleUpdateClub(idx, "bg", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateClub(idx, "bg", e.target.value)
+                        }
                         placeholder="e.g. #e5a024"
                       />
                     </div>
@@ -231,7 +245,11 @@ export function ClubsActivitiesSection({ initialData }: { initialData?: any }) {
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

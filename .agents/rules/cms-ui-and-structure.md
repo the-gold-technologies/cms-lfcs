@@ -13,7 +13,13 @@ Next.js (App Router) + React + TypeScript · Tailwind CSS v4 (`@tailwindcss/post
 Prettier config (`.prettierrc.json`) — use exactly:
 
 ```json
-{ "semi": true, "trailingComma": "all", "singleQuote": false, "printWidth": 100, "tabWidth": 2 }
+{
+  "semi": true,
+  "trailingComma": "all",
+  "singleQuote": false,
+  "printWidth": 100,
+  "tabWidth": 2
+}
 ```
 
 Path aliases (`tsconfig.json`): `@/*` → `src/*`, `@/components/*`, `@/lib/*`, `@/static-pages/*` → `src/app/static-pages/*`.
@@ -175,7 +181,10 @@ export function XSection({ initialData }: { initialData?: any }) {
       const res = await fetch("/api/<slug>", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ section: "XSection", content: { tagline, cards } }),
+        body: JSON.stringify({
+          section: "XSection",
+          content: { tagline, cards },
+        }),
       });
       const json = await res.json();
       if (json.success) {

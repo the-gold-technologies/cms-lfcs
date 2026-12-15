@@ -42,8 +42,16 @@ export function AwardsSection({ initialData }: { initialData?: any }) {
           initialData.awards.map((a: any) => ({
             title: a.title ?? "",
             desc: a.desc ?? "",
-            image: a.image ?? (Array.isArray(a.images) && a.images.length > 0 ? a.images[0] : ""),
-            images: Array.isArray(a.images) ? a.images : a.image ? [a.image] : [],
+            image:
+              a.image ??
+              (Array.isArray(a.images) && a.images.length > 0
+                ? a.images[0]
+                : ""),
+            images: Array.isArray(a.images)
+              ? a.images
+              : a.image
+                ? [a.image]
+                : [],
           })),
         );
       } else {
@@ -67,10 +75,16 @@ export function AwardsSection({ initialData }: { initialData?: any }) {
 
   const handleRemoveAward = (index: number) => {
     setAwards((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateAward = (index: number, field: keyof AwardItem, val: any) => {
+  const handleUpdateAward = (
+    index: number,
+    field: keyof AwardItem,
+    val: any,
+  ) => {
     setAwards((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: val };
@@ -93,7 +107,12 @@ export function AwardsSection({ initialData }: { initialData?: any }) {
             title: a.title,
             desc: a.desc,
             image: a.image,
-            images: a.images && a.images.length > 0 ? a.images : a.image ? [a.image] : [],
+            images:
+              a.images && a.images.length > 0
+                ? a.images
+                : a.image
+                  ? [a.image]
+                  : [],
           })),
         },
       };
@@ -198,7 +217,9 @@ export function AwardsSection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveAward(idx)}
@@ -206,14 +227,18 @@ export function AwardsSection({ initialData }: { initialData?: any }) {
                     <InputField
                       label="Award Title"
                       value={award.title}
-                      onChange={(e) => handleUpdateAward(idx, "title", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateAward(idx, "title", e.target.value)
+                      }
                       placeholder="e.g. International Academic Recognition"
                     />
 
                     <TextAreaField
                       label="Award Narrative"
                       value={award.desc}
-                      onChange={(e) => handleUpdateAward(idx, "desc", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateAward(idx, "desc", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. Representation at the 1st International & 31st Annual Conference..."
                     />

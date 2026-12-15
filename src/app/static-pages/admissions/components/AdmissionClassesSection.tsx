@@ -17,7 +17,11 @@ export interface AdmissionClass {
   image: string;
 }
 
-export function AdmissionClassesSection({ initialData }: { initialData?: any }) {
+export function AdmissionClassesSection({
+  initialData,
+}: {
+  initialData?: any;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -73,10 +77,16 @@ export function AdmissionClassesSection({ initialData }: { initialData?: any }) 
 
   const handleRemoveClass = (index: number) => {
     setClasses((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateClass = (index: number, field: keyof AdmissionClass, value: string) => {
+  const handleUpdateClass = (
+    index: number,
+    field: keyof AdmissionClass,
+    value: string,
+  ) => {
     setClasses((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -195,8 +205,8 @@ export function AdmissionClassesSection({ initialData }: { initialData?: any }) 
                   Learning Stages ({classes.length})
                 </h4>
                 <p className="text-[11px] text-gray-400 mt-0.5">
-                  Educational stages open for admissions (e.g. Early Years, Primary, Middle,
-                  Secondary, Senior Secondary).
+                  Educational stages open for admissions (e.g. Early Years,
+                  Primary, Middle, Secondary, Senior Secondary).
                 </p>
               </div>
               <button
@@ -215,7 +225,9 @@ export function AdmissionClassesSection({ initialData }: { initialData?: any }) 
                 className="p-8 border-2 border-dashed border-gray-200 rounded-2xl text-center text-gray-400 hover:border-[#842b46] hover:text-[#842b46] transition-colors cursor-pointer text-xs font-medium flex flex-col items-center gap-2"
               >
                 <Plus className="w-6 h-6 text-gray-300" />
-                <span>No learning stages added yet. Click to add the first stage.</span>
+                <span>
+                  No learning stages added yet. Click to add the first stage.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -228,7 +240,9 @@ export function AdmissionClassesSection({ initialData }: { initialData?: any }) 
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveClass(idx)}
@@ -238,13 +252,17 @@ export function AdmissionClassesSection({ initialData }: { initialData?: any }) 
                       <InputField
                         label="Stage Title"
                         value={cls.title}
-                        onChange={(e) => handleUpdateClass(idx, "title", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateClass(idx, "title", e.target.value)
+                        }
                         placeholder="e.g. Early Years"
                       />
                       <InputField
                         label="Grades Range"
                         value={cls.grades}
-                        onChange={(e) => handleUpdateClass(idx, "grades", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateClass(idx, "grades", e.target.value)
+                        }
                         placeholder="e.g. Nursery — UKG"
                       />
                     </div>
@@ -252,7 +270,9 @@ export function AdmissionClassesSection({ initialData }: { initialData?: any }) 
                     <TextAreaField
                       label="Stage Description"
                       value={cls.desc}
-                      onChange={(e) => handleUpdateClass(idx, "desc", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateClass(idx, "desc", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. Focus on play-based learning, sensory development..."
                     />
@@ -272,7 +292,11 @@ export function AdmissionClassesSection({ initialData }: { initialData?: any }) 
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

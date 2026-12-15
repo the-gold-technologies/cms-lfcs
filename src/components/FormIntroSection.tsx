@@ -114,7 +114,8 @@ export function FormIntroSection({
               <div>
                 <p className="text-xs font-bold text-gray-800">{inboxLabel}</p>
                 <p className="text-[11px] text-gray-500">
-                  Enquiries submitted through this form are collected in the Submissions module.
+                  Enquiries submitted through this form are collected in the
+                  Submissions module.
                 </p>
               </div>
             </div>

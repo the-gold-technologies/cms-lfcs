@@ -142,10 +142,9 @@ export default function SitemapRobotsPage() {
     );
   }
 
-  const websiteBaseUrl = (process.env.NEXT_PUBLIC_WEBSITE_URL || "https://lfgos.com").replace(
-    /\/$/,
-    "",
-  );
+  const websiteBaseUrl = (
+    process.env.NEXT_PUBLIC_WEBSITE_URL || "https://lfgos.com"
+  ).replace(/\/$/, "");
 
   return (
     <div className="flex flex-col gap-8 max-w-6xl mx-auto pb-24 animate-in fade-in duration-500">
@@ -156,7 +155,11 @@ export default function SitemapRobotsPage() {
           description="Configure search engine crawler visibility, robots rules, and dynamic sitemap options."
         />
         <div className="mb-2 shrink-0">
-          <SaveButton onClick={handleSave} loading={isSaving} className="w-auto px-10" />
+          <SaveButton
+            onClick={handleSave}
+            loading={isSaving}
+            className="w-auto px-10"
+          />
         </div>
       </div>
 
@@ -167,8 +170,8 @@ export default function SitemapRobotsPage() {
             LIVE SEO ENDPOINTS
           </span>
           <p className="text-xs text-gray-500 mt-1 font-normal">
-            These are crawled automatically by search bots like Googlebot. Click below to inspect
-            your live files:
+            These are crawled automatically by search bots like Googlebot. Click
+            below to inspect your live files:
           </p>
         </div>
 
@@ -208,8 +211,9 @@ export default function SitemapRobotsPage() {
           <div>
             <h2 className="text-xl font-bold text-gray-900">Sitemap Options</h2>
             <p className="text-xs text-gray-500 mt-0.5">
-              A sitemap tells search engines which pages and files you think are important in your
-              site, and provides valuable information about them.
+              A sitemap tells search engines which pages and files you think are
+              important in your site, and provides valuable information about
+              them.
             </p>
           </div>
         </div>
@@ -217,10 +221,12 @@ export default function SitemapRobotsPage() {
         {/* Option 1: Generate sitemap.xml Toggle */}
         <div className="bg-gray-50/70 p-5 rounded-2xl border border-gray-100 flex items-center justify-between gap-4">
           <div>
-            <h3 className="text-sm font-bold text-gray-900">Generate sitemap.xml</h3>
+            <h3 className="text-sm font-bold text-gray-900">
+              Generate sitemap.xml
+            </h3>
             <p className="text-xs text-gray-500 mt-0.5">
-              Automatically compiles all school pages, campuses, and news articles into an XML
-              sitemap.
+              Automatically compiles all school pages, campuses, and news
+              articles into an XML sitemap.
             </p>
           </div>
 
@@ -238,9 +244,12 @@ export default function SitemapRobotsPage() {
         {/* Option 2: Custom Sitemap XML File Upload */}
         <div className="bg-gray-50/70 p-5 rounded-2xl border border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-sm font-bold text-gray-900">Custom Sitemap XML File</h3>
+            <h3 className="text-sm font-bold text-gray-900">
+              Custom Sitemap XML File
+            </h3>
             <p className="text-xs text-gray-500 mt-0.5">
-              Upload a custom XML sitemap to override the automatically generated version.
+              Upload a custom XML sitemap to override the automatically
+              generated version.
             </p>
           </div>
 
@@ -256,7 +265,9 @@ export default function SitemapRobotsPage() {
             {customSitemapFileName ? (
               <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-semibold">
                 <FileCode className="w-4 h-4 text-emerald-600" />
-                <span className="truncate max-w-[140px]">{customSitemapFileName}</span>
+                <span className="truncate max-w-[140px]">
+                  {customSitemapFileName}
+                </span>
                 <button
                   type="button"
                   onClick={clearCustomXml}
@@ -288,7 +299,9 @@ export default function SitemapRobotsPage() {
               <FileText className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-gray-900">Robots.txt Directives</h2>
+              <h2 className="text-xl font-bold text-gray-900">
+                Robots.txt Directives
+              </h2>
             </div>
           </div>
 
@@ -312,13 +325,16 @@ export default function SitemapRobotsPage() {
         </div>
 
         <p className="text-xs text-gray-400 -mt-2">
-          Robots.txt tells search engine crawlers which URLs the crawler can access on your site.
-          This is used mainly to avoid overloading your site with requests.
+          Robots.txt tells search engine crawlers which URLs the crawler can
+          access on your site. This is used mainly to avoid overloading your
+          site with requests.
         </p>
 
         {/* Textarea Label & Editor */}
         <div className="flex flex-col gap-2">
-          <label className="text-xs font-bold text-gray-700 lowercase">robots.txt directives</label>
+          <label className="text-xs font-bold text-gray-700 lowercase">
+            robots.txt directives
+          </label>
           <textarea
             value={robotsTxt}
             onChange={(e) => setRobotsTxt(e.target.value)}
@@ -332,9 +348,14 @@ export default function SitemapRobotsPage() {
       {/* Sticky Bottom Save Bar */}
       <div className="sticky bottom-4 z-30 p-3 bg-white/95 backdrop-blur-md rounded-2xl border border-gray-100 shadow-xl flex items-center justify-between gap-4">
         <p className="text-xs text-gray-500 font-medium pl-2 hidden sm:block">
-          Sitemap &amp; robots.txt changes apply immediately to crawler endpoints.
+          Sitemap &amp; robots.txt changes apply immediately to crawler
+          endpoints.
         </p>
-        <SaveButton onClick={handleSave} loading={isSaving} className="w-full sm:w-auto px-10" />
+        <SaveButton
+          onClick={handleSave}
+          loading={isSaving}
+          className="w-full sm:w-auto px-10"
+        />
       </div>
     </div>
   );

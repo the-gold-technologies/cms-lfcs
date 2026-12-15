@@ -25,8 +25,11 @@ interface FaqItem {
   a: string;
 }
 
-const WEBSITE_URL = (process.env.NEXT_PUBLIC_WEBSITE_URL || "https://lfgos.com").replace(/\/$/, "");
-const BOLD_HINT = "Wrap words in **double asterisks** to show them in bold (target keywords).";
+const WEBSITE_URL = (
+  process.env.NEXT_PUBLIC_WEBSITE_URL || "https://lfgos.com"
+).replace(/\/$/, "");
+const BOLD_HINT =
+  "Wrap words in **double asterisks** to show them in bold (target keywords).";
 
 function Toggle({
   label,
@@ -46,7 +49,9 @@ function Toggle({
   return (
     <div className="flex items-center gap-8 p-5 bg-gray-50/70 rounded-3xl border border-gray-100">
       <div className="flex-1">
-        <h4 className="font-bold text-gray-900 text-sm mb-1 uppercase tracking-tight">{label}</h4>
+        <h4 className="font-bold text-gray-900 text-sm mb-1 uppercase tracking-tight">
+          {label}
+        </h4>
         <p className="text-xs text-gray-500">{description}</p>
       </div>
       <label className="relative inline-flex items-center cursor-pointer">
@@ -88,7 +93,8 @@ function Card({
   );
 }
 
-const counter = (value: string, ideal: string) => `${value.length} characters (ideal ${ideal}).`;
+const counter = (value: string, ideal: string) =>
+  `${value.length} characters (ideal ${ideal}).`;
 
 export function FranchiseCityForm({
   initialData,
@@ -110,47 +116,69 @@ export function FranchiseCityForm({
     initialData?.menuDescription ?? "",
   );
   const [order, setOrder] = useState<string>(String(initialData?.order ?? ""));
-  const [isPublished, setIsPublished] = useState<boolean>(initialData?.isPublished ?? true);
-  const [showInMenu, setShowInMenu] = useState<boolean>(initialData?.showInMenu ?? true);
+  const [isPublished, setIsPublished] = useState<boolean>(
+    initialData?.isPublished ?? true,
+  );
+  const [showInMenu, setShowInMenu] = useState<boolean>(
+    initialData?.showInMenu ?? true,
+  );
 
   // Hero
   const [title, setTitle] = useState<string>(initialData?.title ?? "");
   const [intro, setIntro] = useState<string>(initialData?.intro ?? "");
-  const [heroImage, setHeroImage] = useState<string>(initialData?.heroImage ?? "");
-  const [heroImageAlt, setHeroImageAlt] = useState<string>(initialData?.heroImageAlt ?? "");
+  const [heroImage, setHeroImage] = useState<string>(
+    initialData?.heroImage ?? "",
+  );
+  const [heroImageAlt, setHeroImageAlt] = useState<string>(
+    initialData?.heroImageAlt ?? "",
+  );
 
   // Content sections
   const [sections, setSections] = useState<ContentSection[]>(
-    (Array.isArray(initialData?.sections) ? initialData.sections : []).map((s: any) => ({
-      heading: s?.heading ?? "",
-      body: s?.body ?? "",
-      bullets: Array.isArray(s?.bullets) ? s.bullets : [],
-      after: s?.after ?? "",
-    })),
+    (Array.isArray(initialData?.sections) ? initialData.sections : []).map(
+      (s: any) => ({
+        heading: s?.heading ?? "",
+        body: s?.body ?? "",
+        bullets: Array.isArray(s?.bullets) ? s.bullets : [],
+        after: s?.after ?? "",
+      }),
+    ),
   );
   const [openSections, setOpenSections] = useState<number[]>([]);
 
   // Call to action
-  const [ctaHeading, setCtaHeading] = useState<string>(initialData?.ctaHeading ?? "");
+  const [ctaHeading, setCtaHeading] = useState<string>(
+    initialData?.ctaHeading ?? "",
+  );
   const [ctaText, setCtaText] = useState<string>(initialData?.ctaText ?? "");
 
   // FAQs
   const [faqs, setFaqs] = useState<FaqItem[]>(
-    (Array.isArray(initialData?.faqs) ? initialData.faqs : []).map((f: any) => ({
-      q: f?.q ?? "",
-      a: f?.a ?? "",
-    })),
+    (Array.isArray(initialData?.faqs) ? initialData.faqs : []).map(
+      (f: any) => ({
+        q: f?.q ?? "",
+        a: f?.a ?? "",
+      }),
+    ),
   );
   const [openFaqs, setOpenFaqs] = useState<number[]>([]);
 
   // SEO
-  const [metaTitle, setMetaTitle] = useState<string>(initialData?.metaTitle ?? "");
+  const [metaTitle, setMetaTitle] = useState<string>(
+    initialData?.metaTitle ?? "",
+  );
   const [metaDescription, setMetaDescription] = useState<string>(
     initialData?.metaDescription ?? "",
   );
-  const [targetKeywords, setTargetKeywords] = useState<string>(initialData?.targetKeywords ?? "");
-  const [canonicalUrl, setCanonicalUrl] = useState<string>(initialData?.canonicalUrl ?? "");
-  const [noIndex, setNoIndex] = useState<boolean>(initialData?.noIndex ?? false);
+  const [targetKeywords, setTargetKeywords] = useState<string>(
+    initialData?.targetKeywords ?? "",
+  );
+  const [canonicalUrl, setCanonicalUrl] = useState<string>(
+    initialData?.canonicalUrl ?? "",
+  );
+  const [noIndex, setNoIndex] = useState<boolean>(
+    initialData?.noIndex ?? false,
+  );
   const [ogImage, setOgImage] = useState<string>(initialData?.ogImage ?? "");
   const [schema, setSchema] = useState<string>(initialData?.schema ?? "");
 
@@ -168,14 +196,20 @@ export function FranchiseCityForm({
     list.filter((i) => i !== idx).map((i) => (i > idx ? i - 1 : i));
 
   const addSection = () => {
-    setSections((prev) => [...prev, { heading: "", body: "", bullets: [], after: "" }]);
+    setSections((prev) => [
+      ...prev,
+      { heading: "", body: "", bullets: [], after: "" },
+    ]);
     setOpenSections((prev) => [...prev, sections.length]);
   };
   const updateSection = <K extends keyof ContentSection>(
     idx: number,
     field: K,
     value: ContentSection[K],
-  ) => setSections((prev) => prev.map((s, i) => (i === idx ? { ...s, [field]: value } : s)));
+  ) =>
+    setSections((prev) =>
+      prev.map((s, i) => (i === idx ? { ...s, [field]: value } : s)),
+    );
   const removeSection = (idx: number) => {
     setSections((prev) => prev.filter((_, i) => i !== idx));
     setOpenSections((prev) => removeIndex(prev, idx));
@@ -188,7 +222,9 @@ export function FranchiseCityForm({
       [copy[idx], copy[to]] = [copy[to], copy[idx]];
       return copy;
     });
-    setOpenSections((prev) => prev.map((i) => (i === idx ? to : i === to ? idx : i)));
+    setOpenSections((prev) =>
+      prev.map((i) => (i === idx ? to : i === to ? idx : i)),
+    );
   };
 
   const addFaq = () => {
@@ -196,7 +232,9 @@ export function FranchiseCityForm({
     setOpenFaqs((prev) => [...prev, faqs.length]);
   };
   const updateFaq = (idx: number, field: keyof FaqItem, value: string) =>
-    setFaqs((prev) => prev.map((f, i) => (i === idx ? { ...f, [field]: value } : f)));
+    setFaqs((prev) =>
+      prev.map((f, i) => (i === idx ? { ...f, [field]: value } : f)),
+    );
   const removeFaq = (idx: number) => {
     setFaqs((prev) => prev.filter((_, i) => i !== idx));
     setOpenFaqs((prev) => removeIndex(prev, idx));
@@ -221,7 +259,9 @@ export function FranchiseCityForm({
     setSaved(false);
     try {
       const res = await fetch(
-        isEdit ? `/api/franchise-cities/${initialData.id}` : "/api/franchise-cities",
+        isEdit
+          ? `/api/franchise-cities/${initialData.id}`
+          : "/api/franchise-cities",
         {
           method: isEdit ? "PUT" : "POST",
           headers: { "Content-Type": "application/json" },
@@ -257,7 +297,11 @@ export function FranchiseCityForm({
       }
 
       setSaved(true);
-      toast.success(isEdit ? "City page updated successfully!" : "City page created successfully!");
+      toast.success(
+        isEdit
+          ? "City page updated successfully!"
+          : "City page created successfully!",
+      );
       router.push("/franchise-cities");
       router.refresh();
     } catch {
@@ -385,14 +429,18 @@ export function FranchiseCityForm({
               <h4 className="text-xs font-bold uppercase tracking-wider text-gray-700">
                 Sections ({sections.length})
               </h4>
-              <p className="text-[11px] text-gray-400 mt-0.5">Shown in this order on the page.</p>
+              <p className="text-[11px] text-gray-400 mt-0.5">
+                Shown in this order on the page.
+              </p>
             </div>
             <div className="flex items-center gap-3">
               {sections.length > 0 && (
                 <button
                   type="button"
                   onClick={() =>
-                    setOpenSections(openSections.length ? [] : sections.map((_, i) => i))
+                    setOpenSections(
+                      openSections.length ? [] : sections.map((_, i) => i),
+                    )
                   }
                   className="text-[11px] font-semibold text-gray-500 hover:text-gray-900 cursor-pointer"
                 >
@@ -425,9 +473,15 @@ export function FranchiseCityForm({
                   key={idx}
                   index={idx}
                   title={s.heading || "Untitled Section"}
-                  subtitle={s.bullets.length ? `${s.bullets.length} list items` : undefined}
+                  subtitle={
+                    s.bullets.length
+                      ? `${s.bullets.length} list items`
+                      : undefined
+                  }
                   isOpen={openSections.includes(idx)}
-                  onToggle={() => setOpenSections((prev) => toggleIn(prev, idx))}
+                  onToggle={() =>
+                    setOpenSections((prev) => toggleIn(prev, idx))
+                  }
                   onDelete={() => removeSection(idx)}
                   deleteTitle="Delete Section"
                 >
@@ -452,7 +506,9 @@ export function FranchiseCityForm({
                   <InputField
                     label="Heading (H2)"
                     value={s.heading}
-                    onChange={(e) => updateSection(idx, "heading", e.target.value)}
+                    onChange={(e) =>
+                      updateSection(idx, "heading", e.target.value)
+                    }
                     placeholder="e.g. Open Best CBSE School Franchise in Prayagraj"
                   />
                   <TextAreaField
@@ -473,7 +529,9 @@ export function FranchiseCityForm({
                   <TextAreaField
                     label="Text After the List (Optional)"
                     value={s.after}
-                    onChange={(e) => updateSection(idx, "after", e.target.value)}
+                    onChange={(e) =>
+                      updateSection(idx, "after", e.target.value)
+                    }
                     rows={2}
                     placeholder="e.g. The best school franchise will answer these questions with ease."
                     helperText={BOLD_HINT}
@@ -520,7 +578,9 @@ export function FranchiseCityForm({
               {faqs.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => setOpenFaqs(openFaqs.length ? [] : faqs.map((_, i) => i))}
+                  onClick={() =>
+                    setOpenFaqs(openFaqs.length ? [] : faqs.map((_, i) => i))
+                  }
                   className="text-[11px] font-semibold text-gray-500 hover:text-gray-900 cursor-pointer"
                 >
                   {openFaqs.length ? "Collapse All" : "Expand All"}

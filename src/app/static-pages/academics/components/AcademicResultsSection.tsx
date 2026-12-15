@@ -43,7 +43,10 @@ export function AcademicResultsSection({ initialData }: { initialData?: any }) {
       setBadgeText(initialData.badgeText ?? "");
       setStats(
         Array.isArray(initialData.stats)
-          ? initialData.stats.map((st: any) => ({ value: st.value ?? "", label: st.label ?? "" }))
+          ? initialData.stats.map((st: any) => ({
+              value: st.value ?? "",
+              label: st.label ?? "",
+            }))
           : [],
       );
       setAchieversHeading(initialData.achieversHeading ?? "");
@@ -55,7 +58,11 @@ export function AcademicResultsSection({ initialData }: { initialData?: any }) {
     }
   }, [initialData]);
 
-  const handleUpdateStat = (index: number, field: keyof ResultStat, val: string) => {
+  const handleUpdateStat = (
+    index: number,
+    field: keyof ResultStat,
+    val: string,
+  ) => {
     setStats((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: val };
@@ -125,10 +132,12 @@ export function AcademicResultsSection({ initialData }: { initialData?: any }) {
                 <Trophy className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-gray-800">Board Results & Merit Lists</p>
+                <p className="text-xs font-bold text-gray-800">
+                  Board Results & Merit Lists
+                </p>
                 <p className="text-[11px] text-gray-500">
-                  Individual student names, percentages, and topper photographs are managed in the
-                  dedicated Board Results module.
+                  Individual student names, percentages, and topper photographs
+                  are managed in the dedicated Board Results module.
                 </p>
               </div>
             </div>
@@ -191,7 +200,9 @@ export function AcademicResultsSection({ initialData }: { initialData?: any }) {
               </h4>
               <button
                 type="button"
-                onClick={() => setStats((prev) => [...prev, { value: "", label: "" }])}
+                onClick={() =>
+                  setStats((prev) => [...prev, { value: "", label: "" }])
+                }
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#842b46] hover:text-[#0a192f] bg-[#842b46]/10 hover:bg-[#842b46]/20 px-3.5 py-1.5 rounded-xl transition-all cursor-pointer shadow-2xs"
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -204,7 +215,9 @@ export function AcademicResultsSection({ initialData }: { initialData?: any }) {
                   <InputField
                     label="Value"
                     value={stat.value}
-                    onChange={(e) => handleUpdateStat(idx, "value", e.target.value)}
+                    onChange={(e) =>
+                      handleUpdateStat(idx, "value", e.target.value)
+                    }
                     placeholder="e.g. 98%"
                   />
                 </div>
@@ -212,13 +225,17 @@ export function AcademicResultsSection({ initialData }: { initialData?: any }) {
                   <InputField
                     label="Label"
                     value={stat.label}
-                    onChange={(e) => handleUpdateStat(idx, "label", e.target.value)}
+                    onChange={(e) =>
+                      handleUpdateStat(idx, "label", e.target.value)
+                    }
                     placeholder="e.g. Class X Topper"
                   />
                 </div>
                 <button
                   type="button"
-                  onClick={() => setStats((prev) => prev.filter((_, i) => i !== idx))}
+                  onClick={() =>
+                    setStats((prev) => prev.filter((_, i) => i !== idx))
+                  }
                   className="mb-1 p-2 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
                   title="Remove Stat"
                 >
@@ -275,7 +292,11 @@ export function AcademicResultsSection({ initialData }: { initialData?: any }) {
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

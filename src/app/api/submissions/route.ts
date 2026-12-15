@@ -50,7 +50,9 @@ function getSmtpTransporter() {
   return nodemailer.createTransport({
     host,
     port,
-    secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465,
+    secure: process.env.SMTP_SECURE
+      ? process.env.SMTP_SECURE === "true"
+      : port === 465,
     auth: { user, pass },
   });
 }
@@ -158,7 +160,8 @@ const CMS_INBOX_PATHS: Record<string, string> = {
 const BRAND = "#842b46";
 const BRAND_DARK = "#6a2238";
 const GOLD = "#dfae19";
-const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+const FONT =
+  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
 function formTypeLabel(formType: string) {
   return FORM_TYPE_LABELS[formType] || "Website Enquiry";
@@ -183,7 +186,9 @@ function renderNotification(fields: SubmissionFields, cvUrl: string | null) {
   });
 
   const cmsBase = (process.env.NEXTAUTH_URL || "").replace(/\/$/, "");
-  const inboxUrl = cmsBase ? `${cmsBase}${CMS_INBOX_PATHS[formType] || "/submissions"}` : "";
+  const inboxUrl = cmsBase
+    ? `${cmsBase}${CMS_INBOX_PATHS[formType] || "/submissions"}`
+    : "";
   const details = DETAIL_FIELDS.filter(({ key }) => fields[key]);
   const message = fields.message || "";
 
@@ -202,7 +207,13 @@ function renderNotification(fields: SubmissionFields, cvUrl: string | null) {
 
   const actions = [
     email ? button(`mailto:${email}`, "Reply by Email", true) : "",
-    phone ? button(`tel:${phone.replace(/[^\d+]/g, "")}`, "Call " + escapeHtml(phone), false) : "",
+    phone
+      ? button(
+          `tel:${phone.replace(/[^\d+]/g, "")}`,
+          "Call " + escapeHtml(phone),
+          false,
+        )
+      : "",
     cvUrl ? button(cvUrl, "View CV", false) : "",
   ].join("");
 
@@ -329,7 +340,10 @@ export async function POST(req: Request) {
     if (!sharedSecret || secret !== sharedSecret) {
       const authCheck = await checkAdminSession();
       if (!authCheck.authorized) {
-        return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+        return NextResponse.json(
+          { success: false, error: "Unauthorized" },
+          { status: 401 },
+        );
       }
     }
 
@@ -338,7 +352,10 @@ export async function POST(req: Request) {
 
     if (!formType || !fullName || !email) {
       return NextResponse.json(
-        { success: false, error: "Form type, full name, and email are required" },
+        {
+          success: false,
+          error: "Form type, full name, and email are required",
+        },
         { status: 400 },
       );
     }
@@ -395,7 +412,8 @@ export async function POST(req: Request) {
 
     // Send the admin notification after the response so the website isn't kept waiting
     const transporter = getSmtpTransporter();
-    const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL || process.env.SMTP_USER;
+    const adminEmail =
+      process.env.ADMIN_NOTIFICATION_EMAIL || process.env.SMTP_USER;
     if (transporter && adminEmail) {
       const absoluteCvUrl =
         cvUrl && cvUrl.startsWith("/")
@@ -405,7 +423,9 @@ export async function POST(req: Request) {
       after(async () => {
         try {
           await transporter.sendMail({
-            from: process.env.SMTP_FROM || `"LFCS School Leads" <${process.env.SMTP_USER}>`,
+            from:
+              process.env.SMTP_FROM ||
+              `"LFCS School Leads" <${process.env.SMTP_USER}>`,
             to: adminEmail,
             replyTo: email,
             subject: `New ${formTypeLabel(formType)} from ${fullName}`,
@@ -426,7 +446,10 @@ export async function POST(req: Request) {
   } catch (error: any) {
     console.error("Submission intake error:", error);
     return NextResponse.json(
-      { success: false, error: error?.message || "Failed to record submission" },
+      {
+        success: false,
+        error: error?.message || "Failed to record submission",
+      },
       { status: 500 },
     );
   }

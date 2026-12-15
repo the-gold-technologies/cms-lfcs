@@ -50,7 +50,9 @@ export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** Cleans a create/update request body; returns an error message for invalid input. */
 export function parseFranchiseCity(
   body: any,
-): { data: FranchiseCityInput; error?: never } | { data?: never; error: string } {
+):
+  | { data: FranchiseCityInput; error?: never }
+  | { data?: never; error: string } {
   const city = text(body?.city);
   const title = text(body?.title);
   const slug = text(body?.slug) || slugify(city);
@@ -59,7 +61,8 @@ export function parseFranchiseCity(
   if (!title) return { error: "Page title (H1) is required" };
   if (!SLUG_PATTERN.test(slug)) {
     return {
-      error: "URL slug may only use lowercase letters, numbers and single hyphens",
+      error:
+        "URL slug may only use lowercase letters, numbers and single hyphens",
     };
   }
 
@@ -72,11 +75,15 @@ export function parseFranchiseCity(
     }
   }
 
-  const sections: FranchiseSection[] = (Array.isArray(body?.sections) ? body.sections : [])
+  const sections: FranchiseSection[] = (
+    Array.isArray(body?.sections) ? body.sections : []
+  )
     .map((s: any) => ({
       heading: text(s?.heading),
       body: text(s?.body),
-      bullets: (Array.isArray(s?.bullets) ? s.bullets : []).map(text).filter(Boolean),
+      bullets: (Array.isArray(s?.bullets) ? s.bullets : [])
+        .map(text)
+        .filter(Boolean),
       after: text(s?.after),
     }))
     .filter((s: FranchiseSection) => s.heading || s.body);
@@ -107,7 +114,9 @@ export function parseFranchiseCity(
       noIndex: body?.noIndex === true,
       ogImage: optional(body?.ogImage),
       schema: schema || null,
-      ...(Number.isInteger(body?.order) && body.order >= 0 ? { order: body.order } : {}),
+      ...(Number.isInteger(body?.order) && body.order >= 0
+        ? { order: body.order }
+        : {}),
     },
   };
 }

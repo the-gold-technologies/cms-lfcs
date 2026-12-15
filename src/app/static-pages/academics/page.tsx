@@ -42,10 +42,14 @@ export default function AcademicsPageEditor() {
       <AcademicsHeroSection initialData={pageData?.AcademicsHeroSection} />
       <CurriculumSection initialData={pageData?.CurriculumSection} />
       <AcademicJourneySection initialData={pageData?.AcademicJourneySection} />
-      <TeachingAndLearningSection initialData={pageData?.TeachingAndLearningSection} />
+      <TeachingAndLearningSection
+        initialData={pageData?.TeachingAndLearningSection}
+      />
       <FacultySection initialData={pageData?.FacultySection} />
       <AcademicResultsSection initialData={pageData?.AcademicResultsSection} />
-      <AcademicFacilitiesSection initialData={pageData?.AcademicFacilitiesSection} />
+      <AcademicFacilitiesSection
+        initialData={pageData?.AcademicFacilitiesSection}
+      />
       <AcademicsCTASection initialData={pageData?.AcademicsCTASection} />
     </section>
   );

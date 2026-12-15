@@ -93,8 +93,9 @@ export function NewsListSection({ initialData }: { initialData?: any }) {
                   Dynamic News Articles & Lead Story
                 </p>
                 <p className="text-[11px] text-gray-500">
-                  Individual news articles, headlines, excerpts, press photos, and external article
-                  URLs are managed in the News & Media module.
+                  Individual news articles, headlines, excerpts, press photos,
+                  and external article URLs are managed in the News & Media
+                  module.
                 </p>
               </div>
             </div>

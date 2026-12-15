@@ -31,7 +31,10 @@ export async function POST(req: Request) {
 
     const parsed = parseFranchiseCity(await req.json());
     if (!parsed.data) {
-      return NextResponse.json({ success: false, error: parsed.error }, { status: 400 });
+      return NextResponse.json(
+        { success: false, error: parsed.error },
+        { status: 400 },
+      );
     }
 
     const highest = await prisma.franchiseCity.aggregate({

@@ -132,7 +132,9 @@ export function GalleryCurateSection() {
                 <ImageIcon className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-gray-900">Live Campus Photos</h4>
+                <h4 className="text-sm font-bold text-gray-900">
+                  Live Campus Photos
+                </h4>
                 <p className="text-xs text-gray-500">
                   {activeCategory === "All"
                     ? `Showing all ${images.length} gallery images`
@@ -166,10 +168,14 @@ export function GalleryCurateSection() {
 
           {/* Photo Grid */}
           {loading ? (
-            <div className="py-16 text-center text-gray-400 text-xs">Loading gallery photos...</div>
+            <div className="py-16 text-center text-gray-400 text-xs">
+              Loading gallery photos...
+            </div>
           ) : images.length === 0 ? (
             <div className="py-16 text-center bg-gray-50/50 rounded-2xl border border-dashed border-gray-200 p-8">
-              <p className="text-gray-500 text-xs">No photos found in this category.</p>
+              <p className="text-gray-500 text-xs">
+                No photos found in this category.
+              </p>
               <button
                 type="button"
                 onClick={() => setModalOpen(true)}
@@ -222,7 +228,9 @@ export function GalleryCurateSection() {
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
               <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-gray-100 space-y-5">
                 <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-                  <h3 className="text-base font-bold text-gray-900">Upload Photo to Gallery</h3>
+                  <h3 className="text-base font-bold text-gray-900">
+                    Upload Photo to Gallery
+                  </h3>
                   <button
                     type="button"
                     onClick={() => setModalOpen(false)}

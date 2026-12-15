@@ -3,7 +3,10 @@ import { prisma } from "@/lib/prisma";
 import { checkAdminSession } from "@/lib/auth-check";
 
 // GET /api/categories/[type] (e.g. /api/categories/gallery)
-export async function GET(req: Request, { params }: { params: Promise<{ type: string }> }) {
+export async function GET(
+  req: Request,
+  { params }: { params: Promise<{ type: string }> },
+) {
   try {
     const { type } = await params;
 
@@ -15,12 +18,18 @@ export async function GET(req: Request, { params }: { params: Promise<{ type: st
     return NextResponse.json({ success: true, data: categories });
   } catch (error: any) {
     console.error("GET categories error:", error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: error.message },
+      { status: 500 },
+    );
   }
 }
 
 // POST /api/categories/[type] (Add category for this type)
-export async function POST(req: Request, { params }: { params: Promise<{ type: string }> }) {
+export async function POST(
+  req: Request,
+  { params }: { params: Promise<{ type: string }> },
+) {
   try {
     const authCheck = await checkAdminSession();
     if (!authCheck.authorized) return authCheck.response;
@@ -66,12 +75,18 @@ export async function POST(req: Request, { params }: { params: Promise<{ type: s
     return NextResponse.json({ success: true, data: created });
   } catch (error: any) {
     console.error("POST category error:", error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: error.message },
+      { status: 500 },
+    );
   }
 }
 
 // PUT /api/categories/[type] (Rename / reorder category)
-export async function PUT(req: Request, { params }: { params: Promise<{ type: string }> }) {
+export async function PUT(
+  req: Request,
+  { params }: { params: Promise<{ type: string }> },
+) {
   try {
     const authCheck = await checkAdminSession();
     if (!authCheck.authorized) return authCheck.response;
@@ -81,7 +96,10 @@ export async function PUT(req: Request, { params }: { params: Promise<{ type: st
     const { id, name, order } = body;
 
     if (!id) {
-      return NextResponse.json({ success: false, error: "ID is required" }, { status: 400 });
+      return NextResponse.json(
+        { success: false, error: "ID is required" },
+        { status: 400 },
+      );
     }
 
     const current = await prisma.dynamicCategory.findUnique({
@@ -89,7 +107,10 @@ export async function PUT(req: Request, { params }: { params: Promise<{ type: st
     });
 
     if (!current || current.type !== type) {
-      return NextResponse.json({ success: false, error: "Category not found" }, { status: 404 });
+      return NextResponse.json(
+        { success: false, error: "Category not found" },
+        { status: 404 },
+      );
     }
 
     const oldName = current.name;
@@ -121,12 +142,18 @@ export async function PUT(req: Request, { params }: { params: Promise<{ type: st
     return NextResponse.json({ success: true, data: updated });
   } catch (error: any) {
     console.error("PUT category error:", error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: error.message },
+      { status: 500 },
+    );
   }
 }
 
 // DELETE /api/categories/[type]?id=...&reassignTo=...
-export async function DELETE(req: Request, { params }: { params: Promise<{ type: string }> }) {
+export async function DELETE(
+  req: Request,
+  { params }: { params: Promise<{ type: string }> },
+) {
   try {
     const authCheck = await checkAdminSession();
     if (!authCheck.authorized) return authCheck.response;
@@ -137,7 +164,10 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ type:
     const reassignTo = searchParams.get("reassignTo");
 
     if (!id) {
-      return NextResponse.json({ success: false, error: "ID is required" }, { status: 400 });
+      return NextResponse.json(
+        { success: false, error: "ID is required" },
+        { status: 400 },
+      );
     }
 
     const current = await prisma.dynamicCategory.findUnique({
@@ -145,7 +175,10 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ type:
     });
 
     if (!current || current.type !== type) {
-      return NextResponse.json({ success: false, error: "Category not found" }, { status: 404 });
+      return NextResponse.json(
+        { success: false, error: "Category not found" },
+        { status: 404 },
+      );
     }
 
     // Cascade or reassign items belonging to the deleted category
@@ -177,9 +210,15 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ type:
       where: { id },
     });
 
-    return NextResponse.json({ success: true, message: "Category deleted successfully" });
+    return NextResponse.json({
+      success: true,
+      message: "Category deleted successfully",
+    });
   } catch (error: any) {
     console.error("DELETE category error:", error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: error.message },
+      { status: 500 },
+    );
   }
 }

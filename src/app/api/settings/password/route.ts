@@ -10,7 +10,10 @@ export async function PUT(req: Request) {
 
     const email = authCheck.session.user?.email;
     if (!email)
-      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        { success: false, error: "Unauthorized" },
+        { status: 401 },
+      );
 
     const body = await req.json();
     const { currentPassword, newPassword } = body;
@@ -24,7 +27,10 @@ export async function PUT(req: Request) {
 
     const user = await prisma.user.findUnique({ where: { email } });
     if (!user || !user.password) {
-      return NextResponse.json({ success: false, error: "User not found" }, { status: 404 });
+      return NextResponse.json(
+        { success: false, error: "User not found" },
+        { status: 404 },
+      );
     }
 
     const isValid = await bcrypt.compare(currentPassword, user.password);

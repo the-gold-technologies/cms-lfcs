@@ -53,7 +53,8 @@ export const TextAreaField: React.FC<TextAreaFieldProps> = ({
     const finalLinkUrl = linkUrl.trim() || "#";
 
     const linkMarkdown = `[${finalLinkText}](${finalLinkUrl})`;
-    const newValue = text.substring(0, start) + linkMarkdown + text.substring(end);
+    const newValue =
+      text.substring(0, start) + linkMarkdown + text.substring(end);
 
     const nativeInputValueSetter = Object.getOwnPropertyDescriptor(
       HTMLTextAreaElement.prototype,
@@ -74,7 +75,9 @@ export const TextAreaField: React.FC<TextAreaFieldProps> = ({
   };
 
   return (
-    <div className={`flex flex-col gap-1.5 ${containerClassName} px-0.5 relative`}>
+    <div
+      className={`flex flex-col gap-1.5 ${containerClassName} px-0.5 relative`}
+    >
       <div className="flex justify-between items-center w-full pr-4">
         {label && (
           <label className="text-[11px] font-bold text-gray-400 uppercase tracking-widest ml-4 flex items-center gap-1.5 relative">
@@ -102,7 +105,12 @@ export const TextAreaField: React.FC<TextAreaFieldProps> = ({
         </button>
       </div>
 
-      <textarea ref={textareaRef} rows={rows} className={textareaClass} {...props} />
+      <textarea
+        ref={textareaRef}
+        rows={rows}
+        className={textareaClass}
+        {...props}
+      />
 
       {showLinkModal && (
         <div className="absolute z-50 left-1/2 -translate-x-1/2 top-10 w-80 p-5 bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.15)] border border-gray-100 flex flex-col gap-4 animate-in fade-in duration-200">

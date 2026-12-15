@@ -1,7 +1,16 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Plus, X, Pencil, Trash2, Settings2, Check, Loader2, Tag } from "lucide-react";
+import {
+  Plus,
+  X,
+  Pencil,
+  Trash2,
+  Settings2,
+  Check,
+  Loader2,
+  Tag,
+} from "lucide-react";
 import toast from "react-hot-toast";
 import { DeleteConfirmModal } from "./DeleteConfirmModal";
 
@@ -174,9 +183,12 @@ export function CategoryManager({
 
     setDeletingId(catToDelete.id);
     try {
-      const res = await fetch(`/api/categories/${encodeURIComponent(type)}?id=${catToDelete.id}`, {
-        method: "DELETE",
-      });
+      const res = await fetch(
+        `/api/categories/${encodeURIComponent(type)}?id=${catToDelete.id}`,
+        {
+          method: "DELETE",
+        },
+      );
       const json = await res.json();
       if (json.success) {
         toast.success(`Category "${catToDelete.name}" removed`);
@@ -276,10 +288,12 @@ export function CategoryManager({
                   <Tag className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-gray-900">Manage Categories</h3>
+                  <h3 className="text-sm font-bold text-gray-900">
+                    Manage Categories
+                  </h3>
                   <p className="text-xs text-gray-500 mt-0.5">
-                    Add, rename, or delete categories. Renaming automatically updates all associated
-                    items.
+                    Add, rename, or delete categories. Renaming automatically
+                    updates all associated items.
                   </p>
                 </div>
               </div>
@@ -295,7 +309,10 @@ export function CategoryManager({
 
             {/* Quick Add Bar */}
             <div className="bg-gray-50/70 p-3.5 rounded-2xl border border-gray-100">
-              <form onSubmit={handleAddCategory} className="flex items-center gap-2">
+              <form
+                onSubmit={handleAddCategory}
+                className="flex items-center gap-2"
+              >
                 <input
                   ref={addInputRef}
                   type="text"

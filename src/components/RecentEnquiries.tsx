@@ -41,7 +41,8 @@ export function RecentEnquiries() {
         <div>
           <h3 className="font-bold text-lg text-[#0B0F29]">Recent Inquiries</h3>
           <p className="text-xs font-medium text-gray-400 mt-0.5">
-            Latest incoming submissions from admissions, franchise, and contact forms.
+            Latest incoming submissions from admissions, franchise, and contact
+            forms.
           </p>
         </div>
         <Link
@@ -89,7 +90,9 @@ export function RecentEnquiries() {
                       {sub.formType}
                     </span>
                     {sub.preferredCampus && (
-                      <span className="text-gray-400">{sub.preferredCampus}</span>
+                      <span className="text-gray-400">
+                        {sub.preferredCampus}
+                      </span>
                     )}
                   </div>
                 </div>

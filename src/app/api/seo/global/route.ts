@@ -66,7 +66,9 @@ export async function PUT(req: Request) {
       create: {
         id: "global",
         siteTitle: cleanData.siteTitle || "Little Flower Group of Schools",
-        siteDescription: cleanData.siteDescription || "Rooted in Values. Rising with Excellence.",
+        siteDescription:
+          cleanData.siteDescription ||
+          "Rooted in Values. Rising with Excellence.",
         ...cleanData,
       },
       update: cleanData,

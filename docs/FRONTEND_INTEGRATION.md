@@ -51,7 +51,8 @@ export async function cmsGet<T, S = undefined>(
 
 export async function cmsPost<T>(path: string, body: unknown): Promise<T> {
   const secret = process.env.CMS_SHARED_SECRET;
-  if (!CMS_URL || !secret) throw new Error("NEXT_PUBLIC_CMS_URL or CMS_SHARED_SECRET is not set");
+  if (!CMS_URL || !secret)
+    throw new Error("NEXT_PUBLIC_CMS_URL or CMS_SHARED_SECRET is not set");
 
   const res = await fetch(`${CMS_URL.replace(/\/$/, "")}/api${path}`, {
     method: "POST",

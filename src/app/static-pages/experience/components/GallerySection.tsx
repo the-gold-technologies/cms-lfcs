@@ -61,10 +61,16 @@ export function GallerySection({ initialData }: { initialData?: any }) {
 
   const handleRemovePhoto = (index: number) => {
     setPhotos((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdatePhoto = (index: number, field: keyof EventPhoto, val: string) => {
+  const handleUpdatePhoto = (
+    index: number,
+    field: keyof EventPhoto,
+    val: string,
+  ) => {
     setPhotos((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: val };
@@ -130,10 +136,13 @@ export function GallerySection({ initialData }: { initialData?: any }) {
                 <ImageIcon className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-gray-800">Dynamic Cloudinary Photo Gallery</p>
+                <p className="text-xs font-bold text-gray-800">
+                  Dynamic Cloudinary Photo Gallery
+                </p>
                 <p className="text-[11px] text-gray-500">
-                  Individual campus photos, event albums, and categories (Sports, Annual Days,
-                  Workshops) are managed in the Photo Gallery module.
+                  Individual campus photos, event albums, and categories
+                  (Sports, Annual Days, Workshops) are managed in the Photo
+                  Gallery module.
                 </p>
               </div>
             </div>
@@ -205,7 +214,9 @@ export function GallerySection({ initialData }: { initialData?: any }) {
                   }}
                   className="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
                 >
-                  {openIndices.length === photos.length ? "Collapse All" : "Expand All"}
+                  {openIndices.length === photos.length
+                    ? "Collapse All"
+                    : "Expand All"}
                 </button>
                 <button
                   type="button"
@@ -224,7 +235,9 @@ export function GallerySection({ initialData }: { initialData?: any }) {
                 className="p-8 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200 text-center text-xs text-gray-400 cursor-pointer hover:bg-gray-100/70 hover:border-gray-300 transition-all flex flex-col items-center justify-center gap-2"
               >
                 <Plus className="w-5 h-5 text-gray-400" />
-                <span>No photos added yet. Click to add your first event photo.</span>
+                <span>
+                  No photos added yet. Click to add your first event photo.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -237,7 +250,9 @@ export function GallerySection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemovePhoto(idx)}
@@ -249,7 +264,9 @@ export function GallerySection({ initialData }: { initialData?: any }) {
                       </label>
                       <select
                         value={item.category}
-                        onChange={(e) => handleUpdatePhoto(idx, "category", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdatePhoto(idx, "category", e.target.value)
+                        }
                         className="w-full text-xs font-medium text-gray-800 bg-white border border-gray-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#842b46] focus:ring-1 focus:ring-[#842b46]"
                       >
                         <option value="">Select a category...</option>
@@ -300,7 +317,11 @@ export function GallerySection({ initialData }: { initialData?: any }) {
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

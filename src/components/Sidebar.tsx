@@ -120,13 +120,17 @@ export function AdminSidebar({ favicon = "" }: { favicon?: string }) {
 
   const [openGroups, setOpenGroups] = useState<string[]>(() => {
     return sidebarLinks
-      .filter((item) => item.sublinks?.some((sublink) => pathname.startsWith(sublink.href)))
+      .filter((item) =>
+        item.sublinks?.some((sublink) => pathname.startsWith(sublink.href)),
+      )
       .map((item) => item.title);
   });
 
   useEffect(() => {
     const activeGroups = sidebarLinks
-      .filter((item) => item.sublinks?.some((sublink) => pathname.startsWith(sublink.href)))
+      .filter((item) =>
+        item.sublinks?.some((sublink) => pathname.startsWith(sublink.href)),
+      )
       .map((item) => item.title);
 
     setOpenGroups((prev) => {
@@ -150,7 +154,10 @@ export function AdminSidebar({ favicon = "" }: { favicon?: string }) {
     <div className="flex h-full w-[280px] flex-col bg-[#0a192f] text-white overflow-hidden rounded-l-[2.5rem] border-l border-white/5 shrink-0">
       {/* Logo Area */}
       <div className="flex h-24 items-center px-8">
-        <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+        <Link
+          href="/"
+          className="flex items-center gap-3 hover:opacity-80 transition-opacity"
+        >
           <div className="h-10 w-10 rounded-full bg-white flex items-center justify-center text-[#842b46] font-black italic shadow-sm text-lg overflow-hidden shrink-0">
             {favicon ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -167,7 +174,8 @@ export function AdminSidebar({ favicon = "" }: { favicon?: string }) {
             )}
           </div>
           <span className="font-bold text-lg tracking-tight">
-            Little Flower <span className="text-[#dfae19] font-semibold">CMS</span>
+            Little Flower{" "}
+            <span className="text-[#dfae19] font-semibold">CMS</span>
           </span>
         </Link>
       </div>
@@ -235,7 +243,10 @@ export function AdminSidebar({ favicon = "" }: { favicon?: string }) {
               >
                 <div className="flex items-center gap-4">
                   <item.icon
-                    className={cn("w-5 h-5", isActive ? "text-white" : "text-gray-400")}
+                    className={cn(
+                      "w-5 h-5",
+                      isActive ? "text-white" : "text-gray-400",
+                    )}
                     strokeWidth={isActive ? 2.5 : 2}
                   />
                   {item.title}

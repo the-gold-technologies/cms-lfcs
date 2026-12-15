@@ -4,7 +4,14 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { DeleteConfirmModal } from "@/components/DeleteConfirmModal";
-import { Plus, Edit2, Trash2, Calendar, ExternalLink, Sparkles } from "lucide-react";
+import {
+  Plus,
+  Edit2,
+  Trash2,
+  Calendar,
+  ExternalLink,
+  Sparkles,
+} from "lucide-react";
 import toast from "react-hot-toast";
 
 export default function NewsPage() {
@@ -69,10 +76,14 @@ export default function NewsPage() {
       />
 
       {loading ? (
-        <div className="py-20 text-center text-gray-400 text-sm">Loading articles...</div>
+        <div className="py-20 text-center text-gray-400 text-sm">
+          Loading articles...
+        </div>
       ) : news.length === 0 ? (
         <div className="py-20 text-center bg-white rounded-3xl border border-gray-100 p-8">
-          <p className="text-gray-500 text-sm">No articles or press releases published yet.</p>
+          <p className="text-gray-500 text-sm">
+            No articles or press releases published yet.
+          </p>
           <Link
             href="/news/create"
             className="inline-flex items-center gap-2 px-4 py-2 mt-4 bg-[#6a2238] text-white rounded-xl text-xs font-bold"
@@ -90,7 +101,9 @@ export default function NewsPage() {
               <div>
                 <div className="h-44 w-full bg-gray-100 relative overflow-hidden">
                   <img
-                    src={item.img || "/news-&-events/school-associate-launch.webp"}
+                    src={
+                      item.img || "/news-&-events/school-associate-launch.webp"
+                    }
                     alt={item.title}
                     className="w-full h-full object-cover"
                     onError={(e) => {

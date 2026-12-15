@@ -59,7 +59,11 @@ export function NewsForm({ initialData, isEdit = false }: NewsFormProps) {
       const json = await res.json();
       if (json.success) {
         setSaved(true);
-        toast.success(isEdit ? "Article updated successfully!" : "Article published successfully!");
+        toast.success(
+          isEdit
+            ? "Article updated successfully!"
+            : "Article published successfully!",
+        );
         router.push("/news");
         router.refresh();
       } else {

@@ -183,7 +183,9 @@ export async function GET(request: Request) {
       orderBy: { order: "asc" },
     });
 
-    const hasDropdownItems = links.some((l) => l.parent !== "-" && l.parent !== "");
+    const hasDropdownItems = links.some(
+      (l) => l.parent !== "-" && l.parent !== "",
+    );
     if (sync === "true" || links.length === 0 || !hasDropdownItems) {
       await prisma.navLink.deleteMany();
       for (const item of LFCS_NAV_DEFAULT) {
@@ -233,7 +235,8 @@ export async function POST(request: Request) {
       data: {
         label,
         url,
-        type: type || (parent && parent !== "-" ? "Dropdown Item" : "Main Link"),
+        type:
+          type || (parent && parent !== "-" ? "Dropdown Item" : "Main Link"),
         parent: parent || "-",
         description: description || null,
         image: image || null,
@@ -277,7 +280,9 @@ export async function PUT(request: Request) {
           },
         });
       }
-      const links = await prisma.navLink.findMany({ orderBy: { order: "asc" } });
+      const links = await prisma.navLink.findMany({
+        orderBy: { order: "asc" },
+      });
       revalidateWebsite(WebsiteTag.site);
       return NextResponse.json({ success: true, data: links });
     }
@@ -323,7 +328,10 @@ export async function PUT(request: Request) {
       return NextResponse.json({ success: true, data: all });
     }
 
-    return NextResponse.json({ success: false, error: "Invalid update payload" }, { status: 400 });
+    return NextResponse.json(
+      { success: false, error: "Invalid update payload" },
+      { status: 400 },
+    );
   } catch (error: any) {
     console.error("Error updating nav links:", error);
     return NextResponse.json(

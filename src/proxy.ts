@@ -15,9 +15,12 @@ export default auth((req) => {
   }
 
   // 2. Public authentication and crawler endpoint routes
-  const isPublicRoute = ["/login", "/register", "/robots.txt", "/sitemap.xml"].includes(
-    nextUrl.pathname,
-  );
+  const isPublicRoute = [
+    "/login",
+    "/register",
+    "/robots.txt",
+    "/sitemap.xml",
+  ].includes(nextUrl.pathname);
 
   if (isPublicRoute) {
     if (isLoggedIn) {

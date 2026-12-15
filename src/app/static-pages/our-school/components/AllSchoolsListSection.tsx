@@ -79,10 +79,13 @@ export function AllSchoolsListSection({ initialData }: { initialData?: any }) {
                 <Building className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-gray-800">Dynamic Campuses Directory</p>
+                <p className="text-xs font-bold text-gray-800">
+                  Dynamic Campuses Directory
+                </p>
                 <p className="text-[11px] text-gray-500">
-                  Individual branch cards, campus photos, location addresses, social profiles, and
-                  website links are managed in the Campuses module.
+                  Individual branch cards, campus photos, location addresses,
+                  social profiles, and website links are managed in the Campuses
+                  module.
                 </p>
               </div>
             </div>

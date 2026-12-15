@@ -93,7 +93,8 @@ export default function GlobalSEOPage() {
       if (json.success) {
         toast.success("Global SEO settings saved successfully!", { id: tid });
         if (formData.favicon) {
-          const links = document.querySelectorAll<HTMLLinkElement>("link[rel*='icon']");
+          const links =
+            document.querySelectorAll<HTMLLinkElement>("link[rel*='icon']");
           if (links.length > 0) {
             links.forEach((l) => (l.href = formData.favicon));
           } else {
@@ -106,7 +107,9 @@ export default function GlobalSEOPage() {
         router.refresh();
       } else {
         const errMsg =
-          typeof json.error === "string" ? json.error : json.error?.message || "Save failed.";
+          typeof json.error === "string"
+            ? json.error
+            : json.error?.message || "Save failed.";
         toast.error(errMsg, { id: tid });
       }
     } catch (error) {
@@ -142,7 +145,9 @@ export default function GlobalSEOPage() {
   if (isLoading) {
     return (
       <div className="flex h-[60vh] items-center justify-center">
-        <div className="animate-pulse text-gray-400 font-medium">Loading SEO settings...</div>
+        <div className="animate-pulse text-gray-400 font-medium">
+          Loading SEO settings...
+        </div>
       </div>
     );
   }
@@ -155,7 +160,11 @@ export default function GlobalSEOPage() {
           description="Manage website-wide meta tags, landing page heading hierarchy, tracking codes, and favicon."
         />
         <div className="mb-2 shrink-0">
-          <SaveButton onClick={handleSave} loading={isSaving} className="w-auto px-10" />
+          <SaveButton
+            onClick={handleSave}
+            loading={isSaving}
+            className="w-auto px-10"
+          />
         </div>
       </div>
 
@@ -166,20 +175,26 @@ export default function GlobalSEOPage() {
             <div className="p-2.5 bg-rose-50 text-[#842b46] rounded-2xl">
               <Globe className="w-5 h-5" />
             </div>
-            <h2 className="text-xl font-bold text-gray-900">General Identity</h2>
+            <h2 className="text-xl font-bold text-gray-900">
+              General Identity
+            </h2>
           </div>
 
           <InputField
             label="Default Site Title"
             value={formData.siteTitle}
-            onChange={(e) => setFormData({ ...formData, siteTitle: e.target.value })}
+            onChange={(e) =>
+              setFormData({ ...formData, siteTitle: e.target.value })
+            }
             placeholder="e.g. Little Flower Group of Schools"
             helperText="The main title of your website. Appears in browser tabs and search results."
           />
           <TextAreaField
             label="Default Site Description"
             value={formData.siteDescription}
-            onChange={(e) => setFormData({ ...formData, siteDescription: e.target.value })}
+            onChange={(e) =>
+              setFormData({ ...formData, siteDescription: e.target.value })
+            }
             placeholder="A short summary of what your site is about."
             rows={3}
             helperText="A summary of your website (approx. 150-160 characters). Used by search engines for the result snippet."
@@ -209,7 +224,8 @@ export default function GlobalSEOPage() {
               <option value="h6">H6 (Smallest heading tag)</option>
             </select>
             <p className="text-[11px] text-gray-400">
-              Select the semantic HTML heading tag used for the home landing page hero title.
+              Select the semantic HTML heading tag used for the home landing
+              page hero title.
             </p>
           </div>
 
@@ -231,21 +247,27 @@ export default function GlobalSEOPage() {
             <div className="p-2.5 bg-emerald-50 text-emerald-600 rounded-2xl">
               <Activity className="w-5 h-5" />
             </div>
-            <h2 className="text-xl font-bold text-gray-900">Tracking &amp; Analytics</h2>
+            <h2 className="text-xl font-bold text-gray-900">
+              Tracking &amp; Analytics
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <InputField
               label="Google Analytics ID"
               value={formData.googleAnalyticsId}
-              onChange={(e) => setFormData({ ...formData, googleAnalyticsId: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, googleAnalyticsId: e.target.value })
+              }
               placeholder="e.g. G-XXXXXXX"
               helperText="Your Google Analytics 4 Measurement ID (starts with G-)."
             />
             <InputField
               label="GTM Container ID"
               value={formData.gtmId}
-              onChange={(e) => setFormData({ ...formData, gtmId: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, gtmId: e.target.value })
+              }
               placeholder="e.g. GTM-XXXXXXX"
               helperText="Your Google Tag Manager Container ID."
             />
@@ -254,7 +276,9 @@ export default function GlobalSEOPage() {
           <InputField
             label="Search Console Verification ID"
             value={formData.searchConsoleId}
-            onChange={(e) => setFormData({ ...formData, searchConsoleId: e.target.value })}
+            onChange={(e) =>
+              setFormData({ ...formData, searchConsoleId: e.target.value })
+            }
             placeholder="Enter the google-site-verification code"
             helperText="The verification token from Google Search Console (HTML tag method)."
           />
@@ -267,14 +291,18 @@ export default function GlobalSEOPage() {
           <div className="p-2.5 bg-amber-50 text-[#dfae19] rounded-2xl">
             <Shield className="w-5 h-5" />
           </div>
-          <h2 className="text-xl font-bold text-gray-900">Custom Code Injection</h2>
+          <h2 className="text-xl font-bold text-gray-900">
+            Custom Code Injection
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <TextAreaField
             label="Custom Header Scripts (<head>)"
             value={formData.customHeaderScripts}
-            onChange={(e) => setFormData({ ...formData, customHeaderScripts: e.target.value })}
+            onChange={(e) =>
+              setFormData({ ...formData, customHeaderScripts: e.target.value })
+            }
             placeholder="Paste your scripts to be injected into the head..."
             rows={5}
             helperText="HTML or script tags to insert right before </head> on all pages (e.g. Meta Pixel, Heatmaps)."
@@ -282,7 +310,9 @@ export default function GlobalSEOPage() {
           <TextAreaField
             label="Custom Footer Scripts (Before </body>)"
             value={formData.customFooterScripts}
-            onChange={(e) => setFormData({ ...formData, customFooterScripts: e.target.value })}
+            onChange={(e) =>
+              setFormData({ ...formData, customFooterScripts: e.target.value })
+            }
             placeholder="Paste your scripts to be injected before the closing body tag..."
             rows={5}
             helperText="HTML or script tags to insert right before </body> on all pages (e.g. Live chat widgets)."
@@ -298,9 +328,12 @@ export default function GlobalSEOPage() {
               <Globe className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-gray-900">Structured Data (JSON-LD)</h2>
+              <h2 className="text-xl font-bold text-gray-900">
+                Structured Data (JSON-LD)
+              </h2>
               <p className="text-xs text-gray-500 mt-0.5">
-                Site-wide organization schema or custom JSON-LD for rich snippets.
+                Site-wide organization schema or custom JSON-LD for rich
+                snippets.
               </p>
             </div>
           </div>
@@ -338,7 +371,11 @@ export default function GlobalSEOPage() {
         <p className="text-xs text-gray-500 font-medium pl-2 hidden sm:block">
           All SEO meta tags &amp; scripts will be updated on the live website.
         </p>
-        <SaveButton onClick={handleSave} loading={isSaving} className="w-full sm:w-auto px-10" />
+        <SaveButton
+          onClick={handleSave}
+          loading={isSaving}
+          className="w-full sm:w-auto px-10"
+        />
       </div>
     </div>
   );

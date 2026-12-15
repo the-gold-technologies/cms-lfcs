@@ -42,7 +42,9 @@ export function StringListEditor({
 
   return (
     <div className="flex flex-col gap-2 w-full">
-      <label className="text-xs font-bold text-gray-700 tracking-wide">{label}</label>
+      <label className="text-xs font-bold text-gray-700 tracking-wide">
+        {label}
+      </label>
 
       <div className="flex gap-2">
         <input
@@ -63,7 +65,9 @@ export function StringListEditor({
         </button>
       </div>
 
-      {helperText && <span className="text-[11px] text-gray-500">{helperText}</span>}
+      {helperText && (
+        <span className="text-[11px] text-gray-500">{helperText}</span>
+      )}
 
       {items.length > 0 && (
         <div className="flex flex-wrap gap-2 mt-2">

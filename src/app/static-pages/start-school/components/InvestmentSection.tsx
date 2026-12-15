@@ -76,7 +76,9 @@ export function InvestmentSection({ initialData }: { initialData?: any }) {
 
   const handleRemoveConsideration = (index: number) => {
     setConsiderations((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
   const handleUpdateConsideration = (
@@ -115,7 +117,9 @@ export function InvestmentSection({ initialData }: { initialData?: any }) {
       const json = await res.json();
       if (json.success) {
         setSaved(true);
-        toast.success("Investment & Infrastructure section saved successfully!");
+        toast.success(
+          "Investment & Infrastructure section saved successfully!",
+        );
         setTimeout(() => setSaved(false), 2500);
       } else {
         toast.error(json.error || "Failed to save section");
@@ -195,7 +199,10 @@ export function InvestmentSection({ initialData }: { initialData?: any }) {
                 className="p-8 border-2 border-dashed border-gray-200 rounded-2xl text-center text-gray-400 hover:border-[#842b46] hover:text-[#842b46] transition-colors cursor-pointer text-xs font-medium flex flex-col items-center gap-2"
               >
                 <Plus className="w-6 h-6 text-gray-300" />
-                <span>No considerations added yet. Click to add your first resource card.</span>
+                <span>
+                  No considerations added yet. Click to add your first resource
+                  card.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -208,7 +215,9 @@ export function InvestmentSection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveConsideration(idx)}
@@ -217,14 +226,18 @@ export function InvestmentSection({ initialData }: { initialData?: any }) {
                     <InputField
                       label="Resource Title"
                       value={item.title}
-                      onChange={(e) => handleUpdateConsideration(idx, "title", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateConsideration(idx, "title", e.target.value)
+                      }
                       placeholder="e.g. Land & Location"
                     />
 
                     <TextAreaField
                       label="Description"
                       value={item.desc}
-                      onChange={(e) => handleUpdateConsideration(idx, "desc", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateConsideration(idx, "desc", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. Identification of suitable land and location based on the school's proposed size..."
                     />
@@ -233,13 +246,21 @@ export function InvestmentSection({ initialData }: { initialData?: any }) {
                       <InputField
                         label="Accent Color Hex (Optional)"
                         value={item.color ?? ""}
-                        onChange={(e) => handleUpdateConsideration(idx, "color", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateConsideration(
+                            idx,
+                            "color",
+                            e.target.value,
+                          )
+                        }
                         placeholder="e.g. #dfae19"
                       />
                       <InputField
                         label="Badge Background Hex (Optional)"
                         value={item.bg ?? ""}
-                        onChange={(e) => handleUpdateConsideration(idx, "bg", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateConsideration(idx, "bg", e.target.value)
+                        }
                         placeholder="e.g. #fcf5de"
                       />
                     </div>
@@ -247,7 +268,9 @@ export function InvestmentSection({ initialData }: { initialData?: any }) {
                     <ImagePickerField
                       label="Photo Illustration"
                       value={item.image}
-                      onChange={(url) => handleUpdateConsideration(idx, "image", url)}
+                      onChange={(url) =>
+                        handleUpdateConsideration(idx, "image", url)
+                      }
                       placeholder="e.g. Cloudinary image URL"
                       folder="lfcs-school/start-school"
                     />
@@ -259,7 +282,11 @@ export function InvestmentSection({ initialData }: { initialData?: any }) {
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

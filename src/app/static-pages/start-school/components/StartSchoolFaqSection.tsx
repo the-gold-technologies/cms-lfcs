@@ -56,10 +56,16 @@ export function StartSchoolFaqSection({ initialData }: { initialData?: any }) {
 
   const handleRemoveFaq = (index: number) => {
     setFaqs((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateFaq = (index: number, field: keyof FaqItem, value: string) => {
+  const handleUpdateFaq = (
+    index: number,
+    field: keyof FaqItem,
+    value: string,
+  ) => {
     setFaqs((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -171,7 +177,9 @@ export function StartSchoolFaqSection({ initialData }: { initialData?: any }) {
                 className="p-8 border-2 border-dashed border-gray-200 rounded-2xl text-center text-gray-400 hover:border-[#842b46] hover:text-[#842b46] transition-colors cursor-pointer text-xs font-medium flex flex-col items-center gap-2"
               >
                 <Plus className="w-6 h-6 text-gray-300" />
-                <span>No FAQs added yet. Click to add your first question.</span>
+                <span>
+                  No FAQs added yet. Click to add your first question.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -183,7 +191,9 @@ export function StartSchoolFaqSection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveFaq(idx)}
@@ -192,14 +202,18 @@ export function StartSchoolFaqSection({ initialData }: { initialData?: any }) {
                     <InputField
                       label="Question"
                       value={faq.q}
-                      onChange={(e) => handleUpdateFaq(idx, "q", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateFaq(idx, "q", e.target.value)
+                      }
                       placeholder="e.g. Who can apply to start an LFCS school?"
                     />
 
                     <TextAreaField
                       label="Answer"
                       value={faq.a}
-                      onChange={(e) => handleUpdateFaq(idx, "a", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateFaq(idx, "a", e.target.value)
+                      }
                       rows={3}
                       placeholder="e.g. Individuals and eligible organisations interested in establishing a school may enquire..."
                     />
@@ -207,7 +221,9 @@ export function StartSchoolFaqSection({ initialData }: { initialData?: any }) {
                     <InputField
                       label="Note / Footnote (Optional)"
                       value={faq.note ?? ""}
-                      onChange={(e) => handleUpdateFaq(idx, "note", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateFaq(idx, "note", e.target.value)
+                      }
                       placeholder="e.g. Need to confirm this from client..."
                     />
                   </CollapsibleCard>
@@ -218,7 +234,11 @@ export function StartSchoolFaqSection({ initialData }: { initialData?: any }) {
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

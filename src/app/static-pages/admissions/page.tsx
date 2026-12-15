@@ -36,9 +36,15 @@ export default function AdmissionsPageEditor() {
       />
 
       <AdmissionsHeroSection initialData={pageData?.AdmissionsHeroSection} />
-      <AdmissionOverviewSection initialData={pageData?.AdmissionOverviewSection} />
-      <AdmissionClassesSection initialData={pageData?.AdmissionClassesSection} />
-      <AdmissionEnquiryFormSection initialData={pageData?.AdmissionEnquiryFormSection} />
+      <AdmissionOverviewSection
+        initialData={pageData?.AdmissionOverviewSection}
+      />
+      <AdmissionClassesSection
+        initialData={pageData?.AdmissionClassesSection}
+      />
+      <AdmissionEnquiryFormSection
+        initialData={pageData?.AdmissionEnquiryFormSection}
+      />
     </section>
   );
 }

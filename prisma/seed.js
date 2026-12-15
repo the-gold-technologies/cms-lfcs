@@ -13,7 +13,9 @@ if (!connectionString) {
   process.exit(1);
 }
 
-const isLocal = connectionString.includes("localhost") || connectionString.includes("127.0.0.1");
+const isLocal =
+  connectionString.includes("localhost") ||
+  connectionString.includes("127.0.0.1");
 const pool = new Pool({
   connectionString,
   ssl: isLocal ? false : { rejectUnauthorized: false },
@@ -63,7 +65,9 @@ const FOOTER_COLUMNS = [
 ];
 
 async function main() {
-  console.log("🌱 Seeding LFCS School CMS database with 100% verified Cloudinary data...");
+  console.log(
+    "🌱 Seeding LFCS School CMS database with 100% verified Cloudinary data...",
+  );
 
   // 1. Admin User
   const adminPassword = await bcrypt.hash("Admin@123", 10);
@@ -130,7 +134,8 @@ Sitemap: https://lfgos.com/sitemap.xml`;
       phone: "+91 83688 38489",
       email: "franchise@lfcsschools.com",
       address: "Lucknow, Uttar Pradesh",
-      facebookUrl: "https://www.facebook.com/people/LFCS-Schools/61594935059542/",
+      facebookUrl:
+        "https://www.facebook.com/people/LFCS-Schools/61594935059542/",
       instagramUrl: "https://www.instagram.com/lfcs_schools/",
       youtubeUrl: "https://youtube.com/@lfcsschools?si=TCzIAvIrbwgYA2KY",
       socialLinks: {
@@ -140,7 +145,8 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         brandSubtitle: "Group of Schools",
         phone2: "+91 99999 76959",
         operatingHours: "Mon - Sat: 8:00 AM - 5:00 PM",
-        copyrightText: "© 2026 Little Flower Group of Schools. All rights reserved.",
+        copyrightText:
+          "© 2026 Little Flower Group of Schools. All rights reserved.",
         whatsapp: "+91 94508 24500",
         twitter: "",
         footerColumns: FOOTER_COLUMNS,
@@ -161,7 +167,8 @@ Sitemap: https://lfgos.com/sitemap.xml`;
       phone: "+91 83688 38489",
       email: "franchise@lfcsschools.com",
       address: "Lucknow, Uttar Pradesh",
-      facebookUrl: "https://www.facebook.com/people/LFCS-Schools/61594935059542/",
+      facebookUrl:
+        "https://www.facebook.com/people/LFCS-Schools/61594935059542/",
       instagramUrl: "https://www.instagram.com/lfcs_schools/",
       youtubeUrl: "https://youtube.com/@lfcsschools?si=TCzIAvIrbwgYA2KY",
       socialLinks: {
@@ -171,7 +178,8 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         brandSubtitle: "Group of Schools",
         phone2: "+91 99999 76959",
         operatingHours: "Mon - Sat: 8:00 AM - 5:00 PM",
-        copyrightText: "© 2026 Little Flower Group of Schools. All rights reserved.",
+        copyrightText:
+          "© 2026 Little Flower Group of Schools. All rights reserved.",
         whatsapp: "+91 94508 24500",
         twitter: "",
         footerColumns: FOOTER_COLUMNS,
@@ -189,14 +197,18 @@ Sitemap: https://lfgos.com/sitemap.xml`;
   if (fs.existsSync(campusesFile)) {
     const campuses = JSON.parse(fs.readFileSync(campusesFile, "utf-8"));
     for (const c of campuses) {
-      const existing = await prisma.campus.findFirst({ where: { name: c.name } });
+      const existing = await prisma.campus.findFirst({
+        where: { name: c.name },
+      });
       if (existing) {
         await prisma.campus.update({ where: { id: existing.id }, data: c });
       } else {
         await prisma.campus.create({ data: c });
       }
     }
-    console.log(`✓ ${campuses.length} School Campuses seeded with Cloudinary images`);
+    console.log(
+      `✓ ${campuses.length} School Campuses seeded with Cloudinary images`,
+    );
   }
 
   // 4. News & Press from JSON
@@ -204,14 +216,18 @@ Sitemap: https://lfgos.com/sitemap.xml`;
   if (fs.existsSync(newsFile)) {
     const newsItems = JSON.parse(fs.readFileSync(newsFile, "utf-8"));
     for (const n of newsItems) {
-      const existing = await prisma.newsItem.findFirst({ where: { title: n.title } });
+      const existing = await prisma.newsItem.findFirst({
+        where: { title: n.title },
+      });
       if (existing) {
         await prisma.newsItem.update({ where: { id: existing.id }, data: n });
       } else {
         await prisma.newsItem.create({ data: n });
       }
     }
-    console.log(`✓ ${newsItems.length} News & press articles seeded with Cloudinary images`);
+    console.log(
+      `✓ ${newsItems.length} News & press articles seeded with Cloudinary images`,
+    );
   }
 
   // 5. School Franchise city pages, upserted by slug (cities added in the CMS are left untouched)
@@ -219,7 +235,11 @@ Sitemap: https://lfgos.com/sitemap.xml`;
   if (fs.existsSync(franchiseFile)) {
     const cities = JSON.parse(fs.readFileSync(franchiseFile, "utf-8"));
     for (const c of cities) {
-      await prisma.franchiseCity.upsert({ where: { slug: c.slug }, update: c, create: c });
+      await prisma.franchiseCity.upsert({
+        where: { slug: c.slug },
+        update: c,
+        create: c,
+      });
     }
     console.log(`✓ ${cities.length} School Franchise city pages seeded`);
   }
@@ -230,7 +250,9 @@ Sitemap: https://lfgos.com/sitemap.xml`;
     const galleryItems = JSON.parse(fs.readFileSync(galleryFile, "utf-8"));
     let gOrder = 0;
     for (const g of galleryItems) {
-      const existing = await prisma.galleryItem.findFirst({ where: { caption: g.caption } });
+      const existing = await prisma.galleryItem.findFirst({
+        where: { caption: g.caption },
+      });
       if (existing) {
         await prisma.galleryItem.update({
           where: { id: existing.id },
@@ -240,7 +262,9 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         await prisma.galleryItem.create({ data: { ...g, order: gOrder++ } });
       }
     }
-    console.log(`✓ ${galleryItems.length} Photo Gallery items seeded with Cloudinary images`);
+    console.log(
+      `✓ ${galleryItems.length} Photo Gallery items seeded with Cloudinary images`,
+    );
   }
 
   // 7. Academic Results (Toppers) from JSON
@@ -256,7 +280,10 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         },
       });
       if (existing) {
-        await prisma.academicResult.update({ where: { id: existing.id }, data: r });
+        await prisma.academicResult.update({
+          where: { id: existing.id },
+          data: r,
+        });
       } else {
         await prisma.academicResult.create({ data: r });
       }
@@ -271,7 +298,8 @@ Sitemap: https://lfgos.com/sitemap.xml`;
     home: {
       title: "Home",
       type: "Main Page",
-      metaTitle: "Little Flower Group of Schools | Rooted in Values. Rising with Excellence.",
+      metaTitle:
+        "Little Flower Group of Schools | Rooted in Values. Rising with Excellence.",
       metaDescription:
         "A premier network of CBSE-affiliated schools across Uttar Pradesh committed to academic excellence, value-based character building, and holistic student growth.",
       targetKeywords:
@@ -395,7 +423,8 @@ Sitemap: https://lfgos.com/sitemap.xml`;
     experience: {
       title: "Student Experience",
       type: "Main Page",
-      metaTitle: "Student Experience & Campus Life | Little Flower Group of Schools",
+      metaTitle:
+        "Student Experience & Campus Life | Little Flower Group of Schools",
       metaDescription:
         "Life at LFCS is beyond textbooks and classrooms. Explore sports, creative arts, leadership opportunities, and vibrant campus life for our students.",
       targetKeywords:
@@ -451,7 +480,8 @@ Sitemap: https://lfgos.com/sitemap.xml`;
     careers: {
       title: "Careers & Opportunities",
       type: "Main Page",
-      metaTitle: "Careers & Faculty Recruitment | Little Flower Group of Schools",
+      metaTitle:
+        "Careers & Faculty Recruitment | Little Flower Group of Schools",
       metaDescription:
         "Build your career with Little Flower Group of Schools. Explore teaching and administrative opportunities and submit your profile today.",
       targetKeywords:
@@ -650,7 +680,9 @@ Sitemap: https://lfgos.com/sitemap.xml`;
       create: cat,
     });
   }
-  console.log(`✓ ${defaultCategories.length} Default Dynamic Categories verified`);
+  console.log(
+    `✓ ${defaultCategories.length} Default Dynamic Categories verified`,
+  );
 
   // 10. Navigation Menu Links
   const navLinksDefault = [
@@ -807,9 +839,13 @@ Sitemap: https://lfgos.com/sitemap.xml`;
       },
     });
   }
-  console.log(`✓ ${navLinksDefault.length} Header Navigation Menu Links seeded`);
+  console.log(
+    `✓ ${navLinksDefault.length} Header Navigation Menu Links seeded`,
+  );
 
-  console.log("🎉 Complete database seed with Cloudinary CDN URLs finished successfully!");
+  console.log(
+    "🎉 Complete database seed with Cloudinary CDN URLs finished successfully!",
+  );
 }
 
 main()

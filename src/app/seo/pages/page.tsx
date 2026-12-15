@@ -31,7 +31,9 @@ export default function PageSEODashboard() {
   const [pages, setPages] = useState<PageSEOItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const [expandedParents, setExpandedParents] = useState<Record<string, boolean>>({});
+  const [expandedParents, setExpandedParents] = useState<
+    Record<string, boolean>
+  >({});
 
   useEffect(() => {
     async function loadPages() {
@@ -39,7 +41,11 @@ export default function PageSEODashboard() {
         const res = await fetch("/api/seo/pages");
         const json = await res.json();
         if (json.success && Array.isArray(json.data)) {
-          setPages(json.data.filter((p: PageSEOItem) => p.slug !== "home" && p.slug !== "/"));
+          setPages(
+            json.data.filter(
+              (p: PageSEOItem) => p.slug !== "home" && p.slug !== "/",
+            ),
+          );
         }
       } catch (err) {
         console.error("Error loading SEO pages:", err);
@@ -88,7 +94,8 @@ export default function PageSEODashboard() {
             SEO Page Manager
           </h1>
           <p className="text-sm text-gray-500 mt-1 font-normal">
-            Configure metadata, open graph cards, and indexing targets across all site pages.
+            Configure metadata, open graph cards, and indexing targets across
+            all site pages.
           </p>
         </div>
       </div>
@@ -101,7 +108,9 @@ export default function PageSEODashboard() {
           </div>
           <div>
             <div className="text-2xl font-bold text-gray-900">{totalPages}</div>
-            <div className="text-xs text-gray-500 font-medium">Total Site Routes</div>
+            <div className="text-xs text-gray-500 font-medium">
+              Total Site Routes
+            </div>
           </div>
         </div>
 
@@ -110,8 +119,12 @@ export default function PageSEODashboard() {
             <CheckCircle className="w-6 h-6" />
           </div>
           <div>
-            <div className="text-2xl font-bold text-gray-900">{configuredTitleCount}</div>
-            <div className="text-xs text-gray-500 font-medium">Meta Titles Active</div>
+            <div className="text-2xl font-bold text-gray-900">
+              {configuredTitleCount}
+            </div>
+            <div className="text-xs text-gray-500 font-medium">
+              Meta Titles Active
+            </div>
           </div>
         </div>
 
@@ -120,8 +133,12 @@ export default function PageSEODashboard() {
             <AlertCircle className="w-6 h-6" />
           </div>
           <div>
-            <div className="text-2xl font-bold text-gray-900">{configuredDescCount}</div>
-            <div className="text-xs text-gray-500 font-medium">Meta Descriptions Active</div>
+            <div className="text-2xl font-bold text-gray-900">
+              {configuredDescCount}
+            </div>
+            <div className="text-xs text-gray-500 font-medium">
+              Meta Descriptions Active
+            </div>
           </div>
         </div>
       </div>
@@ -167,7 +184,10 @@ export default function PageSEODashboard() {
                 </tr>
               ) : rootLinks.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-sm text-gray-400">
+                  <td
+                    colSpan={6}
+                    className="py-12 text-center text-sm text-gray-400"
+                  >
                     No pages found matching your search.
                   </td>
                 </tr>
@@ -179,9 +199,12 @@ export default function PageSEODashboard() {
                   const hasChildren = children.length > 0;
                   const isExpanded = !!expandedParents[root.id];
 
-                  const hasTitle = Boolean(root.metaTitle && root.metaTitle.trim().length > 0);
+                  const hasTitle = Boolean(
+                    root.metaTitle && root.metaTitle.trim().length > 0,
+                  );
                   const hasDesc = Boolean(
-                    root.metaDescription && root.metaDescription.trim().length > 0,
+                    root.metaDescription &&
+                    root.metaDescription.trim().length > 0,
                   );
 
                   return (
@@ -262,10 +285,12 @@ export default function PageSEODashboard() {
                       {isExpanded &&
                         children.map((child, childIndex) => {
                           const childHasTitle = Boolean(
-                            child.metaTitle && child.metaTitle.trim().length > 0,
+                            child.metaTitle &&
+                            child.metaTitle.trim().length > 0,
                           );
                           const childHasDesc = Boolean(
-                            child.metaDescription && child.metaDescription.trim().length > 0,
+                            child.metaDescription &&
+                            child.metaDescription.trim().length > 0,
                           );
                           return (
                             <tr
@@ -277,7 +302,9 @@ export default function PageSEODashboard() {
                               </td>
                               <td className="px-6 py-4">
                                 <div className="flex items-center gap-2.5 pl-6 border-l-2 border-gray-100/60 min-w-0">
-                                  <span className="text-gray-300 text-sm shrink-0">↳</span>
+                                  <span className="text-gray-300 text-sm shrink-0">
+                                    ↳
+                                  </span>
                                   <div>
                                     <span className="font-semibold text-xs text-gray-800 line-clamp-1 block">
                                       {child.title}

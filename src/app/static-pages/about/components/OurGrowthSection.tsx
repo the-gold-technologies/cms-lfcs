@@ -67,10 +67,16 @@ export function OurGrowthSection({ initialData }: { initialData?: any }) {
 
   const handleRemoveMilestone = (index: number) => {
     setMilestones((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateMilestone = (index: number, field: keyof MilestoneItem, val: string) => {
+  const handleUpdateMilestone = (
+    index: number,
+    field: keyof MilestoneItem,
+    val: string,
+  ) => {
     setMilestones((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: val };
@@ -163,7 +169,8 @@ export function OurGrowthSection({ initialData }: { initialData?: any }) {
                   Timeline Milestones ({milestones.length})
                 </h4>
                 <p className="text-[11px] text-gray-400 mt-0.5">
-                  Chronological landmark events with photographs and narrative milestones.
+                  Chronological landmark events with photographs and narrative
+                  milestones.
                 </p>
               </div>
               <button
@@ -182,7 +189,9 @@ export function OurGrowthSection({ initialData }: { initialData?: any }) {
                 className="p-8 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200 text-center text-xs text-gray-400 cursor-pointer hover:bg-gray-100/70 hover:border-gray-300 transition-all flex flex-col items-center justify-center gap-2"
               >
                 <Plus className="w-5 h-5 text-gray-400" />
-                <span>No milestones added yet. Click to add your first milestone.</span>
+                <span>
+                  No milestones added yet. Click to add your first milestone.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -198,7 +207,9 @@ export function OurGrowthSection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveMilestone(idx)}
@@ -207,14 +218,18 @@ export function OurGrowthSection({ initialData }: { initialData?: any }) {
                       <InputField
                         label="Year / Period"
                         value={milestone.year}
-                        onChange={(e) => handleUpdateMilestone(idx, "year", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateMilestone(idx, "year", e.target.value)
+                        }
                         placeholder="e.g. 1993"
                       />
                       <div className="sm:col-span-2">
                         <InputField
                           label="Milestone Title"
                           value={milestone.title}
-                          onChange={(e) => handleUpdateMilestone(idx, "title", e.target.value)}
+                          onChange={(e) =>
+                            handleUpdateMilestone(idx, "title", e.target.value)
+                          }
                           placeholder="e.g. The Beginning"
                         />
                       </div>
@@ -223,7 +238,9 @@ export function OurGrowthSection({ initialData }: { initialData?: any }) {
                     <TextAreaField
                       label="Milestone Description"
                       value={milestone.desc}
-                      onChange={(e) => handleUpdateMilestone(idx, "desc", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateMilestone(idx, "desc", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. Founded by Late Shri Vijay Shankar Yadav in a temporary space..."
                     />
@@ -231,7 +248,9 @@ export function OurGrowthSection({ initialData }: { initialData?: any }) {
                     <ImagePickerField
                       label="Milestone Photo / Landmark"
                       value={milestone.image}
-                      onChange={(url) => handleUpdateMilestone(idx, "image", url)}
+                      onChange={(url) =>
+                        handleUpdateMilestone(idx, "image", url)
+                      }
                       folder="lfcs-school/about"
                     />
                   </CollapsibleCard>

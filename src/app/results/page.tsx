@@ -136,7 +136,9 @@ export default function ResultsPage() {
   const filtered =
     filterExam === "All" || filterExam === "ALL"
       ? results
-      : results.filter((r) => r.examType.toLowerCase() === filterExam.toLowerCase());
+      : results.filter(
+          (r) => r.examType.toLowerCase() === filterExam.toLowerCase(),
+        );
 
   return (
     <section className="flex flex-col gap-8 pb-12 max-w-7xl mx-auto">
@@ -161,11 +163,15 @@ export default function ResultsPage() {
       </div>
 
       {loading ? (
-        <div className="py-20 text-center text-gray-400">Loading student merit records...</div>
+        <div className="py-20 text-center text-gray-400">
+          Loading student merit records...
+        </div>
       ) : filtered.length === 0 ? (
         <div className="py-16 text-center bg-white rounded-3xl p-8 border border-gray-100">
           <Trophy className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-          <h3 className="text-base font-bold text-gray-800">No Topper Records Found</h3>
+          <h3 className="text-base font-bold text-gray-800">
+            No Topper Records Found
+          </h3>
           <p className="text-xs text-gray-400 mt-1 mb-5">
             Add the first CBSE board topper or competitive ranker.
           </p>
@@ -204,8 +210,12 @@ export default function ResultsPage() {
                   />
                 </div>
 
-                <h3 className="font-bold text-center text-gray-900 text-sm">{item.studentName}</h3>
-                <p className="text-center text-xs text-gray-500 font-medium">{item.campusName}</p>
+                <h3 className="font-bold text-center text-gray-900 text-sm">
+                  {item.studentName}
+                </h3>
+                <p className="text-center text-xs text-gray-500 font-medium">
+                  {item.campusName}
+                </p>
                 {item.stream && (
                   <p className="text-center text-[11px] text-gray-400 mt-0.5">
                     {item.stream} Stream
@@ -318,7 +328,10 @@ export default function ResultsPage() {
               />
 
               <div className="pt-2">
-                <SaveButton loading={saving} label={editId ? "Update Topper" : "Save Topper"} />
+                <SaveButton
+                  loading={saving}
+                  label={editId ? "Update Topper" : "Save Topper"}
+                />
               </div>
             </form>
           </div>

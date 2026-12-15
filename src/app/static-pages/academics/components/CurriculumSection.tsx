@@ -63,10 +63,16 @@ export function CurriculumSection({ initialData }: { initialData?: any }) {
 
   const handleRemoveSubject = (index: number) => {
     setSubjects((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateSubject = (index: number, field: keyof SubjectGroup, val: string) => {
+  const handleUpdateSubject = (
+    index: number,
+    field: keyof SubjectGroup,
+    val: string,
+  ) => {
     setSubjects((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: val };
@@ -186,7 +192,9 @@ export function CurriculumSection({ initialData }: { initialData?: any }) {
                 className="p-8 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200 text-center text-xs text-gray-400 cursor-pointer hover:bg-gray-100/70 hover:border-gray-300 transition-all flex flex-col items-center justify-center gap-2"
               >
                 <Plus className="w-5 h-5 text-gray-400" />
-                <span>No subject areas added yet. Click to add your first subject.</span>
+                <span>
+                  No subject areas added yet. Click to add your first subject.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -198,7 +206,9 @@ export function CurriculumSection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveSubject(idx)}
@@ -206,14 +216,18 @@ export function CurriculumSection({ initialData }: { initialData?: any }) {
                     <InputField
                       label="Subject Title"
                       value={subject.title}
-                      onChange={(e) => handleUpdateSubject(idx, "title", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateSubject(idx, "title", e.target.value)
+                      }
                       placeholder="e.g. Languages"
                     />
 
                     <InputField
                       label="Short Summary"
                       value={subject.desc}
-                      onChange={(e) => handleUpdateSubject(idx, "desc", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateSubject(idx, "desc", e.target.value)
+                      }
                       placeholder="e.g. English, Hindi & more."
                     />
                   </CollapsibleCard>

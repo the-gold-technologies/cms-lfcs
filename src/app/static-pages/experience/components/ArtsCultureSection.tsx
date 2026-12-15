@@ -61,7 +61,9 @@ export function ArtsCultureSection({ initialData }: { initialData?: any }) {
 
   const handleRemoveActivity = (index: number) => {
     setActivities((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
   const handleUpdateActivity = (index: number, val: string) => {
@@ -193,7 +195,8 @@ export function ArtsCultureSection({ initialData }: { initialData?: any }) {
                   Creative & Cultural Activities ({activities.length})
                 </h4>
                 <p className="text-[11px] text-gray-400 mt-0.5">
-                  Activities displayed in the arts checklist (e.g. Music, Dance, Art & Craft).
+                  Activities displayed in the arts checklist (e.g. Music, Dance,
+                  Art & Craft).
                 </p>
               </div>
               <button
@@ -212,7 +215,10 @@ export function ArtsCultureSection({ initialData }: { initialData?: any }) {
                 className="p-8 border-2 border-dashed border-gray-200 rounded-2xl text-center text-gray-400 hover:border-[#842b46] hover:text-[#842b46] transition-colors cursor-pointer text-xs font-medium flex flex-col items-center gap-2"
               >
                 <Plus className="w-6 h-6 text-gray-300" />
-                <span>No activities added yet. Click to add your first creative activity.</span>
+                <span>
+                  No activities added yet. Click to add your first creative
+                  activity.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -224,7 +230,9 @@ export function ArtsCultureSection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveActivity(idx)}
@@ -233,7 +241,9 @@ export function ArtsCultureSection({ initialData }: { initialData?: any }) {
                     <InputField
                       label="Activity Title"
                       value={act.title}
-                      onChange={(e) => handleUpdateActivity(idx, e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateActivity(idx, e.target.value)
+                      }
                       placeholder="e.g. Art & Craft"
                     />
                   </CollapsibleCard>
@@ -244,7 +254,11 @@ export function ArtsCultureSection({ initialData }: { initialData?: any }) {
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

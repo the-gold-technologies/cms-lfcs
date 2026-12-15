@@ -74,10 +74,16 @@ export function SupportProvidedSection({ initialData }: { initialData?: any }) {
 
   const handleRemoveStage = (index: number) => {
     setStages((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateStage = (index: number, field: keyof SupportStage, value: any) => {
+  const handleUpdateStage = (
+    index: number,
+    field: keyof SupportStage,
+    value: any,
+  ) => {
     setStages((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -96,7 +102,9 @@ export function SupportProvidedSection({ initialData }: { initialData?: any }) {
   const handleRemoveItemFromStage = (stageIdx: number, itemIdx: number) => {
     setStages((prev) => {
       const copy = [...prev];
-      copy[stageIdx].items = copy[stageIdx].items.filter((_, i) => i !== itemIdx);
+      copy[stageIdx].items = copy[stageIdx].items.filter(
+        (_, i) => i !== itemIdx,
+      );
       return copy;
     });
   };
@@ -192,7 +200,8 @@ export function SupportProvidedSection({ initialData }: { initialData?: any }) {
                   Lifecycle Support Stages ({stages.length})
                 </h4>
                 <p className="text-[11px] text-gray-400 mt-0.5">
-                  Stages delivered by LFCS (e.g. Pre-Launch, Launch, Post-Launch).
+                  Stages delivered by LFCS (e.g. Pre-Launch, Launch,
+                  Post-Launch).
                 </p>
               </div>
               <button
@@ -211,7 +220,9 @@ export function SupportProvidedSection({ initialData }: { initialData?: any }) {
                 className="p-8 border-2 border-dashed border-gray-200 rounded-2xl text-center text-gray-400 hover:border-[#842b46] hover:text-[#842b46] transition-colors cursor-pointer text-xs font-medium flex flex-col items-center gap-2"
               >
                 <Plus className="w-6 h-6 text-gray-300" />
-                <span>No support stages added yet. Click to add your first stage.</span>
+                <span>
+                  No support stages added yet. Click to add your first stage.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -223,7 +234,9 @@ export function SupportProvidedSection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(sIdx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(sIdx) ? prev.filter((i) => i !== sIdx) : [...prev, sIdx],
+                        prev.includes(sIdx)
+                          ? prev.filter((i) => i !== sIdx)
+                          : [...prev, sIdx],
                       )
                     }
                     onDelete={() => handleRemoveStage(sIdx)}
@@ -233,19 +246,25 @@ export function SupportProvidedSection({ initialData }: { initialData?: any }) {
                       <InputField
                         label="Stage Label"
                         value={stage.label}
-                        onChange={(e) => handleUpdateStage(sIdx, "label", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateStage(sIdx, "label", e.target.value)
+                        }
                         placeholder="e.g. Pre-Launch Support"
                       />
                       <InputField
                         label="Accent Color Hex (Optional)"
                         value={stage.color ?? ""}
-                        onChange={(e) => handleUpdateStage(sIdx, "color", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateStage(sIdx, "color", e.target.value)
+                        }
                         placeholder="e.g. #dfae19"
                       />
                       <InputField
                         label="Background Tint Hex (Optional)"
                         value={stage.bg ?? ""}
-                        onChange={(e) => handleUpdateStage(sIdx, "bg", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateStage(sIdx, "bg", e.target.value)
+                        }
                         placeholder="e.g. #fcf5de"
                       />
                     </div>
@@ -276,7 +295,9 @@ export function SupportProvidedSection({ initialData }: { initialData?: any }) {
                               </span>
                               <button
                                 type="button"
-                                onClick={() => handleRemoveItemFromStage(sIdx, iIdx)}
+                                onClick={() =>
+                                  handleRemoveItemFromStage(sIdx, iIdx)
+                                }
                                 className="text-[11px] text-red-500 hover:underline cursor-pointer"
                               >
                                 Remove
@@ -286,7 +307,12 @@ export function SupportProvidedSection({ initialData }: { initialData?: any }) {
                               label="Item Title"
                               value={item.title}
                               onChange={(e) =>
-                                handleUpdateStageItem(sIdx, iIdx, "title", e.target.value)
+                                handleUpdateStageItem(
+                                  sIdx,
+                                  iIdx,
+                                  "title",
+                                  e.target.value,
+                                )
                               }
                               placeholder="e.g. Academic Planning"
                             />
@@ -294,7 +320,12 @@ export function SupportProvidedSection({ initialData }: { initialData?: any }) {
                               label="Item Details"
                               value={item.desc}
                               onChange={(e) =>
-                                handleUpdateStageItem(sIdx, iIdx, "desc", e.target.value)
+                                handleUpdateStageItem(
+                                  sIdx,
+                                  iIdx,
+                                  "desc",
+                                  e.target.value,
+                                )
                               }
                               rows={2}
                               placeholder="e.g. Support with academic structure, curriculum implementation..."
@@ -311,7 +342,11 @@ export function SupportProvidedSection({ initialData }: { initialData?: any }) {
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

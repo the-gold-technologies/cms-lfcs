@@ -3,7 +3,15 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
-import { Edit2, ExternalLink, EyeOff, ListTree, MapPin, Plus, Trash2 } from "lucide-react";
+import {
+  Edit2,
+  ExternalLink,
+  EyeOff,
+  ListTree,
+  MapPin,
+  Plus,
+  Trash2,
+} from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { DeleteConfirmModal } from "@/components/DeleteConfirmModal";
 
@@ -22,7 +30,9 @@ type CityRow = {
   updatedAt: string;
 };
 
-const WEBSITE_URL = (process.env.NEXT_PUBLIC_WEBSITE_URL || "https://lfgos.com").replace(/\/$/, "");
+const WEBSITE_URL = (
+  process.env.NEXT_PUBLIC_WEBSITE_URL || "https://lfgos.com"
+).replace(/\/$/, "");
 
 export default function FranchiseCitiesPage() {
   const [cities, setCities] = useState<CityRow[]>([]);
@@ -86,7 +96,9 @@ export default function FranchiseCitiesPage() {
       />
 
       {loading ? (
-        <div className="py-20 text-center text-gray-400 text-sm">Loading city pages...</div>
+        <div className="py-20 text-center text-gray-400 text-sm">
+          Loading city pages...
+        </div>
       ) : cities.length === 0 ? (
         <div className="py-20 text-center bg-white rounded-3xl border border-gray-100 p-8">
           <p className="text-gray-500 text-sm">No city pages yet.</p>
@@ -111,19 +123,25 @@ export default function FranchiseCitiesPage() {
                       <MapPin className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-base font-bold text-gray-900">{c.city}</h3>
+                      <h3 className="text-base font-bold text-gray-900">
+                        {c.city}
+                      </h3>
                       <p className="text-[11px] text-gray-400 font-mono">
                         /school-franchise/{c.slug}
                       </p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold text-gray-400">#{c.order}</span>
+                  <span className="text-[10px] font-bold text-gray-400">
+                    #{c.order}
+                  </span>
                 </div>
 
                 <p className="text-xs font-semibold text-gray-700 leading-snug line-clamp-2">
                   {c.title}
                 </p>
-                <p className="text-xs text-gray-500 mt-1.5 line-clamp-2">{c.menuDescription}</p>
+                <p className="text-xs text-gray-500 mt-1.5 line-clamp-2">
+                  {c.menuDescription}
+                </p>
 
                 <div className="flex flex-wrap gap-1.5 mt-4">
                   <span
@@ -142,7 +160,8 @@ export default function FranchiseCitiesPage() {
                     </span>
                   )}
                   <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-gray-50 text-gray-500">
-                    {c.sections?.length ?? 0} sections · {c.faqs?.length ?? 0} FAQs
+                    {c.sections?.length ?? 0} sections · {c.faqs?.length ?? 0}{" "}
+                    FAQs
                   </span>
                 </div>
               </div>
@@ -158,7 +177,9 @@ export default function FranchiseCitiesPage() {
                     View page <ExternalLink className="w-3 h-3" />
                   </a>
                 ) : (
-                  <span className="text-[11px] text-gray-400 font-semibold">Not on website</span>
+                  <span className="text-[11px] text-gray-400 font-semibold">
+                    Not on website
+                  </span>
                 )}
                 <div className="flex items-center gap-2">
                   <Link

@@ -23,19 +23,28 @@ export function revalidateWebsite(...tags: string[]) {
   const websiteUrl = process.env.NEXT_PUBLIC_WEBSITE_URL;
   const secret = process.env.CMS_SHARED_SECRET;
   if (!websiteUrl || !secret) {
-    console.warn("[revalidate] NEXT_PUBLIC_WEBSITE_URL or CMS_SHARED_SECRET is not set; skipping");
+    console.warn(
+      "[revalidate] NEXT_PUBLIC_WEBSITE_URL or CMS_SHARED_SECRET is not set; skipping",
+    );
     return;
   }
 
   after(async () => {
     try {
-      const res = await fetch(`${websiteUrl.replace(/\/$/, "")}/api/revalidate`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-cms-secret": secret },
-        body: JSON.stringify({ tags }),
-        signal: AbortSignal.timeout(10_000),
-      });
-      if (!res.ok) console.error(`[revalidate] Website responded ${res.status} for`, tags);
+      const res = await fetch(
+        `${websiteUrl.replace(/\/$/, "")}/api/revalidate`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-cms-secret": secret,
+          },
+          body: JSON.stringify({ tags }),
+          signal: AbortSignal.timeout(10_000),
+        },
+      );
+      if (!res.ok)
+        console.error(`[revalidate] Website responded ${res.status} for`, tags);
     } catch (error) {
       console.error("[revalidate] Could not reach website for", tags, error);
     }

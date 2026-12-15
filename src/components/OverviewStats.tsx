@@ -14,7 +14,10 @@ interface OverviewStatsProps {
   loading?: boolean;
 }
 
-export function OverviewStats({ stats: propStats, loading: propLoading }: OverviewStatsProps) {
+export function OverviewStats({
+  stats: propStats,
+  loading: propLoading,
+}: OverviewStatsProps) {
   const [stats, setStats] = useState({
     enquiries: 0,
     pages: 8,
@@ -71,7 +74,9 @@ export function OverviewStats({ stats: propStats, loading: propLoading }: Overvi
               <BookOpen className="w-6 h-6" strokeWidth={2.5} />
             </div>
             <div>
-              <h3 className="font-bold text-[#0B0F29] text-[15px]">Active Pages</h3>
+              <h3 className="font-bold text-[#0B0F29] text-[15px]">
+                Active Pages
+              </h3>
               <p className="text-[13px] font-medium text-gray-400 mt-0.5">
                 {loading ? "..." : `${stats.pages} Published Pages`}
               </p>
@@ -100,7 +105,9 @@ export function OverviewStats({ stats: propStats, loading: propLoading }: Overvi
               <MessageSquare className="w-6 h-6" strokeWidth={2.5} />
             </div>
             <div>
-              <h3 className="font-bold text-[#0B0F29] text-[15px]">Total Inquiries</h3>
+              <h3 className="font-bold text-[#0B0F29] text-[15px]">
+                Total Inquiries
+              </h3>
               <p className="text-[13px] font-medium text-gray-400 mt-0.5">
                 {loading ? "..." : `${stats.enquiries} Leads Recorded`}
               </p>
@@ -111,13 +118,17 @@ export function OverviewStats({ stats: propStats, loading: propLoading }: Overvi
               <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">
                 Forms
               </p>
-              <p className="text-[13px] font-bold text-[#0b0f29]">4 Ingestion Types</p>
+              <p className="text-[13px] font-bold text-[#0b0f29]">
+                4 Ingestion Types
+              </p>
             </div>
             <div>
               <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">
                 Email Alert
               </p>
-              <p className="text-[13px] font-bold text-[#12b76a]">SMTP Active</p>
+              <p className="text-[13px] font-bold text-[#12b76a]">
+                SMTP Active
+              </p>
             </div>
           </div>
         </div>
@@ -129,7 +140,9 @@ export function OverviewStats({ stats: propStats, loading: propLoading }: Overvi
               <Building className="w-6 h-6" strokeWidth={2.5} />
             </div>
             <div>
-              <h3 className="font-bold text-[#0B0F29] text-[15px]">School Campuses</h3>
+              <h3 className="font-bold text-[#0B0F29] text-[15px]">
+                School Campuses
+              </h3>
               <p className="text-[13px] font-medium text-gray-400 mt-0.5">
                 {loading ? "..." : `${stats.campuses} Active Campuses`}
               </p>
@@ -140,13 +153,17 @@ export function OverviewStats({ stats: propStats, loading: propLoading }: Overvi
               <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">
                 Districts
               </p>
-              <p className="text-[13px] font-bold text-[#0b0f29]">Mau, Ballia, Ghazipur</p>
+              <p className="text-[13px] font-bold text-[#0b0f29]">
+                Mau, Ballia, Ghazipur
+              </p>
             </div>
             <div>
               <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">
                 Media
               </p>
-              <p className="text-[13px] font-bold text-[#0B0F29]">Cloudinary CDN</p>
+              <p className="text-[13px] font-bold text-[#0B0F29]">
+                Cloudinary CDN
+              </p>
             </div>
           </div>
         </div>
@@ -158,7 +175,9 @@ export function OverviewStats({ stats: propStats, loading: propLoading }: Overvi
               <Newspaper className="w-6 h-6" strokeWidth={2.5} />
             </div>
             <div>
-              <h3 className="font-bold text-[#0B0F29] text-[15px]">News & Press</h3>
+              <h3 className="font-bold text-[#0B0F29] text-[15px]">
+                News & Press
+              </h3>
               <p className="text-[13px] font-medium text-gray-400 mt-0.5">
                 {loading ? "..." : `${stats.news} Publications`}
               </p>
@@ -169,13 +188,17 @@ export function OverviewStats({ stats: propStats, loading: propLoading }: Overvi
               <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">
                 Press Outlets
               </p>
-              <p className="text-[13px] font-bold text-[#0b0f29]">20+ Media Outlets</p>
+              <p className="text-[13px] font-bold text-[#0b0f29]">
+                20+ Media Outlets
+              </p>
             </div>
             <div>
               <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">
                 Revalidation
               </p>
-              <p className="text-[13px] font-bold text-[#12b76a]">Instant ISR</p>
+              <p className="text-[13px] font-bold text-[#12b76a]">
+                Instant ISR
+              </p>
             </div>
           </div>
         </div>

@@ -71,14 +71,21 @@ export async function PUT(request: Request) {
       updateData.name = name.trim();
     }
 
-    if (email && email.trim() && email.trim().toLowerCase() !== user.email.toLowerCase()) {
+    if (
+      email &&
+      email.trim() &&
+      email.trim().toLowerCase() !== user.email.toLowerCase()
+    ) {
       const trimmedEmail = email.trim().toLowerCase();
       const existing = await prisma.user.findUnique({
         where: { email: trimmedEmail },
       });
       if (existing && existing.id !== user.id) {
         return NextResponse.json(
-          { success: false, error: "This email address is already in use by another account" },
+          {
+            success: false,
+            error: "This email address is already in use by another account",
+          },
           { status: 400 },
         );
       }
@@ -91,14 +98,21 @@ export async function PUT(request: Request) {
 
       if (trimmedNewPassword.length < 6) {
         return NextResponse.json(
-          { success: false, error: "New password must be at least 6 characters long" },
+          {
+            success: false,
+            error: "New password must be at least 6 characters long",
+          },
           { status: 400 },
         );
       }
 
       if (!currentPassword) {
         return NextResponse.json(
-          { success: false, error: "Please enter your current password to authorize this change" },
+          {
+            success: false,
+            error:
+              "Please enter your current password to authorize this change",
+          },
           { status: 400 },
         );
       }

@@ -16,7 +16,10 @@ export async function GET(req: Request) {
     return NextResponse.json({ success: true, data: items });
   } catch (error) {
     console.error("Gallery fetch error:", error);
-    return NextResponse.json({ success: false, error: "Failed to fetch gallery" }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: "Failed to fetch gallery" },
+      { status: 500 },
+    );
   }
 }
 
@@ -30,12 +33,17 @@ export async function POST(req: Request) {
 
     if (!src || !caption || !category) {
       return NextResponse.json(
-        { success: false, error: "Image source, caption, and category are required" },
+        {
+          success: false,
+          error: "Image source, caption, and category are required",
+        },
         { status: 400 },
       );
     }
 
-    const highest = await prisma.galleryItem.aggregate({ _max: { order: true } });
+    const highest = await prisma.galleryItem.aggregate({
+      _max: { order: true },
+    });
     const order = (highest._max.order ?? -1) + 1;
 
     const item = await prisma.galleryItem.create({
@@ -52,7 +60,10 @@ export async function POST(req: Request) {
   } catch (error: any) {
     console.error("Create gallery item error:", error);
     return NextResponse.json(
-      { success: false, error: error?.message || "Failed to create gallery item" },
+      {
+        success: false,
+        error: error?.message || "Failed to create gallery item",
+      },
       { status: 500 },
     );
   }

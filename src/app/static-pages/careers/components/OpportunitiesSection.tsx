@@ -47,7 +47,9 @@ export function OpportunitiesSection({ initialData }: { initialData?: any }) {
             description: Array.isArray(item.paragraphs)
               ? item.paragraphs.join("\n\n")
               : (item.description ?? ""),
-            rolesText: Array.isArray(item.roles) ? item.roles.join("\n") : (item.rolesText ?? ""),
+            rolesText: Array.isArray(item.roles)
+              ? item.roles.join("\n")
+              : (item.rolesText ?? ""),
             cta: item.cta ?? "",
             img: item.img ?? "",
           })),
@@ -83,10 +85,16 @@ export function OpportunitiesSection({ initialData }: { initialData?: any }) {
 
   const removeOpportunity = (index: number) => {
     setOpportunities((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const updateOpportunity = (index: number, field: keyof OpportunityItem, value: string) => {
+  const updateOpportunity = (
+    index: number,
+    field: keyof OpportunityItem,
+    value: string,
+  ) => {
     setOpportunities((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -159,10 +167,12 @@ export function OpportunitiesSection({ initialData }: { initialData?: any }) {
                 <Briefcase className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-gray-800">Candidate CVs & Applications</p>
+                <p className="text-xs font-bold text-gray-800">
+                  Candidate CVs & Applications
+                </p>
                 <p className="text-[11px] text-gray-500">
-                  Resumes submitted by job seekers via the career modal are collected in Submissions
-                  &gt; Career CVs.
+                  Resumes submitted by job seekers via the career modal are
+                  collected in Submissions &gt; Career CVs.
                 </p>
               </div>
             </div>
@@ -193,9 +203,12 @@ export function OpportunitiesSection({ initialData }: { initialData?: any }) {
           <div className="space-y-4 pt-4 border-t border-gray-100">
             <div className="flex items-center justify-between">
               <div>
-                <h4 className="text-sm font-bold text-gray-800">Opportunity Domains</h4>
+                <h4 className="text-sm font-bold text-gray-800">
+                  Opportunity Domains
+                </h4>
                 <p className="text-xs text-gray-500">
-                  Career domains displayed with alternating layout (e.g. Teaching, Administrative).
+                  Career domains displayed with alternating layout (e.g.
+                  Teaching, Administrative).
                 </p>
               </div>
               <button
@@ -213,7 +226,11 @@ export function OpportunitiesSection({ initialData }: { initialData?: any }) {
                   key={idx}
                   index={idx}
                   title={opp.label || `Domain #${idx + 1}`}
-                  subtitle={opp.heading ? `${opp.heading} ${opp.script}` : "Domain details"}
+                  subtitle={
+                    opp.heading
+                      ? `${opp.heading} ${opp.script}`
+                      : "Domain details"
+                  }
                   thumbnail={opp.img}
                   isOpen={openIndices.includes(idx)}
                   onToggle={() => toggleCard(idx)}
@@ -224,13 +241,17 @@ export function OpportunitiesSection({ initialData }: { initialData?: any }) {
                       <InputField
                         label="Domain Label / Badge"
                         value={opp.label}
-                        onChange={(e) => updateOpportunity(idx, "label", e.target.value)}
+                        onChange={(e) =>
+                          updateOpportunity(idx, "label", e.target.value)
+                        }
                         placeholder="e.g. Teaching Opportunities"
                       />
                       <InputField
                         label="Lucide Icon Name"
                         value={opp.icon}
-                        onChange={(e) => updateOpportunity(idx, "icon", e.target.value)}
+                        onChange={(e) =>
+                          updateOpportunity(idx, "icon", e.target.value)
+                        }
                         placeholder="e.g. BookOpen, Briefcase"
                       />
                     </div>
@@ -239,13 +260,17 @@ export function OpportunitiesSection({ initialData }: { initialData?: any }) {
                       <InputField
                         label="Domain Headline"
                         value={opp.heading}
-                        onChange={(e) => updateOpportunity(idx, "heading", e.target.value)}
+                        onChange={(e) =>
+                          updateOpportunity(idx, "heading", e.target.value)
+                        }
                         placeholder="e.g. Inspire Learning."
                       />
                       <InputField
                         label="Script Accent"
                         value={opp.script}
-                        onChange={(e) => updateOpportunity(idx, "script", e.target.value)}
+                        onChange={(e) =>
+                          updateOpportunity(idx, "script", e.target.value)
+                        }
                         placeholder="e.g. Make a Difference."
                       />
                     </div>
@@ -253,7 +278,9 @@ export function OpportunitiesSection({ initialData }: { initialData?: any }) {
                     <TextAreaField
                       label="Domain Description / Narrative (Separate paragraphs with double Enter)"
                       value={opp.description}
-                      onChange={(e) => updateOpportunity(idx, "description", e.target.value)}
+                      onChange={(e) =>
+                        updateOpportunity(idx, "description", e.target.value)
+                      }
                       rows={3}
                       placeholder="e.g. Teachers play a vital role in shaping how students understand the world..."
                     />
@@ -261,7 +288,9 @@ export function OpportunitiesSection({ initialData }: { initialData?: any }) {
                     <TextAreaField
                       label="Available Roles / Positions (One per line)"
                       value={opp.rolesText}
-                      onChange={(e) => updateOpportunity(idx, "rolesText", e.target.value)}
+                      onChange={(e) =>
+                        updateOpportunity(idx, "rolesText", e.target.value)
+                      }
                       rows={4}
                       placeholder={
                         "Pre-Primary Teachers\nPrimary School Teachers\nSubject Teachers\nAcademic Coordinators"
@@ -273,7 +302,9 @@ export function OpportunitiesSection({ initialData }: { initialData?: any }) {
                       <InputField
                         label="CTA Button Label"
                         value={opp.cta}
-                        onChange={(e) => updateOpportunity(idx, "cta", e.target.value)}
+                        onChange={(e) =>
+                          updateOpportunity(idx, "cta", e.target.value)
+                        }
                         placeholder="e.g. Express Interest in Teaching Opportunities"
                       />
                       <ImagePickerField
@@ -288,7 +319,9 @@ export function OpportunitiesSection({ initialData }: { initialData?: any }) {
                 </CollapsibleCard>
               ))}
               {opportunities.length === 0 && (
-                <p className="text-xs text-gray-400 italic">No opportunity domains added.</p>
+                <p className="text-xs text-gray-400 italic">
+                  No opportunity domains added.
+                </p>
               )}
             </div>
           </div>

@@ -64,10 +64,16 @@ export function OurValuesSection({ initialData }: { initialData?: any }) {
 
   const handleRemoveValue = (index: number) => {
     setValues((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateValue = (index: number, field: keyof ValueItem, val: string) => {
+  const handleUpdateValue = (
+    index: number,
+    field: keyof ValueItem,
+    val: string,
+  ) => {
     setValues((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: val };
@@ -160,7 +166,8 @@ export function OurValuesSection({ initialData }: { initialData?: any }) {
                   Value Cards ({values.length})
                 </h4>
                 <p className="text-[11px] text-gray-400 mt-0.5">
-                  Dynamic institutional values. You can add or reorder cards freely.
+                  Dynamic institutional values. You can add or reorder cards
+                  freely.
                 </p>
               </div>
               <button
@@ -191,7 +198,9 @@ export function OurValuesSection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveValue(idx)}
@@ -199,14 +208,18 @@ export function OurValuesSection({ initialData }: { initialData?: any }) {
                     <InputField
                       label="Value Title"
                       value={val.title}
-                      onChange={(e) => handleUpdateValue(idx, "title", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateValue(idx, "title", e.target.value)
+                      }
                       placeholder="e.g. Integrity"
                     />
 
                     <TextAreaField
                       label="Value Description"
                       value={val.desc}
-                      onChange={(e) => handleUpdateValue(idx, "desc", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateValue(idx, "desc", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. We do the right thing at all times..."
                     />

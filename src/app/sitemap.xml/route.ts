@@ -28,9 +28,14 @@ export async function GET() {
 
   for (const page of pages) {
     if (page.slug === "home") continue;
-    const pathSlug = page.slug === "news-and-events" ? "news-&-events" : page.slug;
-    const loc = (page.canonicalUrl || `${baseUrl}/${pathSlug}`).replace(/&/g, "&amp;");
-    const priority = page.slug === "admissions" || page.slug === "our-school" ? "0.9" : "0.8";
+    const pathSlug =
+      page.slug === "news-and-events" ? "news-&-events" : page.slug;
+    const loc = (page.canonicalUrl || `${baseUrl}/${pathSlug}`).replace(
+      /&/g,
+      "&amp;",
+    );
+    const priority =
+      page.slug === "admissions" || page.slug === "our-school" ? "0.9" : "0.8";
     const changefreq = page.slug === "news-and-events" ? "weekly" : "monthly";
 
     xml += `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${now}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>\n`;
@@ -42,7 +47,9 @@ export async function GET() {
     orderBy: { order: "asc" },
   });
   for (const c of cities) {
-    const loc = (c.canonicalUrl || `${baseUrl}/school-franchise/${c.slug}`).replace(/&/g, "&amp;");
+    const loc = (
+      c.canonicalUrl || `${baseUrl}/school-franchise/${c.slug}`
+    ).replace(/&/g, "&amp;");
     xml += `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${c.updatedAt.toISOString()}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
   }
 

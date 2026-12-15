@@ -60,10 +60,16 @@ export function CTABanners({ initialData }: { initialData?: any }) {
 
   const handleRemoveBanner = (index: number) => {
     setBanners((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateBanner = (index: number, field: keyof BannerItem, val: string) => {
+  const handleUpdateBanner = (
+    index: number,
+    field: keyof BannerItem,
+    val: string,
+  ) => {
     setBanners((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: val };
@@ -137,7 +143,9 @@ export function CTABanners({ initialData }: { initialData?: any }) {
                   }}
                   className="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
                 >
-                  {openIndices.length === banners.length ? "Collapse All" : "Expand All"}
+                  {openIndices.length === banners.length
+                    ? "Collapse All"
+                    : "Expand All"}
                 </button>
                 <button
                   type="button"
@@ -156,7 +164,9 @@ export function CTABanners({ initialData }: { initialData?: any }) {
                 className="p-8 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200 text-center text-xs text-gray-400 cursor-pointer hover:bg-gray-100/70 hover:border-gray-300 transition-all flex flex-col items-center justify-center gap-2"
               >
                 <Plus className="w-5 h-5 text-gray-400" />
-                <span>No banners added yet. Click to add your first promo banner.</span>
+                <span>
+                  No banners added yet. Click to add your first promo banner.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -170,7 +180,9 @@ export function CTABanners({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveBanner(idx)}
@@ -181,13 +193,17 @@ export function CTABanners({ initialData }: { initialData?: any }) {
                       <InputField
                         label="Banner Title"
                         value={b.title}
-                        onChange={(e) => handleUpdateBanner(idx, "title", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateBanner(idx, "title", e.target.value)
+                        }
                         placeholder="e.g. Admissions Open"
                       />
                       <InputField
                         label="Banner Subtitle"
                         value={b.subtitle}
-                        onChange={(e) => handleUpdateBanner(idx, "subtitle", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateBanner(idx, "subtitle", e.target.value)
+                        }
                         placeholder="e.g. Begin your child's journey of excellence..."
                       />
                     </div>
@@ -197,13 +213,17 @@ export function CTABanners({ initialData }: { initialData?: any }) {
                       <InputField
                         label="CTA Button Label"
                         value={b.ctaText}
-                        onChange={(e) => handleUpdateBanner(idx, "ctaText", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateBanner(idx, "ctaText", e.target.value)
+                        }
                         placeholder="e.g. Learn About Admissions"
                       />
                       <InputField
                         label="CTA Target Route / Link"
                         value={b.ctaLink}
-                        onChange={(e) => handleUpdateBanner(idx, "ctaLink", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateBanner(idx, "ctaLink", e.target.value)
+                        }
                         placeholder="e.g. /admissions"
                       />
                     </div>

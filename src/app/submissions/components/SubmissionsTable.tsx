@@ -24,7 +24,11 @@ interface SubmissionsTableProps {
   description: string;
 }
 
-export function SubmissionsTable({ formType, title, description }: SubmissionsTableProps) {
+export function SubmissionsTable({
+  formType,
+  title,
+  description,
+}: SubmissionsTableProps) {
   const [submissions, setSubmissions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -66,7 +70,9 @@ export function SubmissionsTable({ formType, title, description }: SubmissionsTa
       const json = await res.json();
       if (json.success) {
         toast.success(`Status updated to ${newStatus}`);
-        setSubmissions((prev) => prev.map((s) => (s.id === id ? { ...s, status: newStatus } : s)));
+        setSubmissions((prev) =>
+          prev.map((s) => (s.id === id ? { ...s, status: newStatus } : s)),
+        );
         if (activeItem?.id === id) {
           setActiveItem({ ...activeItem, status: newStatus });
         }
@@ -82,7 +88,9 @@ export function SubmissionsTable({ formType, title, description }: SubmissionsTa
     if (!deleteId) return;
     setDeleting(true);
     try {
-      const res = await fetch(`/api/submissions/${deleteId}`, { method: "DELETE" });
+      const res = await fetch(`/api/submissions/${deleteId}`, {
+        method: "DELETE",
+      });
       const json = await res.json();
       if (json.success) {
         toast.success("Submission deleted");
@@ -143,10 +151,14 @@ export function SubmissionsTable({ formType, title, description }: SubmissionsTa
 
       {/* Submissions List */}
       {loading ? (
-        <div className="py-20 text-center text-gray-400 text-sm">Loading submissions...</div>
+        <div className="py-20 text-center text-gray-400 text-sm">
+          Loading submissions...
+        </div>
       ) : filtered.length === 0 ? (
         <div className="py-20 text-center bg-white rounded-3xl border border-gray-100 p-8">
-          <p className="text-gray-500 text-sm">No submissions found matching criteria.</p>
+          <p className="text-gray-500 text-sm">
+            No submissions found matching criteria.
+          </p>
         </div>
       ) : (
         <div className="bg-white rounded-3xl border border-gray-100 shadow-xs overflow-hidden">
@@ -164,11 +176,18 @@ export function SubmissionsTable({ formType, title, description }: SubmissionsTa
               </thead>
               <tbody className="divide-y divide-gray-100 text-xs">
                 {filtered.map((item) => (
-                  <tr key={item.id} className="hover:bg-gray-50/60 transition-colors">
-                    <td className="py-4 px-6 font-bold text-gray-900">{item.fullName}</td>
+                  <tr
+                    key={item.id}
+                    className="hover:bg-gray-50/60 transition-colors"
+                  >
+                    <td className="py-4 px-6 font-bold text-gray-900">
+                      {item.fullName}
+                    </td>
                     <td className="py-4 px-6 text-gray-600">
                       <div>{item.email}</div>
-                      <div className="text-gray-400 font-normal mt-0.5">{item.phone}</div>
+                      <div className="text-gray-400 font-normal mt-0.5">
+                        {item.phone}
+                      </div>
                     </td>
                     <td className="py-4 px-6 text-gray-600">
                       {formType === "admissions" && (
@@ -177,13 +196,17 @@ export function SubmissionsTable({ formType, title, description }: SubmissionsTa
                             Grade: {item.grade || "N/A"}
                           </span>
                           {item.preferredCampus && (
-                            <div className="text-gray-400">Campus: {item.preferredCampus}</div>
+                            <div className="text-gray-400">
+                              Campus: {item.preferredCampus}
+                            </div>
                           )}
                         </div>
                       )}
                       {formType === "start-school" && (
                         <div>
-                          <span className="font-semibold text-gray-800">{item.city}</span>
+                          <span className="font-semibold text-gray-800">
+                            {item.city}
+                          </span>
                           <div className="text-gray-400">
                             Cap: {item.investmentCapacity || "TBD"}
                           </div>
@@ -220,7 +243,9 @@ export function SubmissionsTable({ formType, title, description }: SubmissionsTa
                     <td className="py-4 px-6">
                       <select
                         value={item.status}
-                        onChange={(e) => handleUpdateStatus(item.id, e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateStatus(item.id, e.target.value)
+                        }
                         className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border-0 focus:ring-1 focus:ring-[#6a2238] cursor-pointer ${
                           item.status === "New"
                             ? "bg-amber-50 text-amber-800"
@@ -269,9 +294,12 @@ export function SubmissionsTable({ formType, title, description }: SubmissionsTa
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-gray-100 space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <div>
-                <h3 className="text-base font-bold text-gray-900">{activeItem.fullName}</h3>
+                <h3 className="text-base font-bold text-gray-900">
+                  {activeItem.fullName}
+                </h3>
                 <p className="text-xs text-gray-400">
-                  Received on {formatDate(activeItem.createdAt)} &bull; Form: {activeItem.formType}
+                  Received on {formatDate(activeItem.createdAt)} &bull; Form:{" "}
+                  {activeItem.formType}
                 </p>
               </div>
               <button
@@ -296,7 +324,10 @@ export function SubmissionsTable({ formType, title, description }: SubmissionsTa
                 </div>
                 <div>
                   <span className="text-gray-400 block">Phone</span>
-                  <a href={`tel:${activeItem.phone}`} className="font-semibold text-gray-800">
+                  <a
+                    href={`tel:${activeItem.phone}`}
+                    className="font-semibold text-gray-800"
+                  >
                     {activeItem.phone || "N/A"}
                   </a>
                 </div>
@@ -305,7 +336,9 @@ export function SubmissionsTable({ formType, title, description }: SubmissionsTa
               {activeItem.preferredCampus && (
                 <div>
                   <span className="text-gray-400 block">Preferred Campus</span>
-                  <span className="font-semibold text-gray-800">{activeItem.preferredCampus}</span>
+                  <span className="font-semibold text-gray-800">
+                    {activeItem.preferredCampus}
+                  </span>
                 </div>
               )}
 
@@ -320,19 +353,26 @@ export function SubmissionsTable({ formType, title, description }: SubmissionsTa
 
               {activeItem.city && (
                 <div>
-                  <span className="text-gray-400 block">Proposed City / Location</span>
+                  <span className="text-gray-400 block">
+                    Proposed City / Location
+                  </span>
                   <span className="font-semibold text-gray-800">
                     {activeItem.city}{" "}
-                    {activeItem.proposedLocation ? `(${activeItem.proposedLocation})` : ""}
+                    {activeItem.proposedLocation
+                      ? `(${activeItem.proposedLocation})`
+                      : ""}
                   </span>
                 </div>
               )}
 
               {activeItem.investmentCapacity && (
                 <div>
-                  <span className="text-gray-400 block">Investment Capacity & Land</span>
+                  <span className="text-gray-400 block">
+                    Investment Capacity & Land
+                  </span>
                   <span className="font-semibold text-gray-800">
-                    {activeItem.investmentCapacity} &bull; Land Area: {activeItem.landArea || "N/A"}
+                    {activeItem.investmentCapacity} &bull; Land Area:{" "}
+                    {activeItem.landArea || "N/A"}
                   </span>
                 </div>
               )}
@@ -353,7 +393,9 @@ export function SubmissionsTable({ formType, title, description }: SubmissionsTa
               )}
 
               <div>
-                <span className="text-gray-400 block mb-1">Message / Notes</span>
+                <span className="text-gray-400 block mb-1">
+                  Message / Notes
+                </span>
                 <p className="p-3 bg-gray-50 border border-gray-100 rounded-xl text-gray-700 leading-relaxed">
                   {activeItem.message || "No additional message provided."}
                 </p>

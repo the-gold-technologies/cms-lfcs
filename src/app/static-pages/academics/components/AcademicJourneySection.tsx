@@ -71,10 +71,16 @@ export function AcademicJourneySection({ initialData }: { initialData?: any }) {
 
   const handleRemoveStage = (index: number) => {
     setStages((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateStage = (index: number, field: keyof JourneyStage, val: string) => {
+  const handleUpdateStage = (
+    index: number,
+    field: keyof JourneyStage,
+    val: string,
+  ) => {
     setStages((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: val };
@@ -217,7 +223,9 @@ export function AcademicJourneySection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveStage(idx)}
@@ -226,13 +234,17 @@ export function AcademicJourneySection({ initialData }: { initialData?: any }) {
                       <InputField
                         label="Stage Title"
                         value={stage.title}
-                        onChange={(e) => handleUpdateStage(idx, "title", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateStage(idx, "title", e.target.value)
+                        }
                         placeholder="e.g. Early Years"
                       />
                       <InputField
                         label="Grades Badge"
                         value={stage.grades}
-                        onChange={(e) => handleUpdateStage(idx, "grades", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateStage(idx, "grades", e.target.value)
+                        }
                         placeholder="e.g. [Nursery – UKG]"
                       />
                     </div>
@@ -240,7 +252,9 @@ export function AcademicJourneySection({ initialData }: { initialData?: any }) {
                     <TextAreaField
                       label="Stage Description"
                       value={stage.desc}
-                      onChange={(e) => handleUpdateStage(idx, "desc", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateStage(idx, "desc", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. Focus on developing foundational skills through play-based learning..."
                     />

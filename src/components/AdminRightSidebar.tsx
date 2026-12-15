@@ -16,10 +16,26 @@ interface AdminRightSidebarProps {
 
 export function AdminRightSidebar({ stats, loading }: AdminRightSidebarProps) {
   const activities: ActivityItem[] = [
-    { type: "enquiry", text: "New admission inquiry for Class XI Science", time: "10m ago" },
-    { type: "campus", text: "LFCS Nizamuddinpura campus profile updated", time: "1h ago" },
-    { type: "news", text: "Published press article: Super 30 Anand Kumar", time: "3h ago" },
-    { type: "gallery", text: "Added 4 photos to Science Labs category", time: "Yesterday" },
+    {
+      type: "enquiry",
+      text: "New admission inquiry for Class XI Science",
+      time: "10m ago",
+    },
+    {
+      type: "campus",
+      text: "LFCS Nizamuddinpura campus profile updated",
+      time: "1h ago",
+    },
+    {
+      type: "news",
+      text: "Published press article: Super 30 Anand Kumar",
+      time: "3h ago",
+    },
+    {
+      type: "gallery",
+      text: "Added 4 photos to Science Labs category",
+      time: "Yesterday",
+    },
   ];
 
   return (
@@ -43,8 +59,8 @@ export function AdminRightSidebar({ stats, loading }: AdminRightSidebarProps) {
         </h2>
 
         <p className="text-sm font-medium text-gray-400 leading-relaxed max-w-[200px] mb-8">
-          Manage 8 school branches, prospective parent inquiries, and franchise proposals
-          effortlessly.
+          Manage 8 school branches, prospective parent inquiries, and franchise
+          proposals effortlessly.
         </p>
 
         <Link
@@ -76,8 +92,12 @@ export function AdminRightSidebar({ stats, loading }: AdminRightSidebarProps) {
             <div key={idx} className="flex items-start gap-3 text-xs">
               <div className="w-2 h-2 rounded-full bg-[#842b46] mt-1.5 shrink-0" />
               <div className="flex-1">
-                <p className="font-semibold text-gray-800 leading-snug">{activity.text}</p>
-                <span className="text-[10px] text-gray-400 mt-0.5 block">{activity.time}</span>
+                <p className="font-semibold text-gray-800 leading-snug">
+                  {activity.text}
+                </p>
+                <span className="text-[10px] text-gray-400 mt-0.5 block">
+                  {activity.time}
+                </span>
               </div>
             </div>
           ))}

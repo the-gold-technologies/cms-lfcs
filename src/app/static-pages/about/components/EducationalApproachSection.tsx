@@ -16,7 +16,11 @@ interface ApproachPillar {
   image: string;
 }
 
-export function EducationalApproachSection({ initialData }: { initialData?: any }) {
+export function EducationalApproachSection({
+  initialData,
+}: {
+  initialData?: any;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -70,10 +74,16 @@ export function EducationalApproachSection({ initialData }: { initialData?: any 
 
   const handleRemovePillar = (index: number) => {
     setPillars((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdatePillar = (index: number, field: keyof ApproachPillar, val: string) => {
+  const handleUpdatePillar = (
+    index: number,
+    field: keyof ApproachPillar,
+    val: string,
+  ) => {
     setPillars((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: val };
@@ -185,7 +195,9 @@ export function EducationalApproachSection({ initialData }: { initialData?: any 
                 className="p-8 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200 text-center text-xs text-gray-400 cursor-pointer hover:bg-gray-100/70 hover:border-gray-300 transition-all flex flex-col items-center justify-center gap-2"
               >
                 <Plus className="w-5 h-5 text-gray-400" />
-                <span>No approach pillars added yet. Click to add your first pillar.</span>
+                <span>
+                  No approach pillars added yet. Click to add your first pillar.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -197,7 +209,9 @@ export function EducationalApproachSection({ initialData }: { initialData?: any 
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemovePillar(idx)}
@@ -205,14 +219,18 @@ export function EducationalApproachSection({ initialData }: { initialData?: any 
                     <InputField
                       label="Pillar Title"
                       value={pillar.title}
-                      onChange={(e) => handleUpdatePillar(idx, "title", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdatePillar(idx, "title", e.target.value)
+                      }
                       placeholder="e.g. Child-Centered Learning"
                     />
 
                     <TextAreaField
                       label="Pillar Description"
                       value={pillar.desc}
-                      onChange={(e) => handleUpdatePillar(idx, "desc", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdatePillar(idx, "desc", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. We focus on nurturing curiosity and encouraging exploration..."
                     />

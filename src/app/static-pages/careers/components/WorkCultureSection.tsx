@@ -30,8 +30,13 @@ export function WorkCultureSection({ initialData }: { initialData?: any }) {
       if (Array.isArray(initialData.paragraphs)) {
         setDescription(initialData.paragraphs.join("\n\n"));
       } else if (initialData.paragraph1 && initialData.paragraph2) {
-        setDescription(`${initialData.paragraph1}\n\n${initialData.paragraph2}`);
-      } else if (typeof initialData.description === "string" && initialData.description) {
+        setDescription(
+          `${initialData.paragraph1}\n\n${initialData.paragraph2}`,
+        );
+      } else if (
+        typeof initialData.description === "string" &&
+        initialData.description
+      ) {
         setDescription(initialData.description);
       } else {
         setDescription("");

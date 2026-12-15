@@ -70,10 +70,16 @@ export function LeadershipSection({ initialData }: { initialData?: any }) {
 
   const handleRemoveLeader = (index: number) => {
     setLeaders((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateLeader = (index: number, field: keyof LeaderProfile, val: string) => {
+  const handleUpdateLeader = (
+    index: number,
+    field: keyof LeaderProfile,
+    val: string,
+  ) => {
     setLeaders((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: val };
@@ -166,7 +172,8 @@ export function LeadershipSection({ initialData }: { initialData?: any }) {
                   Leadership Profiles ({leaders.length})
                 </h4>
                 <p className="text-[11px] text-gray-400 mt-0.5">
-                  Institutional leaders, founder tribute, chairman message, and education partners.
+                  Institutional leaders, founder tribute, chairman message, and
+                  education partners.
                 </p>
               </div>
               <button
@@ -185,7 +192,9 @@ export function LeadershipSection({ initialData }: { initialData?: any }) {
                 className="p-8 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200 text-center text-xs text-gray-400 cursor-pointer hover:bg-gray-100/70 hover:border-gray-300 transition-all flex flex-col items-center justify-center gap-2"
               >
                 <Plus className="w-5 h-5 text-gray-400" />
-                <span>No leaders added yet. Click to add your first leader.</span>
+                <span>
+                  No leaders added yet. Click to add your first leader.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -193,11 +202,17 @@ export function LeadershipSection({ initialData }: { initialData?: any }) {
                   <CollapsibleCard
                     key={idx}
                     index={idx}
-                    title={leader.name ? `${leader.name} (${leader.role})` : `Leader ${idx + 1}`}
+                    title={
+                      leader.name
+                        ? `${leader.name} (${leader.role})`
+                        : `Leader ${idx + 1}`
+                    }
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveLeader(idx)}
@@ -206,13 +221,17 @@ export function LeadershipSection({ initialData }: { initialData?: any }) {
                       <InputField
                         label="Full Name"
                         value={leader.name}
-                        onChange={(e) => handleUpdateLeader(idx, "name", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateLeader(idx, "name", e.target.value)
+                        }
                         placeholder="e.g. Late Vijay Shankar Yadav Ji"
                       />
                       <InputField
                         label="Role / Designation"
                         value={leader.role}
-                        onChange={(e) => handleUpdateLeader(idx, "role", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateLeader(idx, "role", e.target.value)
+                        }
                         placeholder="e.g. Founder & Visionary"
                       />
                     </div>
@@ -220,7 +239,9 @@ export function LeadershipSection({ initialData }: { initialData?: any }) {
                     <TextAreaField
                       label="Headline / Signature Quote"
                       value={leader.quote || ""}
-                      onChange={(e) => handleUpdateLeader(idx, "quote", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateLeader(idx, "quote", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. Foundation of Little Flower's educational journey..."
                     />
@@ -228,7 +249,9 @@ export function LeadershipSection({ initialData }: { initialData?: any }) {
                     <TextAreaField
                       label="Biography / Extended Message"
                       value={leader.bio || ""}
-                      onChange={(e) => handleUpdateLeader(idx, "bio", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateLeader(idx, "bio", e.target.value)
+                      }
                       rows={4}
                       placeholder="e.g. Detailed institutional statement or biographical milestones..."
                     />

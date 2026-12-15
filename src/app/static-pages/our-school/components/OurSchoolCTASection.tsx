@@ -75,10 +75,16 @@ export function OurSchoolCTASection({ initialData }: { initialData?: any }) {
 
   const removeFeature = (index: number) => {
     setFeatures((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const updateFeature = (index: number, field: keyof FeatureItem, value: string) => {
+  const updateFeature = (
+    index: number,
+    field: keyof FeatureItem,
+    value: string,
+  ) => {
     setFeatures((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -144,10 +150,12 @@ export function OurSchoolCTASection({ initialData }: { initialData?: any }) {
                 <Users className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-gray-800">Online Admission Enquiries</p>
+                <p className="text-xs font-bold text-gray-800">
+                  Online Admission Enquiries
+                </p>
                 <p className="text-[11px] text-gray-500">
-                  Enquiries submitted through this CTA button are recorded and managed in Admissions
-                  Submissions.
+                  Enquiries submitted through this CTA button are recorded and
+                  managed in Admissions Submissions.
                 </p>
               </div>
             </div>
@@ -213,7 +221,9 @@ export function OurSchoolCTASection({ initialData }: { initialData?: any }) {
           <div className="space-y-4 pt-4 border-t border-gray-100">
             <div className="flex items-center justify-between">
               <div>
-                <h4 className="text-sm font-bold text-gray-800">Bottom Feature Badges</h4>
+                <h4 className="text-sm font-bold text-gray-800">
+                  Bottom Feature Badges
+                </h4>
                 <p className="text-xs text-gray-500">
                   Highlight badges displayed beneath the CTA buttons.
                 </p>
@@ -233,7 +243,9 @@ export function OurSchoolCTASection({ initialData }: { initialData?: any }) {
                   key={idx}
                   index={idx}
                   title={feature.title || `Badge #${idx + 1}`}
-                  subtitle={feature.icon ? `Icon: ${feature.icon}` : "Badge details"}
+                  subtitle={
+                    feature.icon ? `Icon: ${feature.icon}` : "Badge details"
+                  }
                   isOpen={openIndices.includes(idx)}
                   onToggle={() => toggleCard(idx)}
                   onDelete={() => removeFeature(idx)}
@@ -242,26 +254,34 @@ export function OurSchoolCTASection({ initialData }: { initialData?: any }) {
                     <InputField
                       label="Badge Title"
                       value={feature.title}
-                      onChange={(e) => updateFeature(idx, "title", e.target.value)}
+                      onChange={(e) =>
+                        updateFeature(idx, "title", e.target.value)
+                      }
                       placeholder="e.g. Nurturing"
                     />
                     <InputField
                       label="Subtitle / Line 2"
                       value={feature.subtitle}
-                      onChange={(e) => updateFeature(idx, "subtitle", e.target.value)}
+                      onChange={(e) =>
+                        updateFeature(idx, "subtitle", e.target.value)
+                      }
                       placeholder="e.g. Environment"
                     />
                     <InputField
                       label="Lucide Icon Name"
                       value={feature.icon}
-                      onChange={(e) => updateFeature(idx, "icon", e.target.value)}
+                      onChange={(e) =>
+                        updateFeature(idx, "icon", e.target.value)
+                      }
                       placeholder="e.g. Leaf, Users, Star"
                     />
                   </div>
                 </CollapsibleCard>
               ))}
               {features.length === 0 && (
-                <p className="text-xs text-gray-400 italic">No feature badges added.</p>
+                <p className="text-xs text-gray-400 italic">
+                  No feature badges added.
+                </p>
               )}
             </div>
           </div>

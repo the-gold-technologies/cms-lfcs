@@ -101,7 +101,11 @@ export default async function RootLayout({
           position="top-right"
           toastOptions={{
             duration: 4000,
-            style: { fontFamily: "var(--font-inter)", fontSize: "13px", borderRadius: "12px" },
+            style: {
+              fontFamily: "var(--font-inter)",
+              fontSize: "13px",
+              borderRadius: "12px",
+            },
             error: {
               style: {
                 background: "#fff0f0",

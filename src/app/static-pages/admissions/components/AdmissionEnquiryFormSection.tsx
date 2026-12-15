@@ -15,7 +15,11 @@ export interface EnquiryStep {
   text: string;
 }
 
-export function AdmissionEnquiryFormSection({ initialData }: { initialData?: any }) {
+export function AdmissionEnquiryFormSection({
+  initialData,
+}: {
+  initialData?: any;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -55,10 +59,16 @@ export function AdmissionEnquiryFormSection({ initialData }: { initialData?: any
 
   const handleRemoveStep = (index: number) => {
     setSteps((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateStep = (index: number, field: keyof EnquiryStep, value: string) => {
+  const handleUpdateStep = (
+    index: number,
+    field: keyof EnquiryStep,
+    value: string,
+  ) => {
     setSteps((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -121,10 +131,12 @@ export function AdmissionEnquiryFormSection({ initialData }: { initialData?: any
                 <Mail className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-gray-800">Admission Submissions Inbox</p>
+                <p className="text-xs font-bold text-gray-800">
+                  Admission Submissions Inbox
+                </p>
                 <p className="text-[11px] text-gray-500">
-                  Parent inquiries submitted via this form are collected in the dedicated Admissions
-                  Submissions module.
+                  Parent inquiries submitted via this form are collected in the
+                  dedicated Admissions Submissions module.
                 </p>
               </div>
             </div>
@@ -192,7 +204,9 @@ export function AdmissionEnquiryFormSection({ initialData }: { initialData?: any
                 className="p-8 border-2 border-dashed border-gray-200 rounded-2xl text-center text-gray-400 hover:border-[#842b46] hover:text-[#842b46] transition-colors cursor-pointer text-xs font-medium flex flex-col items-center gap-2"
               >
                 <Plus className="w-6 h-6 text-gray-300" />
-                <span>No guidance steps added yet. Click to add the first step.</span>
+                <span>
+                  No guidance steps added yet. Click to add the first step.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -204,7 +218,9 @@ export function AdmissionEnquiryFormSection({ initialData }: { initialData?: any
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveStep(idx)}
@@ -213,14 +229,18 @@ export function AdmissionEnquiryFormSection({ initialData }: { initialData?: any
                     <InputField
                       label="Step Title"
                       value={step.title}
-                      onChange={(e) => handleUpdateStep(idx, "title", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateStep(idx, "title", e.target.value)
+                      }
                       placeholder="e.g. Share a few details"
                     />
 
                     <TextAreaField
                       label="Step Description"
                       value={step.text}
-                      onChange={(e) => handleUpdateStep(idx, "text", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateStep(idx, "text", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. Tell us about your child and the class you are looking for."
                     />
@@ -232,7 +252,11 @@ export function AdmissionEnquiryFormSection({ initialData }: { initialData?: any
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

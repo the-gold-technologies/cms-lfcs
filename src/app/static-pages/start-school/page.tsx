@@ -45,11 +45,15 @@ export default function StartSchoolPageEditor() {
       <WhyPartnerSection initialData={pageData?.WhyPartnerSection} />
       <SchoolModelSection initialData={pageData?.SchoolModelSection} />
       <SupportProvidedSection initialData={pageData?.SupportProvidedSection} />
-      <PartnerRequirementsSection initialData={pageData?.PartnerRequirementsSection} />
+      <PartnerRequirementsSection
+        initialData={pageData?.PartnerRequirementsSection}
+      />
       <SetupProcessSection initialData={pageData?.SetupProcessSection} />
       <InvestmentSection initialData={pageData?.InvestmentSection} />
       <StartSchoolFaqSection initialData={pageData?.StartSchoolFaqSection} />
-      <StartSchoolFinalCTASection initialData={pageData?.StartSchoolFinalCTASection} />
+      <StartSchoolFinalCTASection
+        initialData={pageData?.StartSchoolFinalCTASection}
+      />
       <FormIntroSection
         initialData={pageData?.EnquiryFormSection}
         sectionType="EnquiryFormSection"

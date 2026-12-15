@@ -9,7 +9,11 @@ import { InputField } from "@/components/InputField";
 import { ImagePickerField } from "@/components/ImagePickerField";
 import { SaveButton } from "@/components/SaveButton";
 
-export function StartSchoolFinalCTASection({ initialData }: { initialData?: any }) {
+export function StartSchoolFinalCTASection({
+  initialData,
+}: {
+  initialData?: any;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -86,8 +90,8 @@ export function StartSchoolFinalCTASection({ initialData }: { initialData?: any 
                   Franchise & Partner Inquiries Inbox
                 </p>
                 <p className="text-[11px] text-gray-500">
-                  Investor and institutional enquiries submitted via the website modal are captured
-                  in Submissions -&gt; Start a School.
+                  Investor and institutional enquiries submitted via the website
+                  modal are captured in Submissions -&gt; Start a School.
                 </p>
               </div>
             </div>
@@ -131,7 +135,11 @@ export function StartSchoolFinalCTASection({ initialData }: { initialData?: any 
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

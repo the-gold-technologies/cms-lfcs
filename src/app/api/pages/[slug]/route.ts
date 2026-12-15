@@ -4,7 +4,10 @@ import { checkAdminSession } from "@/lib/auth-check";
 import { revalidateWebsite, WebsiteTag } from "@/lib/revalidateWebsite";
 import { cleanupObsoleteCloudinaryAssets } from "@/lib/cloudinaryCleanup";
 
-export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
+export async function GET(
+  req: Request,
+  { params }: { params: Promise<{ slug: string }> },
+) {
   try {
     const { slug } = await params;
     const page = await prisma.page.findUnique({
@@ -36,11 +39,17 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
     });
   } catch (error) {
     console.error("Page content fetch error:", error);
-    return NextResponse.json({ success: false, error: "Internal Server Error" }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: "Internal Server Error" },
+      { status: 500 },
+    );
   }
 }
 
-export async function PUT(req: Request, { params }: { params: Promise<{ slug: string }> }) {
+export async function PUT(
+  req: Request,
+  { params }: { params: Promise<{ slug: string }> },
+) {
   try {
     const authCheck = await checkAdminSession();
     if (!authCheck.authorized) return authCheck.response;
@@ -80,7 +89,9 @@ export async function PUT(req: Request, { params }: { params: Promise<{ slug: st
         where: { id: existing.id },
         data: { content },
       });
-      cleanupObsoleteCloudinaryAssets(existing.content, content).catch(console.error);
+      cleanupObsoleteCloudinaryAssets(existing.content, content).catch(
+        console.error,
+      );
     } else {
       const highest = await prisma.section.aggregate({
         where: { pageId: page.id },
@@ -102,6 +113,9 @@ export async function PUT(req: Request, { params }: { params: Promise<{ slug: st
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Page section save error:", error);
-    return NextResponse.json({ success: false, error: "Internal Server Error" }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: "Internal Server Error" },
+      { status: 500 },
+    );
   }
 }

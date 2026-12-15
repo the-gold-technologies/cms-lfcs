@@ -31,7 +31,9 @@ export function DeleteConfirmModal({
           </div>
           <div>
             <h3 className="text-base font-bold text-gray-900">{title}</h3>
-            <p className="text-xs text-gray-500 mt-0.5">Please confirm your decision.</p>
+            <p className="text-xs text-gray-500 mt-0.5">
+              Please confirm your decision.
+            </p>
           </div>
         </div>
 

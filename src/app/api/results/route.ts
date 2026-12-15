@@ -20,7 +20,10 @@ export async function GET(req: Request) {
     return NextResponse.json({ success: true, data: results });
   } catch (error) {
     console.error("Fetch results error:", error);
-    return NextResponse.json({ success: false, error: "Failed to fetch results" }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: "Failed to fetch results" },
+      { status: 500 },
+    );
   }
 }
 
@@ -64,6 +67,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: true, data: item });
   } catch (error) {
     console.error("Create result error:", error);
-    return NextResponse.json({ success: false, error: "Failed to create result" }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: "Failed to create result" },
+      { status: 500 },
+    );
   }
 }

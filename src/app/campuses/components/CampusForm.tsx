@@ -30,11 +30,15 @@ export function CampusForm({ initialData, isEdit = false }: CampusFormProps) {
   const [youtube, setYoutube] = useState(initialData?.youtube || "");
   const [phone, setPhone] = useState(initialData?.phone || "");
   const [email, setEmail] = useState(initialData?.email || "");
-  const [principalName, setPrincipalName] = useState(initialData?.principalName || "");
+  const [principalName, setPrincipalName] = useState(
+    initialData?.principalName || "",
+  );
   const [facilities, setFacilities] = useState<string[]>(
     Array.isArray(initialData?.facilities) ? initialData.facilities : [],
   );
-  const [isFeatured, setIsFeatured] = useState<boolean>(initialData?.isFeatured ?? true);
+  const [isFeatured, setIsFeatured] = useState<boolean>(
+    initialData?.isFeatured ?? true,
+  );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,7 +78,11 @@ export function CampusForm({ initialData, isEdit = false }: CampusFormProps) {
       const json = await res.json();
       if (json.success) {
         setSaved(true);
-        toast.success(isEdit ? "Campus updated successfully!" : "Campus created successfully!");
+        toast.success(
+          isEdit
+            ? "Campus updated successfully!"
+            : "Campus created successfully!",
+        );
         router.push("/campuses");
         router.refresh();
       } else {
@@ -139,7 +147,9 @@ export function CampusForm({ initialData, isEdit = false }: CampusFormProps) {
       />
 
       <div className="border-t border-gray-100 pt-6">
-        <h3 className="text-sm font-bold text-gray-900 mb-4">Contact & Online Channels</h3>
+        <h3 className="text-sm font-bold text-gray-900 mb-4">
+          Contact & Online Channels
+        </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <InputField
             label="Official Website URL"
@@ -197,7 +207,10 @@ export function CampusForm({ initialData, isEdit = false }: CampusFormProps) {
           onChange={(e) => setIsFeatured(e.target.checked)}
           className="w-4 h-4 text-[#6a2238] rounded-md border-gray-300 focus:ring-[#6a2238]"
         />
-        <label htmlFor="featured" className="text-xs font-semibold text-gray-700 cursor-pointer">
+        <label
+          htmlFor="featured"
+          className="text-xs font-semibold text-gray-700 cursor-pointer"
+        >
           Feature this campus prominently on the website
         </label>
       </div>

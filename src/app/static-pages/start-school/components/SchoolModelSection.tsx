@@ -70,10 +70,16 @@ export function SchoolModelSection({ initialData }: { initialData?: any }) {
 
   const handleRemoveArea = (index: number) => {
     setAreas((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateArea = (index: number, field: keyof ModelArea, value: string) => {
+  const handleUpdateArea = (
+    index: number,
+    field: keyof ModelArea,
+    value: string,
+  ) => {
     setAreas((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -188,7 +194,9 @@ export function SchoolModelSection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveArea(idx)}
@@ -197,14 +205,18 @@ export function SchoolModelSection({ initialData }: { initialData?: any }) {
                     <InputField
                       label="Area Title"
                       value={area.title}
-                      onChange={(e) => handleUpdateArea(idx, "title", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateArea(idx, "title", e.target.value)
+                      }
                       placeholder="e.g. Educational Framework"
                     />
 
                     <TextAreaField
                       label="Description"
                       value={area.desc}
-                      onChange={(e) => handleUpdateArea(idx, "desc", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateArea(idx, "desc", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. Alignment with the LFCS approach to learning..."
                     />
@@ -213,13 +225,17 @@ export function SchoolModelSection({ initialData }: { initialData?: any }) {
                       <InputField
                         label="Accent Color Hex (Optional)"
                         value={area.color ?? ""}
-                        onChange={(e) => handleUpdateArea(idx, "color", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateArea(idx, "color", e.target.value)
+                        }
                         placeholder="e.g. #dfae19"
                       />
                       <InputField
                         label="Background Color Hex (Optional)"
                         value={area.bg ?? ""}
-                        onChange={(e) => handleUpdateArea(idx, "bg", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateArea(idx, "bg", e.target.value)
+                        }
                         placeholder="e.g. #fcf5de"
                       />
                     </div>
@@ -231,7 +247,11 @@ export function SchoolModelSection({ initialData }: { initialData?: any }) {
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

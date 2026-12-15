@@ -108,9 +108,12 @@ export function PageStructure() {
     <div className="bg-white rounded-3xl p-6 shadow-sm ring-1 ring-gray-50">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h3 className="font-bold text-lg text-[#0B0F29]">LFCS Website Pages</h3>
+          <h3 className="font-bold text-lg text-[#0B0F29]">
+            LFCS Website Pages
+          </h3>
           <p className="text-xs font-medium text-gray-400 mt-0.5">
-            Overview of static pages, layout editors, and section configurations.
+            Overview of static pages, layout editors, and section
+            configurations.
           </p>
         </div>
         <Link
@@ -144,9 +147,15 @@ export function PageStructure() {
           </thead>
           <tbody className="divide-y divide-gray-50">
             {LFCS_PAGES.map((page) => (
-              <tr key={page.slug} className="hover:bg-gray-50/50 transition-colors">
+              <tr
+                key={page.slug}
+                className="hover:bg-gray-50/50 transition-colors"
+              >
                 <td className="py-3.5">
-                  <Link href={page.editorUrl} className="flex items-center gap-3 group">
+                  <Link
+                    href={page.editorUrl}
+                    className="flex items-center gap-3 group"
+                  >
                     <div className="h-8 w-8 rounded-lg bg-gray-50 flex items-center justify-center text-gray-500 group-hover:bg-[#842b46]/10 group-hover:text-[#842b46] transition-colors">
                       <Layout className="w-4 h-4" />
                     </div>

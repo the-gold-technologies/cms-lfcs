@@ -30,7 +30,12 @@
     "facebook": "https://www.facebook.com/share/19SXEvspwD/",
     "youtube": "",
     "img": "https://res.cloudinary.com/kdiu9prw/image/upload/v1794814274/lfcs-school/Sikatia-Mau_1793170001648.webp",
-    "facilities": ["Spacious Playground", "Digital Learning", "Science Labs", "Transport"],
+    "facilities": [
+      "Spacious Playground",
+      "Digital Learning",
+      "Science Labs",
+      "Transport"
+    ],
     "isFeatured": true,
     "order": 1
   },
@@ -44,7 +49,12 @@
     "facebook": "https://www.facebook.com/share/1bmo1SL5EY/",
     "youtube": "https://youtube.com/@littleflowerchildrenschool7873?si=BaZY_xTs0DmYVV4L",
     "img": "https://res.cloudinary.com/kdiu9prw/image/upload/v1794814268/lfcs-school/Ghosi_1793170002814.webp",
-    "facilities": ["Campus Transport", "Modern Labs", "Sports Ground", "Activity Room"],
+    "facilities": [
+      "Campus Transport",
+      "Modern Labs",
+      "Sports Ground",
+      "Activity Room"
+    ],
     "isFeatured": true,
     "order": 2
   },
@@ -100,7 +110,11 @@
     "facebook": "https://www.facebook.com/share/1Bd9LEPBNU/",
     "youtube": "",
     "img": "https://res.cloudinary.com/kdiu9prw/image/upload/v1794814271/lfcs-school/lfis-mau_1793170006474.webp",
-    "facilities": ["International Standard Campus", "Robotics Lab", "Sports Complex"],
+    "facilities": [
+      "International Standard Campus",
+      "Robotics Lab",
+      "Sports Complex"
+    ],
     "isFeatured": true,
     "order": 6
   },
@@ -114,7 +128,11 @@
     "facebook": "https://www.facebook.com/azadhindcollege/",
     "youtube": "",
     "img": "https://res.cloudinary.com/kdiu9prw/image/upload/v1794814262/lfcs-school/azad-hind-inter-college_1793170007381.webp",
-    "facilities": ["Senior Secondary Education", "Experienced Faculty", "Laboratories"],
+    "facilities": [
+      "Senior Secondary Education",
+      "Experienced Faculty",
+      "Laboratories"
+    ],
     "isFeatured": true,
     "order": 7
   }

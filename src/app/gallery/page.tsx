@@ -141,10 +141,14 @@ export default function GalleryCMSPage() {
 
       {/* Gallery Grid */}
       {loading ? (
-        <div className="py-20 text-center text-gray-400 text-sm">Loading gallery images...</div>
+        <div className="py-20 text-center text-gray-400 text-sm">
+          Loading gallery images...
+        </div>
       ) : images.length === 0 ? (
         <div className="py-20 text-center bg-white rounded-3xl border border-gray-100 p-8">
-          <p className="text-gray-500 text-sm">No photos found in this category.</p>
+          <p className="text-gray-500 text-sm">
+            No photos found in this category.
+          </p>
           <button
             type="button"
             onClick={() => setModalOpen(true)}
@@ -196,7 +200,9 @@ export default function GalleryCMSPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-gray-100 space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-              <h3 className="text-base font-bold text-gray-900">Upload Photo to Gallery</h3>
+              <h3 className="text-base font-bold text-gray-900">
+                Upload Photo to Gallery
+              </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}

@@ -19,7 +19,11 @@ export interface EligibilityCriterion {
   title: string;
 }
 
-export function PartnerRequirementsSection({ initialData }: { initialData?: any }) {
+export function PartnerRequirementsSection({
+  initialData,
+}: {
+  initialData?: any;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -93,7 +97,11 @@ export function PartnerRequirementsSection({ initialData }: { initialData?: any 
     );
   };
 
-  const handleUpdateProfile = (index: number, field: keyof PartnerProfileItem, value: string) => {
+  const handleUpdateProfile = (
+    index: number,
+    field: keyof PartnerProfileItem,
+    value: string,
+  ) => {
     setProfile((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -224,8 +232,8 @@ export function PartnerRequirementsSection({ initialData }: { initialData?: any 
                   Partner Profile Qualities ({profile.length})
                 </h4>
                 <p className="text-[11px] text-gray-400 mt-0.5">
-                  Core competencies looked for in candidates (e.g. Management Capability, Long-Term
-                  Commitment).
+                  Core competencies looked for in candidates (e.g. Management
+                  Capability, Long-Term Commitment).
                 </p>
               </div>
               <button
@@ -244,7 +252,10 @@ export function PartnerRequirementsSection({ initialData }: { initialData?: any 
                 className="p-8 border-2 border-dashed border-gray-200 rounded-2xl text-center text-gray-400 hover:border-[#842b46] hover:text-[#842b46] transition-colors cursor-pointer text-xs font-medium flex flex-col items-center gap-2"
               >
                 <Plus className="w-6 h-6 text-gray-300" />
-                <span>No qualities added yet. Click to add your first profile requirement.</span>
+                <span>
+                  No qualities added yet. Click to add your first profile
+                  requirement.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -256,7 +267,9 @@ export function PartnerRequirementsSection({ initialData }: { initialData?: any 
                     isOpen={openProfileIndices.includes(idx)}
                     onToggle={() =>
                       setOpenProfileIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveProfile(idx)}
@@ -266,13 +279,17 @@ export function PartnerRequirementsSection({ initialData }: { initialData?: any 
                       <InputField
                         label="Quality Title"
                         value={p.title}
-                        onChange={(e) => handleUpdateProfile(idx, "title", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateProfile(idx, "title", e.target.value)
+                        }
                         placeholder="e.g. Management Capability"
                       />
                       <InputField
                         label="Accent Color Hex (Optional)"
                         value={p.color ?? ""}
-                        onChange={(e) => handleUpdateProfile(idx, "color", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateProfile(idx, "color", e.target.value)
+                        }
                         placeholder="e.g. #66733a"
                       />
                     </div>
@@ -280,7 +297,9 @@ export function PartnerRequirementsSection({ initialData }: { initialData?: any 
                     <TextAreaField
                       label="Description"
                       value={p.desc}
-                      onChange={(e) => handleUpdateProfile(idx, "desc", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateProfile(idx, "desc", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. The ability to manage or arrange the resources required..."
                     />
@@ -317,7 +336,9 @@ export function PartnerRequirementsSection({ initialData }: { initialData?: any 
                 className="p-8 border-2 border-dashed border-gray-200 rounded-2xl text-center text-gray-400 hover:border-[#842b46] hover:text-[#842b46] transition-colors cursor-pointer text-xs font-medium flex flex-col items-center gap-2"
               >
                 <Plus className="w-6 h-6 text-gray-300" />
-                <span>No criteria added yet. Click to add your first criterion.</span>
+                <span>
+                  No criteria added yet. Click to add your first criterion.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -329,7 +350,9 @@ export function PartnerRequirementsSection({ initialData }: { initialData?: any 
                     isOpen={openCriteriaIndices.includes(idx)}
                     onToggle={() =>
                       setOpenCriteriaIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveCriterion(idx)}
@@ -338,7 +361,9 @@ export function PartnerRequirementsSection({ initialData }: { initialData?: any 
                     <InputField
                       label="Criterion Requirement"
                       value={c.title}
-                      onChange={(e) => handleUpdateCriterion(idx, e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateCriterion(idx, e.target.value)
+                      }
                       placeholder="e.g. Minimum land requirement"
                     />
                   </CollapsibleCard>
@@ -349,7 +374,11 @@ export function PartnerRequirementsSection({ initialData }: { initialData?: any 
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

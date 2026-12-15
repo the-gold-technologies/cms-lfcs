@@ -2,7 +2,10 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { checkAdminSession } from "@/lib/auth-check";
 
-export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function PUT(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
   try {
     const authCheck = await checkAdminSession();
     if (!authCheck.authorized) return authCheck.response;
@@ -14,7 +17,8 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
       where: { id },
       data: {
         status: body.status !== undefined ? body.status : undefined,
-        internalNotes: body.internalNotes !== undefined ? body.internalNotes : undefined,
+        internalNotes:
+          body.internalNotes !== undefined ? body.internalNotes : undefined,
       },
     });
 
@@ -28,7 +32,10 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
   }
 }
 
-export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function DELETE(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
   try {
     const authCheck = await checkAdminSession();
     if (!authCheck.authorized) return authCheck.response;

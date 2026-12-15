@@ -14,7 +14,11 @@ export interface AdmissionPillar {
   desc: string;
 }
 
-export function AdmissionOverviewSection({ initialData }: { initialData?: any }) {
+export function AdmissionOverviewSection({
+  initialData,
+}: {
+  initialData?: any;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -58,10 +62,16 @@ export function AdmissionOverviewSection({ initialData }: { initialData?: any })
 
   const handleRemovePillar = (index: number) => {
     setPillars((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdatePillar = (index: number, field: keyof AdmissionPillar, value: string) => {
+  const handleUpdatePillar = (
+    index: number,
+    field: keyof AdmissionPillar,
+    value: string,
+  ) => {
     setPillars((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -171,8 +181,8 @@ export function AdmissionOverviewSection({ initialData }: { initialData?: any })
                   Pillars of Admission ({pillars.length})
                 </h4>
                 <p className="text-[11px] text-gray-400 mt-0.5">
-                  Core value cards displayed beside the narrative (e.g. Structured Learning,
-                  Value-Based Education).
+                  Core value cards displayed beside the narrative (e.g.
+                  Structured Learning, Value-Based Education).
                 </p>
               </div>
               <button
@@ -191,7 +201,10 @@ export function AdmissionOverviewSection({ initialData }: { initialData?: any })
                 className="p-8 border-2 border-dashed border-gray-200 rounded-2xl text-center text-gray-400 hover:border-[#842b46] hover:text-[#842b46] transition-colors cursor-pointer text-xs font-medium flex flex-col items-center gap-2"
               >
                 <Plus className="w-6 h-6 text-gray-300" />
-                <span>No admission pillars added yet. Click to add your first pillar.</span>
+                <span>
+                  No admission pillars added yet. Click to add your first
+                  pillar.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -203,7 +216,9 @@ export function AdmissionOverviewSection({ initialData }: { initialData?: any })
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemovePillar(idx)}
@@ -212,14 +227,18 @@ export function AdmissionOverviewSection({ initialData }: { initialData?: any })
                     <InputField
                       label="Pillar Title"
                       value={pillar.title}
-                      onChange={(e) => handleUpdatePillar(idx, "title", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdatePillar(idx, "title", e.target.value)
+                      }
                       placeholder="e.g. Structured Learning"
                     />
 
                     <TextAreaField
                       label="Pillar Description"
                       value={pillar.desc}
-                      onChange={(e) => handleUpdatePillar(idx, "desc", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdatePillar(idx, "desc", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. A strong academic base built step by step."
                     />
@@ -231,7 +250,11 @@ export function AdmissionOverviewSection({ initialData }: { initialData?: any })
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

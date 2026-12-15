@@ -16,7 +16,11 @@ export interface FacilityCard {
   image: string;
 }
 
-export function AcademicFacilitiesSection({ initialData }: { initialData?: any }) {
+export function AcademicFacilitiesSection({
+  initialData,
+}: {
+  initialData?: any;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -64,10 +68,16 @@ export function AcademicFacilitiesSection({ initialData }: { initialData?: any }
 
   const handleRemoveFacility = (index: number) => {
     setFacilities((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateFacility = (index: number, field: keyof FacilityCard, value: string) => {
+  const handleUpdateFacility = (
+    index: number,
+    field: keyof FacilityCard,
+    value: string,
+  ) => {
     setFacilities((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -160,7 +170,8 @@ export function AcademicFacilitiesSection({ initialData }: { initialData?: any }
                   Campus Facilities ({facilities.length})
                 </h4>
                 <p className="text-[11px] text-gray-400 mt-0.5">
-                  Manage facility items displayed in the infrastructure showcase.
+                  Manage facility items displayed in the infrastructure
+                  showcase.
                 </p>
               </div>
               <button
@@ -179,7 +190,9 @@ export function AcademicFacilitiesSection({ initialData }: { initialData?: any }
                 className="p-8 border-2 border-dashed border-gray-200 rounded-2xl text-center text-gray-400 hover:border-[#842b46] hover:text-[#842b46] transition-colors cursor-pointer text-xs font-medium flex flex-col items-center gap-2"
               >
                 <Plus className="w-6 h-6 text-gray-300" />
-                <span>No facilities added yet. Click to add the first facility.</span>
+                <span>
+                  No facilities added yet. Click to add the first facility.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -192,7 +205,9 @@ export function AcademicFacilitiesSection({ initialData }: { initialData?: any }
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveFacility(idx)}
@@ -201,14 +216,18 @@ export function AcademicFacilitiesSection({ initialData }: { initialData?: any }
                     <InputField
                       label="Facility Title"
                       value={fac.title}
-                      onChange={(e) => handleUpdateFacility(idx, "title", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateFacility(idx, "title", e.target.value)
+                      }
                       placeholder="e.g. Smart / Digital Classrooms"
                     />
 
                     <TextAreaField
                       label="Facility Description"
                       value={fac.description}
-                      onChange={(e) => handleUpdateFacility(idx, "description", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateFacility(idx, "description", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. Technology-enabled resources that support classroom instruction..."
                     />
@@ -216,7 +235,9 @@ export function AcademicFacilitiesSection({ initialData }: { initialData?: any }
                     <ImagePickerField
                       label="Facility Photo"
                       value={fac.image}
-                      onChange={(url) => handleUpdateFacility(idx, "image", url)}
+                      onChange={(url) =>
+                        handleUpdateFacility(idx, "image", url)
+                      }
                       placeholder="e.g. Cloudinary image URL"
                       folder="lfcs-school/academics"
                     />
@@ -228,7 +249,11 @@ export function AcademicFacilitiesSection({ initialData }: { initialData?: any }
 
           <div className="sticky bottom-4 z-20 pt-3 pb-1 bg-white/95 backdrop-blur-md border-t border-gray-100 flex justify-end w-full rounded-b-2xl shadow-xs">
             <div className="w-full">
-              <SaveButton onClick={handleSave} loading={loading} saved={saved} />
+              <SaveButton
+                onClick={handleSave}
+                loading={loading}
+                saved={saved}
+              />
             </div>
           </div>
         </div>

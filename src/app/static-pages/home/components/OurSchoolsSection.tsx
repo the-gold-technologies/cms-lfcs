@@ -86,10 +86,12 @@ export function OurSchoolsSection({ initialData }: { initialData?: any }) {
                 <Building className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-gray-800">Dynamic Campuses Data</p>
+                <p className="text-xs font-bold text-gray-800">
+                  Dynamic Campuses Data
+                </p>
                 <p className="text-[11px] text-gray-500">
-                  Individual branch cards, photos, contact details, and locations are managed
-                  directly in the Campuses module.
+                  Individual branch cards, photos, contact details, and
+                  locations are managed directly in the Campuses module.
                 </p>
               </div>
             </div>

@@ -2,13 +2,19 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { checkAdminSession } from "@/lib/auth-check";
 import { revalidateWebsite, WebsiteTag } from "@/lib/revalidateWebsite";
-import { cleanupObsoleteCloudinaryAssets, deleteCloudinaryAsset } from "@/lib/cloudinaryCleanup";
+import {
+  cleanupObsoleteCloudinaryAssets,
+  deleteCloudinaryAsset,
+} from "@/lib/cloudinaryCleanup";
 import { isDuplicateSlug, parseFranchiseCity } from "@/lib/franchiseCities";
 
 type Params = { params: Promise<{ id: string }> };
 
 const notFound = () =>
-  NextResponse.json({ success: false, error: "City page not found" }, { status: 404 });
+  NextResponse.json(
+    { success: false, error: "City page not found" },
+    { status: 404 },
+  );
 
 export async function GET(_req: Request, { params }: Params) {
   try {
@@ -39,7 +45,10 @@ export async function PUT(req: Request, { params }: Params) {
 
     const parsed = parseFranchiseCity(await req.json());
     if (!parsed.data) {
-      return NextResponse.json({ success: false, error: parsed.error }, { status: 400 });
+      return NextResponse.json(
+        { success: false, error: parsed.error },
+        { status: 400 },
+      );
     }
 
     const updated = await prisma.franchiseCity.update({

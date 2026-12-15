@@ -23,7 +23,10 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <header className="flex items-center justify-between border-b border-gray-100 pb-4 select-none">
-      <div className="flex flex-col gap-1.5 cursor-pointer flex-1 group" onClick={onToggle}>
+      <div
+        className="flex flex-col gap-1.5 cursor-pointer flex-1 group"
+        onClick={onToggle}
+      >
         <h2 className="text-gray-900 text-lg font-bold group-hover:text-[#0B0F29] transition-colors flex items-center gap-2">
           {title}
           {badge && (
@@ -50,7 +53,8 @@ export function SectionHeader({
           onClick={action.onClick}
           className="bg-[#0B0F29] w-max text-white ml-auto px-6 py-2.5 rounded-full font-semibold tracking-wide hover:bg-black transition-all duration-300 border border-transparent hover:border-[#842b46] hover:shadow-[0_0_25px_rgba(132,43,70,0.3)] flex items-center justify-center gap-2 group whitespace-nowrap cursor-pointer text-sm"
         >
-          <Plus className="w-4 h-4 group-hover:scale-110 transition-transform" /> {action.label}
+          <Plus className="w-4 h-4 group-hover:scale-110 transition-transform" />{" "}
+          {action.label}
         </button>
       )}
     </header>

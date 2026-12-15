@@ -38,9 +38,15 @@ export function WhyWorkWithUsSection({ initialData }: { initialData?: any }) {
 
       if (Array.isArray(initialData.paragraphs)) {
         setDescription(initialData.paragraphs.join("\n\n"));
-      } else if (typeof initialData.paragraph === "string" && initialData.paragraph) {
+      } else if (
+        typeof initialData.paragraph === "string" &&
+        initialData.paragraph
+      ) {
         setDescription(initialData.paragraph);
-      } else if (typeof initialData.description === "string" && initialData.description) {
+      } else if (
+        typeof initialData.description === "string" &&
+        initialData.description
+      ) {
         setDescription(initialData.description);
       } else {
         setDescription("");
@@ -90,10 +96,16 @@ export function WhyWorkWithUsSection({ initialData }: { initialData?: any }) {
 
   const removeHighlight = (index: number) => {
     setHighlights((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const updateHighlight = (index: number, field: keyof WorkHighlight, value: string) => {
+  const updateHighlight = (
+    index: number,
+    field: keyof WorkHighlight,
+    value: string,
+  ) => {
     setHighlights((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -189,7 +201,9 @@ export function WhyWorkWithUsSection({ initialData }: { initialData?: any }) {
           <div className="space-y-4 pt-4 border-t border-gray-100">
             <div className="flex items-center justify-between">
               <div>
-                <h4 className="text-sm font-bold text-gray-800">Benefit Highlight Cards</h4>
+                <h4 className="text-sm font-bold text-gray-800">
+                  Benefit Highlight Cards
+                </h4>
                 <p className="text-xs text-gray-500">
                   Core advantages shown in grid cards below the narrative.
                 </p>
@@ -210,7 +224,9 @@ export function WhyWorkWithUsSection({ initialData }: { initialData?: any }) {
                   index={idx}
                   title={highlight.title || `Benefit #${idx + 1}`}
                   subtitle={
-                    highlight.text ? highlight.text.slice(0, 50) + "..." : "Benefit card details"
+                    highlight.text
+                      ? highlight.text.slice(0, 50) + "..."
+                      : "Benefit card details"
                   }
                   isOpen={openIndices.includes(idx)}
                   onToggle={() => toggleCard(idx)}
@@ -221,13 +237,17 @@ export function WhyWorkWithUsSection({ initialData }: { initialData?: any }) {
                       <InputField
                         label="Card Title"
                         value={highlight.title}
-                        onChange={(e) => updateHighlight(idx, "title", e.target.value)}
+                        onChange={(e) =>
+                          updateHighlight(idx, "title", e.target.value)
+                        }
                         placeholder="e.g. Purpose-Driven Work"
                       />
                       <InputField
                         label="Lucide Icon Name"
                         value={highlight.icon}
-                        onChange={(e) => updateHighlight(idx, "icon", e.target.value)}
+                        onChange={(e) =>
+                          updateHighlight(idx, "icon", e.target.value)
+                        }
                         placeholder="e.g. Target, Users, GraduationCap, HeartHandshake"
                       />
                     </div>
@@ -235,7 +255,9 @@ export function WhyWorkWithUsSection({ initialData }: { initialData?: any }) {
                     <TextAreaField
                       label="Card Description"
                       value={highlight.text}
-                      onChange={(e) => updateHighlight(idx, "text", e.target.value)}
+                      onChange={(e) =>
+                        updateHighlight(idx, "text", e.target.value)
+                      }
                       rows={2}
                       placeholder="e.g. Contribute to the learning and development of young minds."
                     />
@@ -243,7 +265,9 @@ export function WhyWorkWithUsSection({ initialData }: { initialData?: any }) {
                 </CollapsibleCard>
               ))}
               {highlights.length === 0 && (
-                <p className="text-xs text-gray-400 italic">No benefit cards added.</p>
+                <p className="text-xs text-gray-400 italic">
+                  No benefit cards added.
+                </p>
               )}
             </div>
           </div>

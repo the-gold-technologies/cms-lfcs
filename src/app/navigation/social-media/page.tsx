@@ -101,7 +101,10 @@ export default function SocialMediaFooterPage() {
               ? s.footerColumns.map((c: any) => ({
                   title: c.title ?? "",
                   links: Array.isArray(c.links)
-                    ? c.links.map((l: any) => ({ label: l.label ?? "", url: l.url ?? "" }))
+                    ? c.links.map((l: any) => ({
+                        label: l.label ?? "",
+                        url: l.url ?? "",
+                      }))
                     : [],
                 }))
               : [],
@@ -117,8 +120,13 @@ export default function SocialMediaFooterPage() {
     loadConfig();
   }, []);
 
-  const updateColumn = (colIdx: number, update: (col: FooterColumn) => FooterColumn) => {
-    setFooterColumns((prev) => prev.map((c, i) => (i === colIdx ? update(c) : c)));
+  const updateColumn = (
+    colIdx: number,
+    update: (col: FooterColumn) => FooterColumn,
+  ) => {
+    setFooterColumns((prev) =>
+      prev.map((c, i) => (i === colIdx ? update(c) : c)),
+    );
   };
 
   const handleAddColumn = () => {
@@ -148,7 +156,9 @@ export default function SocialMediaFooterPage() {
   ) => {
     updateColumn(colIdx, (c) => ({
       ...c,
-      links: c.links.map((l, i) => (i === linkIdx ? { ...l, [field]: val } : l)),
+      links: c.links.map((l, i) =>
+        i === linkIdx ? { ...l, [field]: val } : l,
+      ),
     }));
   };
 
@@ -190,7 +200,9 @@ export default function SocialMediaFooterPage() {
 
       if (json.success) {
         setSaved(true);
-        toast.success("Social Media, Brand Logos & Footer settings saved successfully!");
+        toast.success(
+          "Social Media, Brand Logos & Footer settings saved successfully!",
+        );
         setTimeout(() => setSaved(false), 3000);
       } else {
         toast.error(json.error || "Failed to save settings");
@@ -218,8 +230,9 @@ export default function SocialMediaFooterPage() {
           </div>
         </div>
         <p className="text-xs sm:text-sm text-gray-500 font-medium pl-13">
-          Manage header and footer brand emblems, school titles, telephone helplines, location,
-          operating schedule, and centralized social media links.
+          Manage header and footer brand emblems, school titles, telephone
+          helplines, location, operating schedule, and centralized social media
+          links.
         </p>
       </div>
 
@@ -243,7 +256,8 @@ export default function SocialMediaFooterPage() {
                   1. Website Branding &amp; Logos
                 </h3>
                 <p className="text-xs text-gray-500">
-                  Configure website header navigation logo, footer brand emblem, and brand title.
+                  Configure website header navigation logo, footer brand emblem,
+                  and brand title.
                 </p>
               </div>
             </div>
@@ -316,8 +330,8 @@ export default function SocialMediaFooterPage() {
                   2. Footer Details &amp; Helplines
                 </h3>
                 <p className="text-xs text-gray-500">
-                  Mission narrative, telephone helplines, official emails, campus address, and
-                  operating schedule.
+                  Mission narrative, telephone helplines, official emails,
+                  campus address, and operating schedule.
                 </p>
               </div>
             </div>
@@ -409,8 +423,8 @@ export default function SocialMediaFooterPage() {
                   3. Centralized Social Media Profiles
                 </h3>
                 <p className="text-xs text-gray-500">
-                  Single source of truth for all social channels displayed across the entire
-                  website.
+                  Single source of truth for all social channels displayed
+                  across the entire website.
                 </p>
               </div>
             </div>
@@ -419,9 +433,12 @@ export default function SocialMediaFooterPage() {
             <div className="p-4 rounded-2xl bg-rose-50/70 border border-rose-200/60 flex items-start gap-3">
               <Info className="w-4 h-4 text-[#842b46] shrink-0 mt-0.5" />
               <p className="text-xs text-gray-700 leading-relaxed">
-                <span className="font-bold text-[#842b46]">Centralized Hub: </span>
-                All social media icons across the website (Header, Footer, and Contact page) read
-                directly from these links. Updating a profile here will keep all pages in sync.
+                <span className="font-bold text-[#842b46]">
+                  Centralized Hub:{" "}
+                </span>
+                All social media icons across the website (Header, Footer, and
+                Contact page) read directly from these links. Updating a profile
+                here will keep all pages in sync.
               </p>
             </div>
 
@@ -502,11 +519,13 @@ export default function SocialMediaFooterPage() {
                       4. Footer Link Columns
                     </h3>
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-800">
-                      {footerColumns.length} {footerColumns.length === 1 ? "Column" : "Columns"}
+                      {footerColumns.length}{" "}
+                      {footerColumns.length === 1 ? "Column" : "Columns"}
                     </span>
                   </div>
                   <p className="text-xs text-gray-500 mt-0.5">
-                    Headed link lists shown in the website footer (e.g. Quick Links, Admissions).
+                    Headed link lists shown in the website footer (e.g. Quick
+                    Links, Admissions).
                   </p>
                 </div>
               </div>
@@ -524,7 +543,9 @@ export default function SocialMediaFooterPage() {
                     }}
                     className="text-xs font-semibold text-gray-500 hover:text-gray-800 px-2.5 py-1.5 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer"
                   >
-                    {openColIndices.length === footerColumns.length ? "Collapse All" : "Expand All"}
+                    {openColIndices.length === footerColumns.length
+                      ? "Collapse All"
+                      : "Expand All"}
                   </button>
                 )}
                 <button
@@ -544,7 +565,9 @@ export default function SocialMediaFooterPage() {
                 className="p-8 border-2 border-dashed border-gray-200 rounded-2xl text-center text-gray-400 hover:border-[#842b46] hover:text-[#842b46] transition-colors cursor-pointer text-xs font-medium flex flex-col items-center gap-2"
               >
                 <Plus className="w-6 h-6 text-gray-300" />
-                <span>No footer columns added yet. Click to add your first column.</span>
+                <span>
+                  No footer columns added yet. Click to add your first column.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -564,7 +587,10 @@ export default function SocialMediaFooterPage() {
                         label={`Column ${colIdx + 1} Heading`}
                         value={col.title}
                         onChange={(e) =>
-                          updateColumn(colIdx, (c) => ({ ...c, title: e.target.value }))
+                          updateColumn(colIdx, (c) => ({
+                            ...c,
+                            title: e.target.value,
+                          }))
                         }
                         placeholder="e.g. Quick Links, Useful Links, Admissions"
                       />
@@ -613,7 +639,12 @@ export default function SocialMediaFooterPage() {
                                     label="Link Label"
                                     value={link.label}
                                     onChange={(e) =>
-                                      updateFooterLink(colIdx, linkIdx, "label", e.target.value)
+                                      updateFooterLink(
+                                        colIdx,
+                                        linkIdx,
+                                        "label",
+                                        e.target.value,
+                                      )
                                     }
                                     placeholder="e.g. About Us"
                                   />
@@ -623,7 +654,12 @@ export default function SocialMediaFooterPage() {
                                     label="Link URL"
                                     value={link.url}
                                     onChange={(e) =>
-                                      updateFooterLink(colIdx, linkIdx, "url", e.target.value)
+                                      updateFooterLink(
+                                        colIdx,
+                                        linkIdx,
+                                        "url",
+                                        e.target.value,
+                                      )
                                     }
                                     placeholder="e.g. /about"
                                   />
@@ -633,7 +669,9 @@ export default function SocialMediaFooterPage() {
                                   onClick={() =>
                                     updateColumn(colIdx, (c) => ({
                                       ...c,
-                                      links: c.links.filter((_, i) => i !== linkIdx),
+                                      links: c.links.filter(
+                                        (_, i) => i !== linkIdx,
+                                      ),
                                     }))
                                   }
                                   className="mb-1 p-2 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors cursor-pointer shrink-0"

@@ -4,12 +4,18 @@ import { checkAdminSession } from "@/lib/auth-check";
 import { revalidateWebsite, WebsiteTag } from "@/lib/revalidateWebsite";
 import { deleteCloudinaryAsset } from "@/lib/cloudinaryCleanup";
 
-export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
   try {
     const { id } = await params;
     const item = await prisma.newsItem.findUnique({ where: { id } });
     if (!item) {
-      return NextResponse.json({ success: false, error: "News item not found" }, { status: 404 });
+      return NextResponse.json(
+        { success: false, error: "News item not found" },
+        { status: 404 },
+      );
     }
     return NextResponse.json({ success: true, data: item });
   } catch (error) {
@@ -20,7 +26,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   }
 }
 
-export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function PUT(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
   try {
     const authCheck = await checkAdminSession();
     if (!authCheck.authorized) return authCheck.response;
@@ -30,7 +39,10 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
 
     const existing = await prisma.newsItem.findUnique({ where: { id } });
     if (!existing) {
-      return NextResponse.json({ success: false, error: "News item not found" }, { status: 404 });
+      return NextResponse.json(
+        { success: false, error: "News item not found" },
+        { status: 404 },
+      );
     }
 
     if (body.img && existing.img && body.img !== existing.img) {
@@ -48,7 +60,9 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
         url: body.url ?? existing.url,
         content: body.content !== undefined ? body.content : existing.content,
         isFeaturedHome:
-          body.isFeaturedHome !== undefined ? body.isFeaturedHome : existing.isFeaturedHome,
+          body.isFeaturedHome !== undefined
+            ? body.isFeaturedHome
+            : existing.isFeaturedHome,
         order: body.order !== undefined ? body.order : existing.order,
       },
     });
@@ -64,7 +78,10 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
   }
 }
 
-export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function DELETE(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
   try {
     const authCheck = await checkAdminSession();
     if (!authCheck.authorized) return authCheck.response;
@@ -72,7 +89,10 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
     const { id } = await params;
     const existing = await prisma.newsItem.findUnique({ where: { id } });
     if (!existing) {
-      return NextResponse.json({ success: false, error: "News item not found" }, { status: 404 });
+      return NextResponse.json(
+        { success: false, error: "News item not found" },
+        { status: 404 },
+      );
     }
 
     if (existing.img) {

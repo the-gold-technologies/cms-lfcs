@@ -91,7 +91,9 @@ export default function ProfileSettingsPage() {
       const json = await res.json();
       if (json.success) {
         setSaved(true);
-        toast.success(json.message || "Profile updated successfully!", { id: tid });
+        toast.success(json.message || "Profile updated successfully!", {
+          id: tid,
+        });
         setCurrentPassword("");
         setNewPassword("");
         setConfirmPassword("");
@@ -103,7 +105,9 @@ export default function ProfileSettingsPage() {
         toast.error(json.error || "Failed to update profile", { id: tid });
       }
     } catch (err: any) {
-      toast.error(err?.message || "Network error updating profile", { id: tid });
+      toast.error(err?.message || "Network error updating profile", {
+        id: tid,
+      });
     } finally {
       setLoading(false);
     }
@@ -112,7 +116,9 @@ export default function ProfileSettingsPage() {
   if (isFetching) {
     return (
       <div className="flex h-[60vh] items-center justify-center">
-        <div className="animate-pulse text-gray-400 font-medium">Loading profile details...</div>
+        <div className="animate-pulse text-gray-400 font-medium">
+          Loading profile details...
+        </div>
       </div>
     );
   }
@@ -136,7 +142,9 @@ export default function ProfileSettingsPage() {
               <User className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-gray-900">1. Administrator Information</h2>
+              <h2 className="text-lg font-bold text-gray-900">
+                1. Administrator Information
+              </h2>
               <p className="text-xs text-gray-400">
                 Primary contact details for this administrator account.
               </p>
@@ -181,9 +189,12 @@ export default function ProfileSettingsPage() {
               <Lock className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-gray-900">2. Change Password</h2>
+              <h2 className="text-lg font-bold text-gray-900">
+                2. Change Password
+              </h2>
               <p className="text-xs text-gray-400">
-                Update your login password. Leave blank if you do not want to change it.
+                Update your login password. Leave blank if you do not want to
+                change it.
               </p>
             </div>
           </div>
@@ -206,7 +217,11 @@ export default function ProfileSettingsPage() {
                 onClick={() => setShowCurrentPassword(!showCurrentPassword)}
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition cursor-pointer"
               >
-                {showCurrentPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                {showCurrentPassword ? (
+                  <EyeOff className="w-4 h-4" />
+                ) : (
+                  <Eye className="w-4 h-4" />
+                )}
               </button>
             </div>
           </div>
@@ -230,7 +245,11 @@ export default function ProfileSettingsPage() {
                   onClick={() => setShowNewPassword(!showNewPassword)}
                   className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition cursor-pointer"
                 >
-                  {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  {showNewPassword ? (
+                    <EyeOff className="w-4 h-4" />
+                  ) : (
+                    <Eye className="w-4 h-4" />
+                  )}
                 </button>
               </div>
             </div>

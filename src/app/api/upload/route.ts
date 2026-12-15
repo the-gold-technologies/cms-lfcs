@@ -22,7 +22,9 @@ function extractCloudinaryAsset(
   if (!url.includes("cloudinary.com")) return null;
 
   try {
-    const match = url.match(/\/(image|raw|video)\/upload\/(?:v\d+\/)?(.+?)(?:\.[a-zA-Z0-9]+)?$/);
+    const match = url.match(
+      /\/(image|raw|video)\/upload\/(?:v\d+\/)?(.+?)(?:\.[a-zA-Z0-9]+)?$/,
+    );
     if (!match) return null;
 
     const resourceType = match[1] as "image" | "raw" | "video";
@@ -81,7 +83,10 @@ async function deletePreviousAsset(urlOrPublicId: string) {
     });
     return res;
   } catch (err) {
-    console.warn(`[Cloudinary] Could not delete previous asset ${publicId}:`, err);
+    console.warn(
+      `[Cloudinary] Could not delete previous asset ${publicId}:`,
+      err,
+    );
   }
 }
 
@@ -93,9 +98,12 @@ async function compressImageBuffer(
   mimeType: string,
   fileName: string,
 ): Promise<{ buffer: Buffer; format: string; extension: string }> {
-  const isSvg = mimeType === "image/svg+xml" || fileName.toLowerCase().endsWith(".svg");
-  const isIco = mimeType === "image/x-icon" || fileName.toLowerCase().endsWith(".ico");
-  const isPdf = mimeType === "application/pdf" || fileName.toLowerCase().endsWith(".pdf");
+  const isSvg =
+    mimeType === "image/svg+xml" || fileName.toLowerCase().endsWith(".svg");
+  const isIco =
+    mimeType === "image/x-icon" || fileName.toLowerCase().endsWith(".ico");
+  const isPdf =
+    mimeType === "application/pdf" || fileName.toLowerCase().endsWith(".pdf");
 
   if (isSvg || isIco || isPdf) {
     return {
@@ -110,7 +118,10 @@ async function compressImageBuffer(
     const metadata = await sharpInstance.metadata();
 
     let pipeline = sharpInstance;
-    if ((metadata.width && metadata.width > 2000) || (metadata.height && metadata.height > 2000)) {
+    if (
+      (metadata.width && metadata.width > 2000) ||
+      (metadata.height && metadata.height > 2000)
+    ) {
       pipeline = pipeline.resize({
         width: 2000,
         height: 2000,
@@ -133,7 +144,10 @@ async function compressImageBuffer(
       extension: ".webp",
     };
   } catch (err) {
-    console.warn(`[Image Compression] Sharp compression failed for ${fileName}:`, err);
+    console.warn(
+      `[Image Compression] Sharp compression failed for ${fileName}:`,
+      err,
+    );
     return {
       buffer: inputBuffer,
       format: mimeType.split("/")[1] || "jpeg",
@@ -150,12 +164,20 @@ export async function POST(request: Request) {
     }
 
     const data = await request.formData();
-    const file: File | null = (data.get("file") || data.get("files")) as unknown as File;
-    const folder = (data.get("folder") as string) || process.env.CLOUDINARY_FOLDER || "lfcs-school";
-    const previousUrl = (data.get("previousUrl") || data.get("oldImageUrl")) as string | null;
+    const file: File | null = (data.get("file") ||
+      data.get("files")) as unknown as File;
+    const folder =
+      (data.get("folder") as string) ||
+      process.env.CLOUDINARY_FOLDER ||
+      "lfcs-school";
+    const previousUrl = (data.get("previousUrl") || data.get("oldImageUrl")) as
+      string | null;
 
     if (!file) {
-      return NextResponse.json({ success: false, error: "No file uploaded" }, { status: 400 });
+      return NextResponse.json(
+        { success: false, error: "No file uploaded" },
+        { status: 400 },
+      );
     }
 
     const MAX_FILE_SIZE = 15 * 1024 * 1024;
@@ -167,10 +189,22 @@ export async function POST(request: Request) {
     }
 
     const ext = path.extname(file.name).toLowerCase();
-    const allowedExtensions = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".pdf", ".ico"];
+    const allowedExtensions = [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".webp",
+      ".gif",
+      ".svg",
+      ".pdf",
+      ".ico",
+    ];
     if (!allowedExtensions.includes(ext)) {
       return NextResponse.json(
-        { success: false, error: "Unsupported file type. Please upload images or PDFs." },
+        {
+          success: false,
+          error: "Unsupported file type. Please upload images or PDFs.",
+        },
         { status: 400 },
       );
     }
@@ -198,7 +232,11 @@ export async function POST(request: Request) {
       }
     }
 
-    const compressed = await compressImageBuffer(rawBuffer, file.type, file.name);
+    const compressed = await compressImageBuffer(
+      rawBuffer,
+      file.type,
+      file.name,
+    );
 
     const isPdf = file.type === "application/pdf" || ext === ".pdf";
     const cleanBaseName = file.name
@@ -227,13 +265,18 @@ export async function POST(request: Request) {
 
         if (!isPdf) {
           uploadOptions.format = "webp";
-          uploadOptions.transformation = [{ quality: "auto:good", fetch_format: "webp" }];
+          uploadOptions.transformation = [
+            { quality: "auto:good", fetch_format: "webp" },
+          ];
         }
 
-        const uploadStream = cloudinary.uploader.upload_stream(uploadOptions, (error, result) => {
-          if (error) reject(error);
-          else resolve(result);
-        });
+        const uploadStream = cloudinary.uploader.upload_stream(
+          uploadOptions,
+          (error, result) => {
+            if (error) reject(error);
+            else resolve(result);
+          },
+        );
 
         uploadStream.end(compressed.buffer);
       });

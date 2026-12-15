@@ -66,10 +66,16 @@ export function TestimonialsSection({ initialData }: { initialData?: any }) {
 
   const handleRemoveTestimonial = (index: number) => {
     setTestimonials((prev) => prev.filter((_, i) => i !== index));
-    setOpenIndices((prev) => prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    setOpenIndices((prev) =>
+      prev.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   };
 
-  const handleUpdateTestimonial = (index: number, field: keyof HomeTestimonial, value: string) => {
+  const handleUpdateTestimonial = (
+    index: number,
+    field: keyof HomeTestimonial,
+    value: string,
+  ) => {
     setTestimonials((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -177,7 +183,9 @@ export function TestimonialsSection({ initialData }: { initialData?: any }) {
                   }}
                   className="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
                 >
-                  {openIndices.length === testimonials.length ? "Collapse All" : "Expand All"}
+                  {openIndices.length === testimonials.length
+                    ? "Collapse All"
+                    : "Expand All"}
                 </button>
                 <button
                   type="button"
@@ -196,7 +204,10 @@ export function TestimonialsSection({ initialData }: { initialData?: any }) {
                 className="p-8 rounded-2xl bg-gray-50/70 border border-dashed border-gray-200 text-center text-xs text-gray-400 cursor-pointer hover:bg-gray-100/70 hover:border-gray-300 transition-all flex flex-col items-center justify-center gap-2"
               >
                 <Plus className="w-5 h-5 text-gray-400" />
-                <span>No testimonials added yet. Click to add your first testimonial.</span>
+                <span>
+                  No testimonials added yet. Click to add your first
+                  testimonial.
+                </span>
               </div>
             ) : (
               <div className="space-y-3">
@@ -210,7 +221,9 @@ export function TestimonialsSection({ initialData }: { initialData?: any }) {
                     isOpen={openIndices.includes(idx)}
                     onToggle={() =>
                       setOpenIndices((prev) =>
-                        prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+                        prev.includes(idx)
+                          ? prev.filter((i) => i !== idx)
+                          : [...prev, idx],
                       )
                     }
                     onDelete={() => handleRemoveTestimonial(idx)}
@@ -220,13 +233,17 @@ export function TestimonialsSection({ initialData }: { initialData?: any }) {
                       <InputField
                         label="Author Name"
                         value={t.name}
-                        onChange={(e) => handleUpdateTestimonial(idx, "name", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateTestimonial(idx, "name", e.target.value)
+                        }
                         placeholder="e.g. Mr. Sarvesh Singh"
                       />
                       <InputField
                         label="Role / Designation"
                         value={t.role}
-                        onChange={(e) => handleUpdateTestimonial(idx, "role", e.target.value)}
+                        onChange={(e) =>
+                          handleUpdateTestimonial(idx, "role", e.target.value)
+                        }
                         placeholder="e.g. Parent / Alumnus / PGT Science"
                       />
                       <div>
@@ -236,7 +253,11 @@ export function TestimonialsSection({ initialData }: { initialData?: any }) {
                         <select
                           value={t.category}
                           onChange={(e) =>
-                            handleUpdateTestimonial(idx, "category", e.target.value as any)
+                            handleUpdateTestimonial(
+                              idx,
+                              "category",
+                              e.target.value as any,
+                            )
                           }
                           className="w-full text-xs font-medium text-gray-800 bg-white border border-gray-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#842b46] focus:ring-1 focus:ring-[#842b46]"
                         >
@@ -250,7 +271,9 @@ export function TestimonialsSection({ initialData }: { initialData?: any }) {
                     <TextAreaField
                       label="Testimonial Quote"
                       value={t.text}
-                      onChange={(e) => handleUpdateTestimonial(idx, "text", e.target.value)}
+                      onChange={(e) =>
+                        handleUpdateTestimonial(idx, "text", e.target.value)
+                      }
                       rows={3}
                       placeholder="e.g. Detailed quote describing their experience..."
                     />

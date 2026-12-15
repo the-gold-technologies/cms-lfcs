@@ -153,21 +153,21 @@ const LFCS_NAV_DEFAULT = [
     order: 8,
   },
 
-  // 5. Contact Us
-  {
-    id: "nav-contact",
-    label: "Contact Us",
-    url: "/contact",
-    type: "Main Link",
-    parent: "-",
-    order: 5,
-  },
-
-  // 6. Action Button: Start a School
+  // 5. Start a School (Dropdown: its items are the published School Franchise Cities)
   {
     id: "nav-school-franchise",
     label: "Start a School",
     url: "/school-franchise",
+    type: "Dropdown",
+    parent: "-",
+    order: 5,
+  },
+
+  // 6. Action Button: Contact Us
+  {
+    id: "nav-contact",
+    label: "Contact Us",
+    url: "/contact",
     type: "Action Button",
     parent: "-",
     order: 6,

@@ -98,6 +98,12 @@
   - `src/app/news/page.tsx` (Card grid with date, source, and home featured badge).
   - `src/app/news/create/page.tsx` & `src/app/news/edit/[id]/page.tsx`.
   - `src/app/news/components/NewsForm.tsx` (Clean descriptive placeholders).
+- [x] **School Franchise Cities Module** (`FranchiseCity` model, website `/school-franchise/<slug>`):
+  - `src/app/api/franchise-cities/route.ts` (GET: all for admins, published only for the website; POST) & `src/app/api/franchise-cities/[id]/route.ts` (GET, PUT, DELETE).
+  - Validation/cleaning shared in `src/lib/franchiseCities.ts` (slug format, unique slug → 409, JSON-LD must parse).
+  - `src/app/franchise-cities/page.tsx` (cards with Live/Draft, In menu, No-index badges), `create/page.tsx`, `edit/[id]/page.tsx`, `components/FranchiseCityForm.tsx` (Page & Menu, Hero, H2 Content Sections, CTA, FAQs, SEO & Social).
+  - Published cities with "Show in menu" become the website's Start a School dropdown (no NavLink rows needed); saves revalidate the `franchise-cities` tag (pages, menu, sitemap).
+  - Seeded from `prisma/franchise-cities-seed.json` (Azamgarh, Ballia, Varanasi, Gorakhpur, Jaunpur; copy verbatim from the client's content docs) and migration `20261215000100_franchise_city_pages`.
 - [x] **Photo Gallery Module**:
   - `src/app/api/gallery/route.ts` & `src/app/api/gallery/[id]/route.ts`.
   - `src/app/gallery/page.tsx` (Filter tabs for all 7 categories + upload modal).

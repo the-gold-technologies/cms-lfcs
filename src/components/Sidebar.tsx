@@ -16,6 +16,7 @@ import {
   Newspaper,
   GraduationCap,
   Compass,
+  MapPin,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { signOut } from "next-auth/react";
@@ -73,6 +74,14 @@ const sidebarLinks: SidebarLink[] = [
     sublinks: [
       { title: "All Stories", href: "/news" },
       { title: "Write New Story", href: "/news/create" },
+    ],
+  },
+  {
+    title: "Franchise Cities",
+    icon: MapPin,
+    sublinks: [
+      { title: "All City Pages", href: "/franchise-cities" },
+      { title: "Add City Page", href: "/franchise-cities/create" },
     ],
   },
   {

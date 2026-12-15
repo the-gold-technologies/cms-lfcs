@@ -214,6 +214,16 @@ Sitemap: https://lfgos.com/sitemap.xml`;
     console.log(`✓ ${newsItems.length} News & press articles seeded with Cloudinary images`);
   }
 
+  // 5. School Franchise city pages, upserted by slug (cities added in the CMS are left untouched)
+  const franchiseFile = path.resolve(__dirname, "franchise-cities-seed.json");
+  if (fs.existsSync(franchiseFile)) {
+    const cities = JSON.parse(fs.readFileSync(franchiseFile, "utf-8"));
+    for (const c of cities) {
+      await prisma.franchiseCity.upsert({ where: { slug: c.slug }, update: c, create: c });
+    }
+    console.log(`✓ ${cities.length} School Franchise city pages seeded`);
+  }
+
   // 6. Gallery Items from JSON
   const galleryFile = path.resolve(__dirname, "gallery-seed.json");
   if (fs.existsSync(galleryFile)) {
@@ -765,17 +775,17 @@ Sitemap: https://lfgos.com/sitemap.xml`;
       order: 8,
     },
     {
-      id: "nav-contact",
-      label: "Contact Us",
-      url: "/contact",
-      type: "Main Link",
+      id: "nav-school-franchise",
+      label: "Start a School",
+      url: "/school-franchise",
+      type: "Dropdown",
       parent: "-",
       order: 5,
     },
     {
-      id: "nav-school-franchise",
-      label: "Start a School",
-      url: "/school-franchise",
+      id: "nav-contact",
+      label: "Contact Us",
+      url: "/contact",
       type: "Action Button",
       parent: "-",
       order: 6,
@@ -791,6 +801,8 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         url: item.url,
         type: item.type,
         parent: item.parent,
+        description: item.description ?? null,
+        image: item.image ?? null,
         order: item.order,
       },
     });

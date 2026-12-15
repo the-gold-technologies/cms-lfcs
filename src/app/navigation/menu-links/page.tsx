@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { ChevronRight, ChevronDown, Compass, Loader2, ExternalLink } from "lucide-react";
 import toast from "react-hot-toast";
+import Link from "next/link";
 
 interface NavLinkItem {
   id: string;
@@ -179,6 +180,14 @@ export default function MenuLinksPage() {
                                 <span className="text-[11px] text-gray-400 line-clamp-1 block mt-0.5">
                                   {root.description}
                                 </span>
+                              )}
+                              {root.url === "/school-franchise" && root.type === "Dropdown" && (
+                                <Link
+                                  href="/franchise-cities"
+                                  className="text-[11px] font-semibold text-[#842b46] hover:underline block mt-0.5"
+                                >
+                                  Dropdown items come from Franchise Cities → Manage city pages
+                                </Link>
                               )}
                             </div>
                           </div>

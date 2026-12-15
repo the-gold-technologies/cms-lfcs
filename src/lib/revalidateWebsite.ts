@@ -10,6 +10,7 @@ export const WebsiteTag = {
   gallery: "gallery",
   results: "results",
   careers: "careers",
+  franchiseCities: "franchise-cities", // city pages, the Start a School menu and the sitemap
   site: "site", // global config & navigation
   page: (slug: string) => `page:${slug}`,
 };

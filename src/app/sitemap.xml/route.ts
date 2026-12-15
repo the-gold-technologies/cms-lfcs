@@ -3,7 +3,9 @@ import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const config = await prisma.globalConfig.findFirst({ where: { id: "global" } });
+  const config = await prisma.globalConfig.findFirst({
+    where: { id: "global" },
+  });
   if (config && config.sitemapEnabled === false) {
     return new Response("", { status: 404 });
   }
@@ -32,6 +34,16 @@ export async function GET() {
     const changefreq = page.slug === "news-and-events" ? "weekly" : "monthly";
 
     xml += `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${now}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>\n`;
+  }
+
+  // School Franchise city pages
+  const cities = await prisma.franchiseCity.findMany({
+    where: { isPublished: true, noIndex: false },
+    orderBy: { order: "asc" },
+  });
+  for (const c of cities) {
+    const loc = (c.canonicalUrl || `${baseUrl}/school-franchise/${c.slug}`).replace(/&/g, "&amp;");
+    xml += `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${c.updatedAt.toISOString()}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
   }
 
   xml += `</urlset>`;

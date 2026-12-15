@@ -232,3 +232,31 @@ model NavLink {
   updatedAt   DateTime @updatedAt
 }
 
+
+// "School Franchise in <City>" landing pages, listed in the website's Start a School menu
+model FranchiseCity {
+  id              String   @id @default(cuid())
+  slug            String   @unique // website URL: /school-franchise/<slug>
+  city            String
+  menuDescription String   @default("") // line under the city in the header dropdown
+  title           String // page H1; the city name inside it gets the script accent
+  intro           String   @default("") // paragraphs separated by a blank line
+  heroImage       String? // falls back to the Start a School hero image
+  heroImageAlt    String?
+  sections        Json     @default("[]") // [{ heading, body, bullets: string[], after }]
+  ctaHeading      String   @default("")
+  ctaText         String   @default("")
+  faqs            Json     @default("[]") // [{ q, a }]
+  isPublished     Boolean  @default(true)
+  showInMenu      Boolean  @default(true)
+  order           Int      @default(0)
+  metaTitle       String?
+  metaDescription String?
+  targetKeywords  String?
+  canonicalUrl    String?
+  noIndex         Boolean  @default(false)
+  ogImage         String?
+  schema          String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}

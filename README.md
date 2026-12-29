@@ -27,36 +27,55 @@ Manage copy, narratives, media, and structural blocks across all 9 public instit
 - **Campus Directory**: Manage school branches with addresses, principal profiles, contact numbers, official emails, social media handles, and campus facilities.
 - **Testimonials & Community Reviews**: Verify and publish feedback from parents, students, alumni, and faculty members.
 
-### 3. Admissions & Lead Inquiries
+### 3. School Franchise City Pages
+
+- **Franchise Cities** (`/franchise-cities`): one page per city ("School Franchise in Azamgarh", Ballia, Varanasi, Gorakhpur, Jaunpur) shown on the website at `/school-franchise/<city>`.
+- Each city has its own content sections, FAQs, publish toggle, menu position and full SEO (meta title and description, canonical URL, Open Graph image, JSON-LD schema, noindex).
+- Published cities with **Show in menu** on fill the website's **Start a School** dropdown. The Menu Links page shows them under Start a School.
+
+### 4. Blog
+
+- **Blog → All Posts** (`/blog`) and **Write New Post** (`/blog/create`): posts appear on the website at `/blog` and `/blog/<slug>`.
+- Rich text editor with headings H1–H6, paragraphs, bold, italic, underline, strikethrough, text and background colour, subscript and superscript, lists, indents, alignment, quotes, code blocks, links, image upload (with alt text) and YouTube/Vimeo videos.
+- Each post has a cover image, summary, category, author, publish date (future dates are scheduled), a call-to-action box, FAQs and full SEO. Drafts and scheduled posts don't appear on the website.
+- Saved HTML is cleaned on the server (`src/lib/blogPosts.ts`): scripts, unsafe links and pasted inline images are removed. Images removed from a post are deleted from Cloudinary.
+- The `/blog` page heading is edited under **Pages → Blog**; its SEO under **Page SEO**. The footer's Quick Links include Blog.
+
+### 5. Admissions & Lead Inquiries
 
 - Centralized inbox for incoming admission inquiries, franchise / start-a-school proposals, career applications, and general contact forms.
 - Real-time status management (`New`, `In Review`, `Contacted`, `Closed`) with internal administrative notes.
 
-### 4. Automated Image Optimization & Cloud Storage
+### 6. Automated Image Optimization & Cloud Storage
 
 - Seamless drag-and-drop file upload powered by **Sharp** image processing.
 - Automatic conversion to WebP format, auto-rotation correction, and smart downscaling (max 2000px width/height).
 - Cloudinary cloud storage integration with automatic rollback and local `/public/uploads` fallback.
 
-### 5. On-Demand Cache Revalidation
+### 7. On-Demand Cache Revalidation
 
 - Immediate cache updates on the public website via secure revalidation webhooks (`revalidateWebsite()`) upon any CMS mutation.
+
+### 8. SEO
+
+- Per-page SEO under **Page SEO**, global schema, robots.txt and sitemap under **SEO**. City pages and blog posts carry their own SEO fields.
+- `/sitemap.xml` includes city pages and published blog posts. Canonical URLs default to `https://lfcsschools.com` (or `NEXT_PUBLIC_WEBSITE_URL`).
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Layer              | Technology                     | Details                                         |
-| :----------------- | :----------------------------- | :---------------------------------------------- |
-| **Framework**      | Next.js 16.1.6 (App Router)    | High-performance server/client architecture     |
-| **Language**       | TypeScript 5                   | End-to-end type safety                          |
-| **Styling**        | Tailwind CSS v4                | Utility-first responsive design                 |
-| **Database**       | PostgreSQL                     | Robust relational storage                       |
-| **ORM**            | Prisma 6.19                    | Schema management with `@prisma/adapter-pg`     |
-| **Authentication** | NextAuth.js v5 (Beta)          | Session management & bcryptjs password security |
-| **Media Engine**   | Sharp 0.35 + Cloudinary        | WebP compression & cloud asset streaming        |
-| **Rich Text**      | React Quill New                | Visual narrative formatting                     |
-| **UI Components**  | Lucide React + React Hot Toast | Modern icons & toast notifications              |
+| Layer              | Technology                      | Details                                         |
+| :----------------- | :------------------------------ | :---------------------------------------------- |
+| **Framework**      | Next.js 16.1.6 (App Router)     | High-performance server/client architecture     |
+| **Language**       | TypeScript 5                    | End-to-end type safety                          |
+| **Styling**        | Tailwind CSS v4                 | Utility-first responsive design                 |
+| **Database**       | PostgreSQL                      | Robust relational storage                       |
+| **ORM**            | Prisma 6.19                     | Schema management with `@prisma/adapter-pg`     |
+| **Authentication** | NextAuth.js v5 (Beta)           | Session management & bcryptjs password security |
+| **Media Engine**   | Sharp 0.35 + Cloudinary         | WebP compression & cloud asset streaming        |
+| **Rich Text**      | React Quill New + sanitize-html | Visual editing; HTML cleaned on save            |
+| **UI Components**  | Lucide React + React Hot Toast  | Modern icons & toast notifications              |
 
 ---
 
@@ -66,8 +85,10 @@ Manage copy, narratives, media, and structural blocks across all 9 public instit
 lfcs-school-cms/
 ├── prisma/
 │   ├── schema.prisma           # Prisma database schema definition
+│   ├── migrations/             # Applied on deploy with `prisma migrate deploy`
 │   ├── seed.js                 # Database seeding script (53 unique sections + defaults)
 │   ├── static-pages-seed.json  # Clean modular section payloads for all pages
+│   ├── franchise-cities-seed.json # The 5 school franchise city pages
 │   ├── campuses-seed.json      # Initial campus branches
 │   ├── results-seed.json       # Initial academic toppers
 │   └── testimonials-seed.json  # Initial testimonials
@@ -77,7 +98,9 @@ lfcs-school-cms/
 │   ├── app/
 │   │   ├── (auth)/             # Login & authentication routes
 │   │   ├── api/                # REST endpoints (categories, news, campuses, upload, etc.)
+│   │   ├── blog/               # Blog posts (list, create, edit)
 │   │   ├── campuses/           # Campus branch management
+│   │   ├── franchise-cities/   # School franchise city pages
 │   │   ├── gallery/            # Standalone photo gallery management
 │   │   ├── navigation/         # Social media & global links
 │   │   ├── news/               # Press releases & news articles
@@ -187,10 +210,14 @@ ADMIN_NOTIFICATION_EMAIL="admissions@yourdomain.com"
    ```
 
 3. **Seed Initial Database Content**:
+
    ```bash
    npm run seed
    ```
-   _The seed script populates default administrator credentials, default campus branches, academic toppers, sample testimonials, and all 53 unique modular page sections._
+
+   _The seed script populates default administrator credentials, default campus branches, academic toppers, sample testimonials, franchise city pages, and all 53 unique modular page sections._
+
+   > **Warning**: the seed resets the admin password and overwrites matching records. Run it only on a new local database, never on production. Production changes go through migrations (see Deployment).
 
 ---
 
@@ -210,13 +237,24 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## 📜 Available NPM Scripts
 
-| Script          | Purpose                                                               |
-| :-------------- | :-------------------------------------------------------------------- |
-| `npm run dev`   | Starts the Next.js development server with Webpack                    |
-| `npm run build` | Generates the Prisma client and creates an optimized production build |
-| `npm run start` | Boots the Next.js production server                                   |
-| `npm run seed`  | Seeds the database with default records and static section templates  |
-| `npm run lint`  | Runs Next.js ESLint checks                                            |
+| Script                 | Purpose                                                               |
+| :--------------------- | :-------------------------------------------------------------------- |
+| `npm run dev`          | Starts the Next.js development server with Webpack                    |
+| `npm run build`        | Generates the Prisma client and creates an optimized production build |
+| `npm run start`        | Boots the Next.js production server                                   |
+| `npm run seed`         | Seeds the database with default records and static section templates  |
+| `npm run lint`         | Runs Next.js ESLint checks                                            |
+| `npm run format`       | Formats the project with Prettier                                     |
+| `npm run format:check` | Reports files that aren't formatted                                   |
+
+---
+
+## 🚢 Deployment
+
+Pushing to `main` deploys to the VPS through GitHub Actions (`.github/workflows/deploy.yml`): install, build, `npx prisma migrate deploy`, then the new build replaces the old one and the app reloads. If the migration fails, the running CMS is left unchanged.
+
+- Database changes go in a new folder under `prisma/migrations/`. Don't edit a migration that has already run on production; add a new one.
+- When a change also needs the website, deploy the CMS first, then the website.
 
 ---
 

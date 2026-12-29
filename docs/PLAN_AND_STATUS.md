@@ -104,6 +104,13 @@
   - `src/app/franchise-cities/page.tsx` (cards with Live/Draft, In menu, No-index badges), `create/page.tsx`, `edit/[id]/page.tsx`, `components/FranchiseCityForm.tsx` (Page & Menu, Hero, H2 Content Sections, CTA, FAQs, SEO & Social).
   - Published cities with "Show in menu" become the website's Start a School dropdown (no NavLink rows needed); saves revalidate the `franchise-cities` tag (pages, menu, sitemap).
   - Seeded from `prisma/franchise-cities-seed.json` (Azamgarh, Ballia, Varanasi, Gorakhpur, Jaunpur; copy verbatim from the client's content docs) and migration `20261215000100_franchise_city_pages`.
+- [x] **Blog Module** (`BlogPost` model, website `/blog` and `/blog/<slug>`):
+  - `src/app/api/blog-posts/route.ts` (GET: all for admins, published and already due for the website; POST) & `src/app/api/blog-posts/[id]/route.ts` (GET, PUT, DELETE; removed/replaced images are deleted from Cloudinary).
+  - `src/lib/blogPosts.ts`: validation, and `sanitiseBlogHtml` (allow-list for the editor's formats; Quill lists regrouped into `<ul>`/`<ol>`, code blocks into `<pre>`; YouTube/Vimeo iframes only).
+  - `src/components/RichTextEditor.tsx` (Quill via `react-quill-new`): Normal/H1–H6, bold/italic/underline/strike, colours, sub/superscript, lists, indent, align, quote, code, link, image upload (WebP via `/api/upload`, alt text prompt), video.
+  - `src/app/blog/page.tsx` (cards with Live/Draft/Scheduled, search), `create/page.tsx`, `edit/[id]/page.tsx`, `components/BlogPostForm.tsx` (Details, Cover & Summary, Article, CTA, FAQs, SEO & Social).
+  - `/blog` page heading: Pages → Blog (`/api/blog-page`, section `BlogHeroSection`); its SEO under Page SEO (`blog`).
+  - Saves revalidate the `blog-posts` tag (list, posts, sitemap). Migration `20261229000000_blog_posts` creates the table, the first post (`prisma/blog-posts-seed.json`), the Blog page and adds "Blog" to the footer Quick Links.
 - [x] **Photo Gallery Module**:
   - `src/app/api/gallery/route.ts` & `src/app/api/gallery/[id]/route.ts`.
   - `src/app/gallery/page.tsx` (Filter tabs for all 7 categories + upload modal).

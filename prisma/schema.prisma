@@ -260,3 +260,31 @@ model FranchiseCity {
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 }
+
+model BlogPost {
+  id              String   @id @default(cuid())
+  slug            String   @unique // website URL: /blog/<slug>
+  title           String // article H1
+  excerpt         String   @default("") // summary on the blog list cards
+  content         String   @default("") // sanitised HTML from the rich text editor
+  coverImage      String?
+  coverImageAlt   String?
+  category        String   @default("")
+  author          String   @default("")
+  publishedAt     DateTime @default(now()) // shown on the post; newest first on /blog
+  ctaHeading      String   @default("")
+  ctaText         String   @default("")
+  ctaButtonText   String   @default("") // empty = the Start a School CTA button label
+  ctaButtonLink   String   @default("") // empty = opens the Start a School enquiry form
+  faqs            Json     @default("[]") // [{ q, a }]
+  isPublished     Boolean  @default(true)
+  metaTitle       String?
+  metaDescription String?
+  targetKeywords  String?
+  canonicalUrl    String?
+  noIndex         Boolean  @default(false)
+  ogImage         String?
+  schema          String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}

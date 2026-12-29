@@ -27,6 +27,7 @@ export const CmsTag = {
   results: "results",
   careers: "careers",
   franchiseCities: "franchise-cities", // city pages, Start a School menu, sitemap
+  blogPosts: "blog-posts", // /blog, /blog/<slug>, sitemap
   site: "site",
   page: (slug: string) => `page:${slug}`,
 };

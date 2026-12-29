@@ -1724,5 +1724,13 @@
       ],
       "outletsList": "Google News, Dailyhunt, Jio News, UP 18 News, Loktej English, Hindustan Metro, KBK Times, Your Bangalore, Central Herald, Delhi Morning Tribune, Deccan Express, Hola Mumbai, Allahabad Post, Awadh Express, Kashi Chronicle, Calcutta Current, Madras Journal, MP Guardian, Rajasthan Mirror, Kanpur Live"
     }
+  },
+  "blog": {
+    "BlogHeroSection": {
+      "tagline": "Blog",
+      "headline": "Guides & Insights from",
+      "scriptAccent": "Little Flower",
+      "description": "Practical guides on starting and running a school in India, with ideas and updates from the Little Flower Group of Schools team."
+    }
   }
 }

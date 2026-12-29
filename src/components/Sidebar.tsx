@@ -17,6 +17,7 @@ import {
   GraduationCap,
   Compass,
   MapPin,
+  PenSquare,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { signOut } from "next-auth/react";
@@ -65,6 +66,7 @@ const sidebarLinks: SidebarLink[] = [
       { title: "Careers", href: "/static-pages/careers" },
       { title: "Contact Us", href: "/static-pages/contact" },
       { title: "News & Events", href: "/static-pages/news-and-events" },
+      { title: "Blog", href: "/static-pages/blog" },
       { title: "Photo Gallery", href: "/static-pages/gallery" },
     ],
   },
@@ -74,6 +76,14 @@ const sidebarLinks: SidebarLink[] = [
     sublinks: [
       { title: "All Stories", href: "/news" },
       { title: "Write New Story", href: "/news/create" },
+    ],
+  },
+  {
+    title: "Blog",
+    icon: PenSquare,
+    sublinks: [
+      { title: "All Posts", href: "/blog" },
+      { title: "Write New Post", href: "/blog/create" },
     ],
   },
   {

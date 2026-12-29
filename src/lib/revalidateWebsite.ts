@@ -11,6 +11,7 @@ export const WebsiteTag = {
   results: "results",
   careers: "careers",
   franchiseCities: "franchise-cities", // city pages, the Start a School menu and the sitemap
+  blogPosts: "blog-posts", // /blog, every /blog/<slug> post and the sitemap
   site: "site", // global config & navigation
   page: (slug: string) => `page:${slug}`,
 };

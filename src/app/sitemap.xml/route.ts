@@ -53,6 +53,23 @@ export async function GET() {
     xml += `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${c.updatedAt.toISOString()}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
   }
 
+  // Blog posts that are published and already due
+  const posts = await prisma.blogPost.findMany({
+    where: {
+      isPublished: true,
+      noIndex: false,
+      publishedAt: { lte: new Date() },
+    },
+    orderBy: { publishedAt: "desc" },
+  });
+  for (const p of posts) {
+    const loc = (p.canonicalUrl || `${baseUrl}/blog/${p.slug}`).replace(
+      /&/g,
+      "&amp;",
+    );
+    xml += `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${p.updatedAt.toISOString()}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
+  }
+
   xml += `</urlset>`;
 
   return new Response(xml, {

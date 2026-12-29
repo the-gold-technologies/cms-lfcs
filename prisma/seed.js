@@ -33,6 +33,7 @@ const FOOTER_COLUMNS = [
       { label: "Our Schools", url: "/our-school" },
       { label: "Admissions", url: "/admissions" },
       { label: "News & Events", url: "/news-&-events" },
+      { label: "Blog", url: "/blog" },
       { label: "Start a School", url: "/school-franchise" },
       { label: "Careers", url: "/careers" },
       { label: "Contact Us", url: "/contact" },
@@ -242,6 +243,21 @@ Sitemap: https://lfgos.com/sitemap.xml`;
       });
     }
     console.log(`✓ ${cities.length} School Franchise city pages seeded`);
+  }
+
+  // 5b. Blog posts, upserted by slug (posts written in the CMS are left untouched)
+  const blogFile = path.resolve(__dirname, "blog-posts-seed.json");
+  if (fs.existsSync(blogFile)) {
+    const posts = JSON.parse(fs.readFileSync(blogFile, "utf-8"));
+    for (const { id, ...post } of posts) {
+      const data = { ...post, publishedAt: new Date(post.publishedAt) };
+      await prisma.blogPost.upsert({
+        where: { slug: post.slug },
+        update: data,
+        create: { id, ...data },
+      });
+    }
+    console.log(`✓ ${posts.length} blog posts seeded`);
   }
 
   // 6. Gallery Items from JSON
@@ -561,6 +577,18 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         null,
         2,
       ),
+    },
+    blog: {
+      title: "Blog",
+      type: "Media & Press",
+      metaTitle: "Blog | Little Flower Group of Schools",
+      metaDescription:
+        "Guides and insights from Little Flower Group of Schools on starting a school in India, school franchise, CBSE affiliation and running a successful school.",
+      targetKeywords:
+        "how to start a school in India, school franchise, CBSE affiliation, school setup guide, LFCS blog",
+      // Empty = the page's own address on the website
+      canonicalUrl: null,
+      headingOptions: "h1",
     },
     contact: {
       title: "Contact Us",

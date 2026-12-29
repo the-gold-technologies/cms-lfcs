@@ -93,6 +93,18 @@ const LFCS_CORE_PAGES = [
     canonicalUrl: "https://lfgos.com/news-&-events",
   },
   {
+    slug: "blog",
+    title: "Blog",
+    type: "Media & Press",
+    metaTitle: "Blog | Little Flower Group of Schools",
+    metaDescription:
+      "Guides and insights from Little Flower Group of Schools on starting a school in India, school franchise, CBSE affiliation and running a successful school.",
+    targetKeywords:
+      "how to start a school in India, school franchise, CBSE affiliation, school setup guide, LFCS blog",
+    // Empty = the page's own address on the website
+    canonicalUrl: "",
+  },
+  {
     slug: "gallery",
     title: "Photo Gallery",
     type: "Media & Press",

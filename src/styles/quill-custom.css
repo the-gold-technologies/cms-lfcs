@@ -23,3 +23,52 @@
   color: #94a3b8;
   font-style: normal;
 }
+
+/* Blog article editor (components/RichTextEditor) */
+.blog-editor .ql-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.blog-editor .ql-container,
+.blog-editor .ql-editor {
+  min-height: 420px;
+}
+
+.blog-editor .ql-editor {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #334155;
+}
+
+.blog-editor .ql-editor h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0a192f;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.blog-editor .ql-editor h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0a192f;
+  margin: 1.25rem 0 0.4rem;
+}
+
+.blog-editor .ql-editor p {
+  margin-bottom: 0.75rem;
+}
+
+.blog-editor .ql-editor img {
+  max-width: 100%;
+  border-radius: 12px;
+  margin: 0.75rem 0;
+}
+
+.blog-editor .ql-editor blockquote {
+  border-left: 4px solid #dfae19;
+  background: #fdf7ee;
+  padding: 0.75rem 1rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+}

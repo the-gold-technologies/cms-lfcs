@@ -12,7 +12,7 @@ export async function GET() {
 Allow: /
 Disallow: /api/
 
-Sitemap: https://lfgos.com/sitemap.xml`
+Sitemap: https://lfcsschools.com/sitemap.xml`
   ).trim();
 
   return new Response(body + "\n", {

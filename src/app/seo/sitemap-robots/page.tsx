@@ -18,7 +18,7 @@ import toast from "react-hot-toast";
 export default function SitemapRobotsPage() {
   const [sitemapEnabled, setSitemapEnabled] = useState(true);
   const [robotsTxt, setRobotsTxt] = useState(
-    "User-agent: *\nAllow: /\n\nSitemap: https://lfgos.com/sitemap.xml",
+    "User-agent: *\nAllow: /\n\nSitemap: https://lfcsschools.com/sitemap.xml",
   );
   const [customSitemapFileName, setCustomSitemapFileName] = useState("");
   const [sitemapCustomContent, setSitemapCustomContent] = useState("");
@@ -143,7 +143,7 @@ export default function SitemapRobotsPage() {
   }
 
   const websiteBaseUrl = (
-    process.env.NEXT_PUBLIC_WEBSITE_URL || "https://lfgos.com"
+    process.env.NEXT_PUBLIC_WEBSITE_URL || "https://lfcsschools.com"
   ).replace(/\/$/, "");
 
   return (

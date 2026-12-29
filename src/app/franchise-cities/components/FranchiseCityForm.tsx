@@ -26,7 +26,7 @@ interface FaqItem {
 }
 
 const WEBSITE_URL = (
-  process.env.NEXT_PUBLIC_WEBSITE_URL || "https://lfgos.com"
+  process.env.NEXT_PUBLIC_WEBSITE_URL || "https://lfcsschools.com"
 ).replace(/\/$/, "");
 const BOLD_HINT =
   "Wrap words in **double asterisks** to show them in bold (target keywords).";

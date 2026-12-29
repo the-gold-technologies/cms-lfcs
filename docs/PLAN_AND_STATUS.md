@@ -110,7 +110,8 @@
   - `src/components/RichTextEditor.tsx` (Quill via `react-quill-new`): Normal/H1–H6, bold/italic/underline/strike, colours, sub/superscript, lists, indent, align, quote, code, link, image upload (WebP via `/api/upload`, alt text prompt), video.
   - `src/app/blog/page.tsx` (cards with Live/Draft/Scheduled, search), `create/page.tsx`, `edit/[id]/page.tsx`, `components/BlogPostForm.tsx` (Details, Cover & Summary, Article, CTA, FAQs, SEO & Social).
   - `/blog` page heading: Pages → Blog (`/api/blog-page`, section `BlogHeroSection`); its SEO under Page SEO (`blog`).
-  - Saves revalidate the `blog-posts` tag (list, posts, sitemap). Migration `20261229000000_blog_posts` creates the table, the first post (`prisma/blog-posts-seed.json`), the Blog page and adds "Blog" to the footer Quick Links.
+  - Saves revalidate the `blog-posts` tag (list, posts, sitemap). Migration `20261229000000_blog_posts` creates the table and the Blog page, and adds "Blog" to the footer Quick Links. Posts are written in the CMS; no post is created by migrations or the seed.
+  - Migration `20261229010000_fix_site_domain` changes SEO addresses (canonical URLs, JSON-LD schema, robots.txt sitemap line) from lfgos.com to https://lfcsschools.com. Email addresses and the LFCS, MAU campus website link are left unchanged.
 - [x] **Photo Gallery Module**:
   - `src/app/api/gallery/route.ts` & `src/app/api/gallery/[id]/route.ts`.
   - `src/app/gallery/page.tsx` (Filter tabs for all 7 categories + upload modal).

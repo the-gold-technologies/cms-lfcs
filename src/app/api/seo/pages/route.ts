@@ -13,7 +13,7 @@ const LFCS_CORE_PAGES = [
       "Founded in 1993, Little Flower Group of Schools is a network of CBSE schools in Uttar Pradesh. Discover our story, values, leadership and achievements.",
     targetKeywords:
       "about Little Flower, LFCS history, school leadership, CBSE curriculum UP, school values",
-    canonicalUrl: "https://lfgos.com/about",
+    canonicalUrl: "https://lfcsschools.com/about",
   },
   {
     slug: "academics",
@@ -24,7 +24,7 @@ const LFCS_CORE_PAGES = [
       "At LFCS, Academics forms the base of a student's journey. Discover our well-structured curriculum and developmental learning approach.",
     targetKeywords:
       "LFCS academics, CBSE curriculum, board exam results, school stages, holistic learning",
-    canonicalUrl: "https://lfgos.com/academics",
+    canonicalUrl: "https://lfcsschools.com/academics",
   },
   {
     slug: "admissions",
@@ -35,7 +35,7 @@ const LFCS_CORE_PAGES = [
       "Admissions at Little Flower Group of Schools. Explore the learning stages we offer and submit an admission enquiry for your preferred campus.",
     targetKeywords:
       "school admission UP, CBSE school admission Mau, LFCS registration, admission enquiry",
-    canonicalUrl: "https://lfgos.com/admissions",
+    canonicalUrl: "https://lfcsschools.com/admissions",
   },
   {
     slug: "our-school",
@@ -46,7 +46,7 @@ const LFCS_CORE_PAGES = [
       "Explore the 8 Little Flower schools across Mau, Ghosi, Ballia, Ghazipur and Azamgarh in Uttar Pradesh, with campus addresses, websites and admissions.",
     targetKeywords:
       "LFCS campuses, Little Flower Mau, LFCS Sikatia, LFCS Ballia, LFCS Ghosi, LFCS Ghazipur",
-    canonicalUrl: "https://lfgos.com/our-school",
+    canonicalUrl: "https://lfcsschools.com/our-school",
   },
   {
     slug: "experience",
@@ -57,7 +57,7 @@ const LFCS_CORE_PAGES = [
       "Life at LFCS is beyond textbooks and classrooms. Explore sports, creative activities, trips, and more opportunities for students.",
     targetKeywords:
       "life at LFCS, school sports, extracurricular activities, creative arts, clubs",
-    canonicalUrl: "https://lfgos.com/experience",
+    canonicalUrl: "https://lfcsschools.com/experience",
   },
   {
     slug: "school-franchise",
@@ -68,7 +68,7 @@ const LFCS_CORE_PAGES = [
       "Partner with Little Flower Group of Schools to establish and operate a high-performing associate school in your community.",
     targetKeywords:
       "school franchise India, start a CBSE school, educational partnership, LFCS associate affiliate",
-    canonicalUrl: "https://lfgos.com/school-franchise",
+    canonicalUrl: "https://lfcsschools.com/school-franchise",
   },
   {
     slug: "careers",
@@ -79,7 +79,7 @@ const LFCS_CORE_PAGES = [
       "Build your career with Little Flower Group of Schools. Explore teaching and administrative opportunities and submit your profile.",
     targetKeywords:
       "teaching jobs UP, school teacher vacancies, LFCS careers, education jobs, faculty recruitment",
-    canonicalUrl: "https://lfgos.com/careers",
+    canonicalUrl: "https://lfcsschools.com/careers",
   },
   {
     slug: "news-and-events",
@@ -90,7 +90,7 @@ const LFCS_CORE_PAGES = [
       "Latest news, announcements, events and press coverage from Little Flower Group of Schools, including the LFCS School Associate Program launch.",
     targetKeywords:
       "school news, annual day, LFCS announcements, school events, press release",
-    canonicalUrl: "https://lfgos.com/news-&-events",
+    canonicalUrl: "https://lfcsschools.com/news-&-events",
   },
   {
     slug: "blog",
@@ -113,7 +113,7 @@ const LFCS_CORE_PAGES = [
       "Photos from Little Flower campuses: classrooms, science labs, early years, sports, arts and culture, and school events.",
     targetKeywords:
       "school photos, campus pictures, science exhibition, sports day gallery, Little Flower pictures",
-    canonicalUrl: "https://lfgos.com/gallery",
+    canonicalUrl: "https://lfcsschools.com/gallery",
   },
   {
     slug: "contact",
@@ -124,7 +124,7 @@ const LFCS_CORE_PAGES = [
       "Contact Little Flower Group of Schools in Lucknow, Uttar Pradesh for admissions, academics, careers, school partnerships or general enquiries.",
     targetKeywords:
       "contact LFCS, school helpline phone, admission inquiry email, campus addresses, office hours",
-    canonicalUrl: "https://lfgos.com/contact",
+    canonicalUrl: "https://lfcsschools.com/contact",
   },
 ];
 

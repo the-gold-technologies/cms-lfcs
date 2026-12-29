@@ -38,7 +38,7 @@ model GlobalConfig {
   customHeaderScripts String?
   customFooterScripts String?
   socialLinks         Json?
-  robotsTxt           String?  @default("User-agent: *\nAllow: /\n\nSitemap: https://lfgos.com/sitemap.xml")
+  robotsTxt           String?  @default("User-agent: *\nAllow: /\n\nSitemap: https://lfcsschools.com/sitemap.xml")
   sitemapEnabled      Boolean  @default(true)
   sitemapCustomContent String?
   schema              String?

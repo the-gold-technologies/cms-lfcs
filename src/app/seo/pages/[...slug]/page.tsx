@@ -61,7 +61,7 @@ export default function PageSpecificSEODetail() {
             ...prev,
             title: slug.charAt(0).toUpperCase() + slug.slice(1),
             slug: slug,
-            canonicalUrl: `https://lfgos.com/${slug === "home" ? "" : slug}`,
+            canonicalUrl: `https://lfcsschools.com/${slug === "home" ? "" : slug}`,
           }));
         }
       } catch (error) {
@@ -228,7 +228,7 @@ export default function PageSpecificSEODetail() {
               onChange={(e) =>
                 setFormData({ ...formData, canonicalUrl: e.target.value })
               }
-              placeholder="https://lfgos.com/academics"
+              placeholder="https://lfcsschools.com/academics"
               helperText="The preferred canonical URL for this page. Helps search engines prevent duplicate content."
             />
           </div>

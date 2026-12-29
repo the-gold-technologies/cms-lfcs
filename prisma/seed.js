@@ -88,10 +88,10 @@ async function main() {
     {
       "@context": "https://schema.org",
       "@type": "EducationalOrganization",
-      "@id": "https://lfgos.com/#organization",
+      "@id": "https://lfcsschools.com/#organization",
       name: "Little Flower Group of Schools",
       alternateName: "LFCS",
-      url: "https://lfgos.com/",
+      url: "https://lfcsschools.com/",
       logo: "https://res.cloudinary.com/kdiu9prw/image/upload/v1794814272/lfcs-school/logo-header_1793170044344.webp",
       description:
         "A network of premier CBSE schools across Uttar Pradesh committed to academic excellence, value-based character building, and holistic student growth.",
@@ -120,7 +120,7 @@ async function main() {
 Allow: /
 Disallow: /api/
 
-Sitemap: https://lfgos.com/sitemap.xml`;
+Sitemap: https://lfcsschools.com/sitemap.xml`;
 
   // 2. Global Brand Configuration with Cloudinary URLs & SEO Directives
   await prisma.globalConfig.upsert({
@@ -245,21 +245,6 @@ Sitemap: https://lfgos.com/sitemap.xml`;
     console.log(`✓ ${cities.length} School Franchise city pages seeded`);
   }
 
-  // 5b. Blog posts, upserted by slug (posts written in the CMS are left untouched)
-  const blogFile = path.resolve(__dirname, "blog-posts-seed.json");
-  if (fs.existsSync(blogFile)) {
-    const posts = JSON.parse(fs.readFileSync(blogFile, "utf-8"));
-    for (const { id, ...post } of posts) {
-      const data = { ...post, publishedAt: new Date(post.publishedAt) };
-      await prisma.blogPost.upsert({
-        where: { slug: post.slug },
-        update: data,
-        create: { id, ...data },
-      });
-    }
-    console.log(`✓ ${posts.length} blog posts seeded`);
-  }
-
   // 6. Gallery Items from JSON
   const galleryFile = path.resolve(__dirname, "gallery-seed.json");
   if (fs.existsSync(galleryFile)) {
@@ -320,7 +305,7 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         "A premier network of CBSE-affiliated schools across Uttar Pradesh committed to academic excellence, value-based character building, and holistic student growth.",
       targetKeywords:
         "Little Flower schools, CBSE schools UP, best schools in Mau, Little Flower Group of Schools, LFCS, top school Uttar Pradesh",
-      canonicalUrl: "https://lfgos.com/",
+      canonicalUrl: "https://lfcsschools.com/",
       headingOptions: "h1",
       schema: GLOBAL_SCHEMA,
     },
@@ -332,20 +317,20 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         "Discover our 35+ year educational heritage, founding vision since 1993, dedicated leadership team, and foundational core values.",
       targetKeywords:
         "about Little Flower, LFCS history, school leadership, CBSE curriculum UP, school values, Vijay Shankar Yadav",
-      canonicalUrl: "https://lfgos.com/about",
+      canonicalUrl: "https://lfcsschools.com/about",
       headingOptions: "h1",
       schema: JSON.stringify(
         {
           "@context": "https://schema.org",
           "@type": "AboutPage",
           name: "About Us | Little Flower Group of Schools",
-          url: "https://lfgos.com/about",
+          url: "https://lfcsschools.com/about",
           description:
             "Discover our 35+ year educational heritage, founding vision since 1993, dedicated leadership team, and foundational core values.",
           publisher: {
             "@type": "EducationalOrganization",
             name: "Little Flower Group of Schools",
-            url: "https://lfgos.com",
+            url: "https://lfcsschools.com",
           },
         },
         null,
@@ -360,20 +345,20 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         "At LFCS, academics forms the foundation of every student's journey. Explore our structured CBSE curriculum, experiential pedagogy, and developmental learning stages.",
       targetKeywords:
         "LFCS academics, CBSE curriculum, board exam results, school stages, experiential learning, STEM education UP",
-      canonicalUrl: "https://lfgos.com/academics",
+      canonicalUrl: "https://lfcsschools.com/academics",
       headingOptions: "h1",
       schema: JSON.stringify(
         {
           "@context": "https://schema.org",
           "@type": "WebPage",
           name: "Academics & CBSE Curriculum | Little Flower Group of Schools",
-          url: "https://lfgos.com/academics",
+          url: "https://lfcsschools.com/academics",
           description:
             "At LFCS, academics forms the foundation of every student's journey with a structured CBSE curriculum and experiential pedagogy.",
           publisher: {
             "@type": "EducationalOrganization",
             name: "Little Flower Group of Schools",
-            url: "https://lfgos.com",
+            url: "https://lfcsschools.com",
           },
         },
         null,
@@ -388,20 +373,20 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         "Admissions at Little Flower Group of Schools. Explore learning stages, fee guidelines, and submit an online admission enquiry for your preferred campus.",
       targetKeywords:
         "school admission UP, CBSE school admission Mau, LFCS registration, admission enquiry, school admissions 2026-27",
-      canonicalUrl: "https://lfgos.com/admissions",
+      canonicalUrl: "https://lfcsschools.com/admissions",
       headingOptions: "h1",
       schema: JSON.stringify(
         {
           "@context": "https://schema.org",
           "@type": "WebPage",
           name: "Admissions 2026-2027 | Little Flower Group of Schools",
-          url: "https://lfgos.com/admissions",
+          url: "https://lfcsschools.com/admissions",
           description:
             "Admissions guidelines, learning stages, and enquiry form for Little Flower Group of Schools campuses across Uttar Pradesh.",
           publisher: {
             "@type": "EducationalOrganization",
             name: "Little Flower Group of Schools",
-            url: "https://lfgos.com",
+            url: "https://lfcsschools.com",
           },
         },
         null,
@@ -416,20 +401,20 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         "A place to learn, grow, and lead. Explore our network of school campuses and world-class educational facilities across Uttar Pradesh.",
       targetKeywords:
         "LFCS campuses, Little Flower Mau, LFCS Sikatia, LFCS Ballia, LFCS Ghosi, LFCS Ghazipur, CBSE schools eastern UP",
-      canonicalUrl: "https://lfgos.com/our-school",
+      canonicalUrl: "https://lfcsschools.com/our-school",
       headingOptions: "h1",
       schema: JSON.stringify(
         {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: "Our Schools & Campuses | Little Flower Group of Schools",
-          url: "https://lfgos.com/our-school",
+          url: "https://lfcsschools.com/our-school",
           description:
             "Explore our network of school campuses and world-class educational facilities across Uttar Pradesh.",
           publisher: {
             "@type": "EducationalOrganization",
             name: "Little Flower Group of Schools",
-            url: "https://lfgos.com",
+            url: "https://lfcsschools.com",
           },
         },
         null,
@@ -445,20 +430,20 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         "Life at LFCS is beyond textbooks and classrooms. Explore sports, creative arts, leadership opportunities, and vibrant campus life for our students.",
       targetKeywords:
         "life at LFCS, school sports, extracurricular activities, creative arts, clubs, student leadership",
-      canonicalUrl: "https://lfgos.com/experience",
+      canonicalUrl: "https://lfcsschools.com/experience",
       headingOptions: "h1",
       schema: JSON.stringify(
         {
           "@context": "https://schema.org",
           "@type": "WebPage",
           name: "Student Experience & Campus Life | Little Flower Group of Schools",
-          url: "https://lfgos.com/experience",
+          url: "https://lfcsschools.com/experience",
           description:
             "Life at LFCS is beyond textbooks: sports, creative arts, excursions, leadership houses, and holistic child development.",
           publisher: {
             "@type": "EducationalOrganization",
             name: "Little Flower Group of Schools",
-            url: "https://lfgos.com",
+            url: "https://lfcsschools.com",
           },
         },
         null,
@@ -473,20 +458,20 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         "Partner with Little Flower Group of Schools to establish and operate a high-performing CBSE associate school in your community.",
       targetKeywords:
         "school franchise India, start a CBSE school, educational partnership, LFCS associate affiliate, school franchise UP",
-      canonicalUrl: "https://lfgos.com/school-franchise",
+      canonicalUrl: "https://lfcsschools.com/school-franchise",
       headingOptions: "h1",
       schema: JSON.stringify(
         {
           "@context": "https://schema.org",
           "@type": "WebPage",
           name: "Start a School | Associate Partnership | LFCS",
-          url: "https://lfgos.com/school-franchise",
+          url: "https://lfcsschools.com/school-franchise",
           description:
             "Partner with Little Flower Group of Schools to establish and operate a high-performing associate school in your community.",
           publisher: {
             "@type": "EducationalOrganization",
             name: "Little Flower Group of Schools",
-            url: "https://lfgos.com",
+            url: "https://lfcsschools.com",
           },
         },
         null,
@@ -502,20 +487,20 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         "Build your career with Little Flower Group of Schools. Explore teaching and administrative opportunities and submit your profile today.",
       targetKeywords:
         "teaching jobs UP, school teacher vacancies, LFCS careers, education jobs, faculty recruitment, PGT TGT PRT jobs",
-      canonicalUrl: "https://lfgos.com/careers",
+      canonicalUrl: "https://lfcsschools.com/careers",
       headingOptions: "h1",
       schema: JSON.stringify(
         {
           "@context": "https://schema.org",
           "@type": "WebPage",
           name: "Careers & Faculty Recruitment | Little Flower Group of Schools",
-          url: "https://lfgos.com/careers",
+          url: "https://lfcsschools.com/careers",
           description:
             "Build your career with Little Flower Group of Schools. Explore teaching and administrative opportunities.",
           publisher: {
             "@type": "EducationalOrganization",
             name: "Little Flower Group of Schools",
-            url: "https://lfgos.com",
+            url: "https://lfcsschools.com",
           },
         },
         null,
@@ -530,20 +515,20 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         "Latest news, press releases, circulars, and announcements from Little Flower Group of Schools campuses across Uttar Pradesh.",
       targetKeywords:
         "school news, annual day, LFCS announcements, school events, press release, CBSE circulars",
-      canonicalUrl: "https://lfgos.com/news-&-events",
+      canonicalUrl: "https://lfcsschools.com/news-&-events",
       headingOptions: "h1",
       schema: JSON.stringify(
         {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: "News & Events | Little Flower Group of Schools",
-          url: "https://lfgos.com/news-&-events",
+          url: "https://lfcsschools.com/news-&-events",
           description:
             "Latest news, press releases, circulars, and announcements from Little Flower Group of Schools campuses across Uttar Pradesh.",
           publisher: {
             "@type": "EducationalOrganization",
             name: "Little Flower Group of Schools",
-            url: "https://lfgos.com",
+            url: "https://lfcsschools.com",
           },
         },
         null,
@@ -558,20 +543,20 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         "Photos from Little Flower campuses: classrooms, modern science labs, early childhood playrooms, sports grounds, arts, culture, and school events.",
       targetKeywords:
         "school photos, campus pictures, science exhibition, sports day gallery, Little Flower pictures, LFCS gallery",
-      canonicalUrl: "https://lfgos.com/gallery",
+      canonicalUrl: "https://lfcsschools.com/gallery",
       headingOptions: "h1",
       schema: JSON.stringify(
         {
           "@context": "https://schema.org",
           "@type": "ImageGallery",
           name: "Photo Gallery | Little Flower Group of Schools",
-          url: "https://lfgos.com/gallery",
+          url: "https://lfcsschools.com/gallery",
           description:
             "Photos from Little Flower campuses: classrooms, modern science labs, early childhood playrooms, sports grounds, arts, culture, and school events.",
           publisher: {
             "@type": "EducationalOrganization",
             name: "Little Flower Group of Schools",
-            url: "https://lfgos.com",
+            url: "https://lfcsschools.com",
           },
         },
         null,
@@ -598,20 +583,20 @@ Sitemap: https://lfgos.com/sitemap.xml`;
         "Get in touch with Little Flower Group of Schools for admissions, academic enquiries, associate school partnerships, or general assistance.",
       targetKeywords:
         "contact LFCS, school helpline phone, admission inquiry email, campus addresses, office hours Mau Lucknow",
-      canonicalUrl: "https://lfgos.com/contact",
+      canonicalUrl: "https://lfcsschools.com/contact",
       headingOptions: "h1",
       schema: JSON.stringify(
         {
           "@context": "https://schema.org",
           "@type": "ContactPage",
           name: "Contact Us | Little Flower Group of Schools",
-          url: "https://lfgos.com/contact",
+          url: "https://lfcsschools.com/contact",
           description:
             "Get in touch with Little Flower Group of Schools for admissions, academic enquiries, associate school partnerships, or general assistance.",
           publisher: {
             "@type": "EducationalOrganization",
             name: "Little Flower Group of Schools",
-            url: "https://lfgos.com",
+            url: "https://lfcsschools.com",
           },
         },
         null,

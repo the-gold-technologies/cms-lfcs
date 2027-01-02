@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import { ExternalLink, Plus } from "lucide-react";
+import { ExternalLink, Plus, UploadCloud } from "lucide-react";
 import { SectionHeader } from "@/components/SectionHeader";
 import { InputField } from "@/components/InputField";
 import { TextAreaField } from "@/components/TextAreaField";
@@ -12,6 +12,8 @@ import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { RichTextEditor } from "@/components/RichTextEditor";
 import { SaveButton } from "@/components/SaveButton";
 import { slugify } from "@/lib/franchiseCities";
+import type { ImportedPost } from "@/lib/blogImport";
+import { BlogImportModal } from "./BlogImportModal";
 
 interface FaqItem {
   q: string;
@@ -180,12 +182,60 @@ export function BlogPostForm({
   const [ogImage, setOgImage] = useState<string>(initialData?.ogImage ?? "");
   const [schema, setSchema] = useState<string>(initialData?.schema ?? "");
 
+  const [showImport, setShowImport] = useState(false);
+
   const postUrl = `${WEBSITE_URL}/blog/${slug || "post-url"}`;
   const isScheduled = publishedAt > today();
 
   const handleTitleChange = (value: string) => {
     setTitle(value);
     if (!slugTouched) setSlug(slugify(value));
+  };
+
+  // Fills the form from an imported document; only fields the document has are changed
+  const applyImport = (d: ImportedPost) => {
+    const hasWork = title.trim() || content.replace(/<[^>]+>/g, "").trim();
+    if (
+      hasWork &&
+      !window.confirm(
+        "Replace the current title, article and other fields in the document with the imported ones?",
+      )
+    )
+      return;
+
+    if (d.title !== undefined) {
+      setTitle(d.title);
+      if (!slugTouched && !d.slug) setSlug(slugify(d.title));
+    }
+    if (d.slug) {
+      setSlugTouched(true);
+      setSlug(slugify(d.slug));
+    }
+    if (d.category !== undefined) setCategory(d.category);
+    if (d.author !== undefined) setAuthor(d.author);
+    if (d.publishedAt) setPublishedAt(d.publishedAt);
+    if (d.isPublished !== undefined) setIsPublished(d.isPublished);
+    if (d.excerpt !== undefined) setExcerpt(d.excerpt);
+    if (d.coverImage !== undefined) setCoverImage(d.coverImage);
+    if (d.coverImageAlt !== undefined) setCoverImageAlt(d.coverImageAlt);
+    if (d.content !== undefined) setContent(d.content);
+    if (d.ctaHeading !== undefined) setCtaHeading(d.ctaHeading);
+    if (d.ctaText !== undefined) setCtaText(d.ctaText);
+    if (d.ctaButtonText !== undefined) setCtaButtonText(d.ctaButtonText);
+    if (d.ctaButtonLink !== undefined) setCtaButtonLink(d.ctaButtonLink);
+    if (d.faqs?.length) {
+      setFaqs(d.faqs);
+      setOpenFaqs([]);
+    }
+    if (d.metaTitle !== undefined) setMetaTitle(d.metaTitle);
+    if (d.metaDescription !== undefined) setMetaDescription(d.metaDescription);
+    if (d.targetKeywords !== undefined) setTargetKeywords(d.targetKeywords);
+    if (d.canonicalUrl !== undefined) setCanonicalUrl(d.canonicalUrl);
+    if (d.noIndex !== undefined) setNoIndex(d.noIndex);
+    if (d.ogImage !== undefined) setOgImage(d.ogImage);
+    if (d.schema !== undefined) setSchema(d.schema);
+
+    toast.success("Document imported. Check the fields, then save the post.");
   };
 
   const toggleIn = (list: number[], idx: number) =>
@@ -285,6 +335,31 @@ export function BlogPostForm({
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-8 pb-12 w-full">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 bg-white rounded-3xl shadow-sm ring-1 ring-gray-100">
+        <div className="flex-1">
+          <h4 className="font-bold text-gray-900 text-sm">
+            Have the post ready in a document?
+          </h4>
+          <p className="text-xs text-gray-500 mt-0.5">
+            Import a Markdown, JSON or text file to fill in the fields below,
+            then check and save.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowImport(true)}
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#842b46] text-sm font-semibold text-white hover:bg-[#6a2238] transition-colors"
+        >
+          <UploadCloud className="w-4 h-4" />
+          Import from Document
+        </button>
+      </div>
+      <BlogImportModal
+        isOpen={showImport}
+        onClose={() => setShowImport(false)}
+        onApply={applyImport}
+      />
+
       {/* 1. Post details */}
       <Card
         title="1. Post Details"
